@@ -4,8 +4,8 @@ import siteNavSource from '../../src/components/SiteNav.astro?raw';
 type Rule = { selector: string; body: string; ancestors: string[] };
 
 const LITERAL = /#[0-9a-f]{3,8}\b|\b(rgba?|hsla?)\(|\b\d*\.?\d+(px|rem|em|vh|svh|dvh|vw|%|ms|s)\b/i;
-const WIDE = /@media\s*\(\s*(min-width:\s*1024px|width\s*>=\s*1024px)\s*\)/;
-const NARROW = /@media\s*\(\s*width\s*<\s*1024px\s*\)/;
+const WIDE = /@media\s*\(\s*(min-width:\s*1120px|width\s*>=\s*1120px)\s*\)/;
+const NARROW = /@media\s*\(\s*width\s*<\s*1120px\s*\)/;
 const REDUCED = /@media\s*\(\s*prefers-reduced-motion:\s*reduce\s*\)/;
 const NO_PREFERENCE = /@media\s*\(\s*prefers-reduced-motion:\s*no-preference\s*\)/;
 const HIDES = /(^|;|\s)(opacity:\s*0\s*(;|$)|visibility:\s*hidden|display:\s*none)/;
@@ -79,7 +79,7 @@ describe('SiteNav styles', () => {
     expect(bodyOf(/^\.site-nav-inner$/, base)).toMatch(/min-height:\s*var\(--nav-height\)/);
   });
 
-  it('fixes the bar from 1024px, and below only once the navigation script is ready', () => {
+  it('fixes the bar from 1120px, and below only once the navigation script is ready', () => {
     const fixed = rules.filter(({ body }) => /position:\s*fixed/.test(body));
 
     expect(fixed.length).toBeGreaterThan(0);
@@ -105,7 +105,7 @@ describe('SiteNav styles', () => {
     }
   });
 
-  it('lays the links in a row from 1024px and hides the menu button there', () => {
+  it('lays the links in a row from 1120px and hides the menu button there', () => {
     expect(bodyOf(/^\.site-nav-links ul$/, (rule) => inside(rule, WIDE))).toMatch(/flex-direction:\s*row/);
     // It must beat `.site-nav-toggle:not([hidden])`, which shows the button once the script runs.
     expect(bodyOf(/^\.site-nav-toggle:not\(\[hidden\]\)$/, (rule) => inside(rule, WIDE))).toMatch(/display:\s*none/);
@@ -123,7 +123,7 @@ describe('SiteNav styles', () => {
     );
   });
 
-  it('uses rows of the navigation row height below 1024px', () => {
+  it('uses rows of the navigation row height below 1120px', () => {
     expect(bodyOf(/^\.site-nav-links a$/, (rule) => inside(rule, NARROW))).toMatch(/min-height:\s*var\(--nav-row-height\)/);
   });
 
@@ -148,7 +148,56 @@ describe('SiteNav styles', () => {
     expect(focus).toMatch(/outline-offset:\s*var\(--focus-ring-offset\)/);
   });
 
-  it('animates only opacity, transform, visibility and color, and only without reduced motion', () => {
+  describe('language selector (designs/015-i18n, CA-3.2, CA-6.3)', () => {
+    it('sets the selector in mono, small text, with the light marker on the current language', () => {
+      const selector = bodyOf(/^\.site-lang$/, base);
+      expect(selector).toMatch(/font-family:\s*var\(--font-mono\)/);
+      expect(selector).toMatch(/font-size:\s*var\(--text-small-size\)/);
+      expect(selector).toMatch(/gap:\s*var\(--space-1\)/);
+      expect(bodyOf(/^\.site-lang-current$/, base)).toMatch(/color:\s*var\(--color-text\)/);
+      expect(bodyOf(/^\.site-lang-bar$/, base)).toMatch(/color:\s*var\(--color-border-strong\)/);
+    });
+
+    it('gives the other language link the control height, padding, radius and secondary color', () => {
+      const link = bodyOf(/^\.site-lang a$/, base);
+      expect(link).toMatch(/min-height:\s*var\(--control-height\)/);
+      expect(link).toMatch(/padding-inline:\s*var\(--space-1\)/);
+      expect(link).toMatch(/border-radius:\s*var\(--radius-sm\)/);
+      expect(link).toMatch(/color:\s*var\(--color-text-secondary\)/);
+      expect(link).toMatch(/text-underline-offset:\s*var\(--space-1\)/);
+    });
+
+    it('lights the link with the text color and the glow underline on hover and focus (M-1)', () => {
+      const active = bodyOf(/^\.site-lang a:hover, \.site-lang a:focus-visible$/);
+      expect(active).toMatch(/(^|;)\s*color:\s*var\(--color-text\)/);
+      expect(active).toMatch(/text-decoration-color:\s*var\(--color-glow\)/);
+      const focus = bodyOf(/^\.site-lang a:focus-visible$/);
+      expect(focus).toMatch(/outline:\s*var\(--focus-ring\)/);
+      expect(focus).toMatch(/outline-offset:\s*var\(--focus-ring-offset\)/);
+    });
+
+    it('never hides the selector, so it is visible at every width without opening the menu', () => {
+      expect(rules.filter((rule) => /\.site-lang/.test(rule.selector) && HIDES.test(rule.body))).toEqual([]);
+    });
+
+    it('keeps the selector on the first row below 1120px: the links come last there', () => {
+      expect(bodyOf(/^\.site-nav-links$/, (rule) => inside(rule, NARROW))).toMatch(/order:\s*1/);
+      expect(bodyOf(/^\.site-nav-toggle:not\(\[hidden\]\)$/, (rule) => inside(rule, NARROW))).toMatch(/margin-inline-start:\s*auto/);
+      expect(bodyOf(/^\.site-nav-inner$/, (rule) => inside(rule, NARROW))).toMatch(/column-gap:\s*var\(--space-2\)/);
+    });
+
+    it('pushes the links to the right from 1120px, next to the selector', () => {
+      expect(bodyOf(/^\.site-nav-links$/, (rule) => inside(rule, WIDE))).toMatch(/margin-inline-start:\s*auto/);
+    });
+
+    it('transitions color and underline with the fast duration, only without reduced motion', () => {
+      const transition = bodyOf(/^\.site-lang a$/, (rule) => inside(rule, NO_PREFERENCE));
+      expect(transition).toMatch(/color var\(--duration-fast\) var\(--ease-out\)/);
+      expect(transition).toMatch(/text-decoration-color var\(--duration-fast\) var\(--ease-out\)/);
+    });
+  });
+
+  it('animates only opacity, transform, visibility, color and underline color, and only without reduced motion', () => {
     const transitions = rules.filter(({ body }) => /transition/.test(body));
 
     expect(transitions.length).toBeGreaterThan(0);
@@ -159,7 +208,7 @@ describe('SiteNav styles', () => {
         ([, property]) => property,
       );
       expect(properties.length).toBeGreaterThan(0);
-      for (const property of properties) expect(['opacity', 'transform', 'visibility', 'color']).toContain(property);
+      for (const property of properties) expect(['opacity', 'transform', 'visibility', 'color', 'text-decoration-color']).toContain(property);
     }
   });
 });

@@ -24,13 +24,16 @@ describe('SiteNav', () => {
     html = await container.renderToString(SiteNav, { props: { name: 'Ana Beatriz Cruz Díaz' } });
   });
 
-  it('is a single header with the "Principal" navigation', () => {
+  it('is a single header with the "Principal" navigation and then the "Idioma" selector', () => {
     expect(html.match(/<header\b/g)).toHaveLength(1);
-    expect(html.match(/<nav\b[^>]*>/g)).toEqual([expect.stringMatching(/aria-label="Principal"/)]);
+    expect(html.match(/<nav\b[^>]*>/g)).toEqual([
+      expect.stringMatching(/aria-label="Principal"/),
+      expect.stringMatching(/aria-label="Idioma"/),
+    ]);
   });
 
   it('lists the six section links in order, numbered, with their anchors', () => {
-    const nav = html.match(/<nav\b[\s\S]*?<\/nav>/)?.[0] ?? '';
+    const nav = html.match(/<nav\b[^>]*aria-label="Principal"[\s\S]*?<\/nav>/)?.[0] ?? '';
     const links = linksOf(nav);
 
     expect(links.map(({ attrs }) => attribute(attrs, 'href'))).toEqual(NAV_LINKS.map(({ anchor }) => `#${anchor}`));
@@ -40,12 +43,12 @@ describe('SiteNav', () => {
     expect(nav).toMatch(/<ul\b[\s\S]*<li\b/);
   });
 
-  it('puts the focusable elements in order: brand, menu button, six links', () => {
+  it('puts the focusable elements in order: brand, menu button, six links, language link', () => {
     const focusable = [...html.matchAll(/<(a|button)\b([^>]*)>/g)].map(([, tag, attrs = '']) =>
       tag === 'button' ? 'button' : attribute(attrs, 'href'),
     );
 
-    expect(focusable).toEqual(['#top', 'button', ...NAV_LINKS.map(({ anchor }) => `#${anchor}`)]);
+    expect(focusable).toEqual(['#top', 'button', ...NAV_LINKS.map(({ anchor }) => `#${anchor}`), '/en/']);
   });
 
   it('has no skip link (removed from the spec: landmarks and headings already bypass the bar)', () => {
@@ -72,8 +75,57 @@ describe('SiteNav', () => {
     expect(textOf(html.match(/<button\b[\s\S]*?<\/button>/)?.[0] ?? '')).toBe('Menú');
   });
 
-  it('marks no link as current without JavaScript', () => {
-    expect(html).not.toContain('aria-current');
+  it('marks no section link as current without JavaScript', () => {
+    const nav = html.match(/<nav\b[^>]*aria-label="Principal"[\s\S]*?<\/nav>/)?.[0] ?? '';
+    expect(nav).not.toContain('aria-current');
+  });
+});
+
+describe('language selector (specs/015-i18n, CA-3.1)', () => {
+  const render = async (locale: 'es' | 'en') => {
+    const container = await AstroContainer.create();
+    const html = await container.renderToString(SiteNav, { props: { name: 'Ana Cruz', locale } });
+    const selector = html.match(/<nav\b[^>]*aria-label="(Idioma|Language)"[\s\S]*?<\/nav>/)?.[0] ?? '';
+    return { html, selector };
+  };
+
+  it.each([
+    ['es', 'Idioma', 'ES', { href: '/en/', hreflang: 'en', lang: 'en', label: 'English', text: 'EN' }],
+    ['en', 'Language', 'EN', { href: '/', hreflang: 'es', lang: 'es', label: 'Español', text: 'ES' }],
+  ] as const)('in %s: named "%s", shows the current %s and links the other home', async (locale, label, current, other) => {
+    const { html, selector } = await render(locale);
+    const links = linksOf(selector);
+    // The current language: its tag and its content (the marker span and the code).
+    const currentTag = selector.match(/<(\w+)\b[^>]*aria-current="true"[^>]*>((?:<span\b[^>]*><\/span>)?[^<]*)<\/\1>/);
+
+    expect(html).toMatch(new RegExp(`<nav\\b[^>]*aria-label="${label}"`));
+    expect(links).toHaveLength(1);
+    expect(attribute(links[0]?.attrs ?? '', 'href')).toBe(other.href);
+    expect(attribute(links[0]?.attrs ?? '', 'hreflang')).toBe(other.hreflang);
+    expect(attribute(links[0]?.attrs ?? '', 'lang')).toBe(other.lang);
+    expect(attribute(links[0]?.attrs ?? '', 'aria-label')).toBe(other.label);
+    expect(textOf(links[0]?.inner ?? '')).toBe(other.text);
+    expect(currentTag?.[1]).not.toBe('a');
+    expect(accessibleTextOf(currentTag?.[2] ?? '')).toBe(current);
+    expect(currentTag?.[2]).toMatch(/site-nav-marker[^>]*aria-hidden="true"|aria-hidden="true"[^>]*site-nav-marker/);
+  });
+
+  it.each(['es', 'en'] as const)('in %s: reads "ES / EN", with the bar hidden from assistive technology', async (locale) => {
+    const { selector } = await render(locale);
+
+    expect(textOf(selector)).toBe('ES/EN');
+    expect(selector).toMatch(/<span\b[^>]*aria-hidden="true"[^>]*>\/<\/span>/);
+  });
+
+  it('is the last element of the bar, after the main navigation and outside the menu panel', async () => {
+    const { html } = await render('es');
+    const order = [...html.matchAll(/<a\b[^>]*class="site-brand"[^>]*>|<button\b[^>]*>|<nav\b[^>]*>/g)].map(([tag]) =>
+      tag.startsWith('<a') ? 'brand' : tag.startsWith('<button') ? 'button' : (attribute(tag, 'aria-label') ?? ''),
+    );
+    const list = html.match(/<ul\b[^>]*id="site-nav-list"[\s\S]*?<\/ul>/)?.[0] ?? '';
+
+    expect(order).toEqual(['brand', 'button', 'Principal', 'Idioma']);
+    expect(list).not.toMatch(/hreflang/);
   });
 });
 

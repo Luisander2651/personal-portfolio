@@ -197,7 +197,7 @@ Leyenda: `[ ]` pendiente · `[x]` hecha · `[-]` obsoleta · una tarea `[ ]` con
   - Tests en verde; `bun run test` y `bun run build` en verde.
   - Comprobación manual: `og-image-en.png` contra el artboard `Imagen OG en inglés 1200×630`.
 
-### [ ] T07 — Selector de idioma en la barra
+### [x] T07 — Selector de idioma en la barra
 
 - **Criterios**: CA-3.1, CA-3.2, CA-3.4, CA-6.3
 - **Diseño**: `A · Índice — Escritorio 1440`, `A · Índice — Móvil 390` · `M-1`
@@ -298,3 +298,5 @@ Leyenda: `[ ]` pendiente · `[x]` hecha · `[-]` obsoleta · una tarea `[ ]` con
 | 2026-10-18 | Implementación (T06) | `seo.ts`: `canonicalUrl(site, locale)`, `alternateLinks` (es, en y x-default → español), `og:locale` por idioma con `og:locale:alternate` del otro, imagen OG por idioma y JSON-LD con la canónica del idioma; `SeoHead` recibe `locale`; sitemap con las dos homes. `HomePage.astro` no necesitó cambios (ya pasaba `lang`) | `<title>` y description de `/` sin cambios |
 | 2026-10-18 | Implementación (T06) | Archivo fuera de la tarea, confirmado: `BaseLayout.astro` pasa `lang` a `SeoHead` como `locale` | Era la única vía para que la cabecera conociera el idioma de la página |
 | 2026-10-18 | Implementación (T06) | `og-image-en.png` (147 kB) generada como en la spec 012: HTML con la composición del artboard `OG-EN` y los datos de `profile/en/profile.md`, renderizado con Chrome headless fuera del repositorio; calibrado antes con la versión española frente a `og-image.png` (marca cuadrada, tarjeta en y=136, etiquetas Geist Mono 18/400) | Aprobada por el usuario frente al artboard |
+| 2026-10-18 | Implementación (T07) | Selector `nav.site-lang` como último elemento de la barra ("ES / EN": actual con punto de luz y `aria-current`, barra decorativa, enlace con `hreflang`, `lang` y nombre accesible); punto de corte de la barra a 1120px; por debajo, `order` lleva la lista a su propia fila y el botón "Menú" toma el margen automático; desde 1120px el margen automático pasa a la lista para juntarla con el selector | Medido en `/` y `/en/` a 1120, 1200, 1280, 1440 y 1920px: sin desbordar y en una fila, así que la separación entre enlaces sigue en `--space-1` |
+| 2026-10-18 | Implementación (T07) | Archivos fuera de la tarea: `components-locale.test.ts` (T04) y `home-en.test.ts` (T05) recogían todos los enlaces de la cabecera; ahora solo los de la nav principal | Ajuste mecánico: el enlace de idioma es un enlace más de la cabecera |

@@ -73,7 +73,8 @@ describe('English home (dist/en/index.html)', () => {
   });
 
   it('names the navigation "Main", the menu button "Menu" and links the six English sections', () => {
-    const header = html.match(/<header class="site-nav"[\s\S]*?<\/header>/)?.[0] ?? '';
+    // The bar without its language selector (T07): brand, menu button and main navigation.
+    const header = (html.match(/<header class="site-nav"[\s\S]*?<\/header>/)?.[0] ?? '').replace(/<nav class="site-lang"[\s\S]*?<\/nav>/, '');
     const nav = header.match(/<nav\b[^>]*>/)?.[0] ?? '';
     const links = [...header.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].map(([, attrs = '', inner = '']) => ({
       href: attribute(attrs, 'href'),

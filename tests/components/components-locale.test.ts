@@ -104,7 +104,8 @@ describe('components in English', () => {
     const html = await container.renderToString(SiteNav, { props: { name: 'Ana Cruz', locale: 'en' } });
     const button = html.match(/<button\b[^>]*>([\s\S]*?)<\/button>/)?.[1] ?? '';
     const nav = html.match(/<nav\b[^>]*>/)?.[0] ?? '';
-    const links = [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].slice(1);
+    const main = html.match(/<nav\b[^>]*aria-label="Main"[\s\S]*?<\/nav>/)?.[0] ?? '';
+    const links = [...main.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)];
 
     expect(textOf(button)).toBe(en.nav.menu);
     expect(attribute(nav, 'aria-label')).toBe(en.nav.label);
