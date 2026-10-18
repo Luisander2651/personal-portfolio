@@ -1,7 +1,7 @@
 ---
 id: 015
 title: Versión en inglés
-status: active
+status: done
 created: 2026-10-02
 updated: 2026-10-18
 depends_on: [001, 003, 004, 005, 006, 007, 008, 009, 010, 011, 012, 013, 014]
@@ -311,3 +311,4 @@ mostrarse por debajo de 1120px (antes 1024px).
 | 2026-10-18 | Contradicción | El usuario reescribe el texto de "Desarrollo asistido por IA" en `docs/cv.md` y `docs/cv.en.md` (Claude Code, validación de arquitectura y control de calidad) vs. CA-1.5 (el contenido en español de la home no cambia) | Se acepta como excepción a CA-1.5, a petición del usuario durante T01: cambia ese único texto de la sección de tecnologías en español | usuario |
 | 2026-10-18 | Contradicción | El usuario actualiza DentissaApp — Dental Practice Management Platform en `docs/cv.md` (sigue finalizado; en producción en DigitalOcean con Let's Encrypt, Cloudflare y UFW, Cloudflare R2 para la galería y las certificaciones, colas de Laravel para WhatsApp y correos, pruebas con PHPUnit, Pest y Mockery) vs. "Ningún dato profesional nuevo" y CA-1.5 | Se acepta como excepción, a petición del usuario durante T01, para traducir el CV una sola vez: cambian los logros y el stack de ese proyecto en la home en español; las nuevas tecnologías no se añaden a "Habilidades técnicas" (spec futura) | usuario |
 | 2026-10-18 | Diseño | Selector, 404 bilingüe e imagen OG | Selector A · Índice ("ES / EN" mono al final de la barra, punto de luz en el actual); 404 A · Apilado; imagen OG con la composición de la spec 012; sin tokens nuevos; constante "breakpoint de navegación" (1120px) y patrón "Selector de idioma" a incorporar al sistema en la primera tarea del plan | /design-spec |
+| 2026-10-18 | Cierre | Estado de la spec | `done`: plan 015 completado (T01–T11), 1082 tests y build en verde, Lighthouse móvil ≥ 99 en `/` y `/en/`, y producción comprobada (`/en/` 200 con sus seis secciones, `/` sin cambios salvo lo aprobado, `/en/` inexistente → 404 bilingüe). Refinamiento final: en móvil el selector se muestra a la izquierda de "Menú" | /implement |

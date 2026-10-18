@@ -76,7 +76,7 @@ están fijados: al terminar una spec, la siguiente es la primera `pendiente` de 
 | 012 | `seo-metadata` | ✅ done | Favicon, imagen Open Graph, sitemap y `robots.txt` |
 | 013 | `not-found-page` | ✅ done | Página 404 con el estilo del sitio y enlace a la home |
 | 014 | `deployment` | ✅ done | Conectar el repositorio a un hosting estático y verificar el sitio publicado; el hosting se elige en `/spec` |
-| 015 | `i18n` | 🟦 active | Versión en inglés en `/en/` (traducción fiel de `cv.md` en `docs/cv.en.md`), selector "ES / EN" en la nav, `hreflang`, imagen OG en inglés y 404 bilingüe |
+| 015 | `i18n` | ✅ done | Versión en inglés en `/en/` (traducción fiel de `cv.md` en `docs/cv.en.md`), selector "ES / EN" en la nav, `hreflang`, imagen OG en inglés y 404 bilingüe |
 
 ### Reglas del roadmap
 

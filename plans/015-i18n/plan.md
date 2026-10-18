@@ -3,7 +3,7 @@ id: 015
 title: Versión en inglés
 spec: specs/015-i18n/spec.md
 design: designs/015-i18n/design.md
-status: approved
+status: done
 created: 2026-10-18
 updated: 2026-10-18
 ---
@@ -273,7 +273,7 @@ Leyenda: `[ ]` pendiente · `[x]` hecha · `[-]` obsoleta · una tarea `[ ]` con
   - Tests en verde; `bun run test` y `bun run build` en verde.
   - Comprobación manual a 390px con y sin JavaScript, en `/` y `/en/`.
 
-### [ ] T10 — Verificación final
+### [x] T10 — Verificación final
 
 - **Criterios**: todos
 - **Diseño**: todas las pantallas de `design.md`
@@ -325,3 +325,4 @@ Leyenda: `[ ]` pendiente · `[x]` hecha · `[-]` obsoleta · una tarea `[ ]` con
 | 2026-10-18 | Replanificación | Durante T10 el usuario pide en móvil el selector a la izquierda de "Menú" (estética); `designs/015-i18n/design.md` y el sistema de diseño se actualizan (opción A: solo orden visual) | Nueva tarea T11 antes de la verificación final; T10 sigue siendo la última |
 | 2026-10-18 | Implementación (T11) | Por debajo de 1120px: margen automático en el selector, `order: 1` en el botón "Menú" y `order: 2` en la lista; el botón deja de llevar margen automático. Medido a 390px en `/` y `/en/`: "Menú" llega al borde del contenido y el selector queda a `--space-2`; sin JavaScript, el selector junto al borde derecho y la lista debajo; escritorio sin cambios | Aprobado por el usuario |
 | 2026-10-18 | Verificación (T10) | 1082 tests y build en verde; cada CA con su test o comprobación (CA-2.1 aprobación del usuario; CA-6.4 y CA-6.5 manuales); CA-1.5 comparando `dist/index.html` con el del commit anterior a la spec (worktree temporal): mismo `<title>`, descripción, ids y textos salvo las dos excepciones aprobadas en T01, y solo se añaden el selector, los `hreflang` y `og:locale:alternate`; contraste AA de los colores nuevos (texto 17.1:1, secundario 13.5:1, atenuado 6.8:1, cian 11.1:1); teclado y reduced motion revisados en T07, T09 y T11; Lighthouse (móvil, DevTools sobre `bun run preview`, medido por el usuario) en `/` y `/en/`: 100 en todas las categorías salvo un 99, sin fallos de `hreflang` | Pendiente: comprobación en producción tras el `git push` del usuario (CA-6.5) |
+| 2026-10-18 | Verificación (T10) | Producción (CA-6.5): `/` 200 con `lang="es"`, mismo título y las seis anclas en español; `/en/` 200 con `lang="en"` y sus seis secciones; `/en/ruta-que-no-existe` 404 con la página bilingüe; Lighthouse en producción casi 100 (usuario) | Plan completado: plan y spec en `done` |
