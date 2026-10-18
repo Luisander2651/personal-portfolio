@@ -3,7 +3,7 @@ id: 015
 title: Versión en inglés
 status: active
 created: 2026-10-02
-updated: 2026-10-02
+updated: 2026-10-18
 depends_on: [001, 003, 004, 005, 006, 007, 008, 009, 010, 011, 012, 013, 014]
 ---
 
@@ -114,8 +114,8 @@ pasar de un idioma a otro, y los buscadores reciben cada versión enlazada con l
 - **CA-3.2**
   - **Dado** cualquier ancho de pantalla, con o sin JavaScript
   - **Cuando** carga cualquiera de las dos homes
-  - **Entonces** el selector es visible en la barra sin abrir el menú (por debajo de 1024px
-    queda fuera del desplegable "Menú" / "Menu")
+  - **Entonces** el selector es visible en la barra sin abrir el menú (por debajo de 1120px,
+    punto de corte del menú fijado en el diseño, queda fuera del desplegable "Menú" / "Menu")
 - **CA-3.3**
   - **Dado** un visitante con JavaScript activo cuya sección activa es, por ejemplo,
     "Proyectos"
@@ -264,12 +264,14 @@ generan a partir de estos datos en el idioma de cada página.
 
 ## Diseño
 
-Pendiente: ejecutar `/design-spec 015`.
+- **Canvas**: https://claude.ai/artifact/9DY16FKnibfWRNGYo1pv6y
+- **Especificación**: [`designs/015-i18n/design.md`](../../designs/015-i18n/design.md)
 
-Qué debe diseñarse: el selector "ES / EN" en la barra (escritorio y móvil, junto al botón
-"Menú" y fuera del desplegable), la 404 bilingüe y la imagen Open Graph en inglés
-(`og-image-en.png`, misma composición que la española). El selector es discreto y no compite
-con los enlaces de sección; cambiar de idioma es una navegación normal entre páginas.
+Selector **A · Índice**: "ES / EN" en mono como último elemento de la barra en todos los anchos
+(a la derecha del botón "Menú" por debajo de 1120px), con el punto de luz en el idioma actual. 404
+**A · Apilado**: la de la spec 013 sin cambios y, debajo, el bloque en inglés con separador "EN".
+Imagen Open Graph en inglés con la composición de la spec 012. El menú desplegable pasa a
+mostrarse por debajo de 1120px (antes 1024px).
 
 ## Fuera de alcance
 
@@ -305,3 +307,5 @@ con los enlaces de sección; cambiar de idioma es una navegación normal entre p
 | 2026-10-02 | Implícita | JavaScript | Presupuesto de la home ≤ 3 kB con gzip, sin dependencias; el destino del selector se suma al script de la navegación | constitution.md §3, specs/010-navigation |
 | 2026-10-02 | Implícita | Dependencias | Ninguna nueva; si hace falta, i18n integrada de Astro con español sin prefijo | constitution.md §1 |
 | 2026-10-02 | Implícita | Textos de interfaz | Un único lugar por idioma con las mismas claves (tests) | constitution.md §4 |
+| 2026-10-18 | Contradicción | El selector no cabe en la barra en línea entre 1024px y ~1120px y CA-3.2 fijaba el menú por debajo de 1024px | El menú desplegable pasa a mostrarse por debajo de 1120px; se corrige CA-3.2; supera el punto de corte de 1024px de la spec 010 (CA de menú y barra en línea) | usuario, /design-spec, specs/010-navigation |
+| 2026-10-18 | Diseño | Selector, 404 bilingüe e imagen OG | Selector A · Índice ("ES / EN" mono al final de la barra, punto de luz en el actual); 404 A · Apilado; imagen OG con la composición de la spec 012; sin tokens nuevos; constante "breakpoint de navegación" (1120px) y patrón "Selector de idioma" a incorporar al sistema en la primera tarea del plan | /design-spec |
