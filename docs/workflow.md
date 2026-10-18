@@ -77,6 +77,7 @@ están fijados: al terminar una spec, la siguiente es la primera `pendiente` de 
 | 013 | `not-found-page` | ✅ done | Página 404 con el estilo del sitio y enlace a la home |
 | 014 | `deployment` | ✅ done | Conectar el repositorio a un hosting estático y verificar el sitio publicado; el hosting se elige en `/spec` |
 | 015 | `i18n` | ✅ done | Versión en inglés en `/en/` (traducción fiel de `cv.md` en `docs/cv.en.md`), selector "ES / EN" en la nav, `hreflang`, imagen OG en inglés y 404 bilingüe |
+| 016 | `skills-update` | ⬜ pendiente | Llevar a "Habilidades técnicas" de `cv.md` y `cv.en.md` las tecnologías nuevas del stack de DentissaApp que aún no están ahí (Laravel Queues, Cloudflare R2, DigitalOcean, Cloudflare, Let's Encrypt, UFW, PHPUnit, Pest y Mockery), aplazadas en la spec 015 (registro de decisiones, T01); categorías e iconos se deciden en `/spec` |
 
 ### Reglas del roadmap
 
