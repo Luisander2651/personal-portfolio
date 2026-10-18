@@ -3,7 +3,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import SiteNav from '../../src/components/SiteNav.astro';
 import { SECTION_ANCHORS, type SectionKey } from '../../src/lib/i18n';
 import { NAV_LINKS } from '../../src/lib/navigation';
-import indexSource from '../../src/pages/index.astro?raw';
+import indexSource from '../../src/components/HomePage.astro?raw';
 
 const componentSources = import.meta.glob('/src/components/*.astro', { query: '?raw', import: 'default', eager: true }) as Record<
   string,

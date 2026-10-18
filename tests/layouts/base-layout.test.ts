@@ -23,6 +23,12 @@ describe('BaseLayout', () => {
     expect(html).toMatch(/<html[^>]*\slang="es"/);
   });
 
+  it('declares the language it is given (specs/015-i18n)', async () => {
+    const container = await AstroContainer.create();
+    const english = await container.renderToString(BaseLayout, { props: { ...props, lang: 'en' } });
+    expect(english).toMatch(/<html[^>]*\slang="en"/);
+  });
+
   it('declares charset and viewport', () => {
     expect(html).toMatch(/<meta charset="utf-8"/i);
     expect(html).toMatch(/<meta name="viewport" content="width=device-width, initial-scale=1"/);

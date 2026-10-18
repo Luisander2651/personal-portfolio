@@ -59,6 +59,24 @@ describe('tech icons', () => {
     expect(techIconsSource).toMatch(/CC0/);
   });
 
+  describe('English names (specs/015-i18n)', () => {
+    const files = (pattern: Record<string, { frontmatter: SkillFrontmatter }>): Record<string, SkillFrontmatter> =>
+      Object.fromEntries(Object.entries(pattern).map(([path, { frontmatter }]) => [path.split('/').at(-1) ?? path, frontmatter]));
+    const spanish = files(import.meta.glob<{ frontmatter: SkillFrontmatter }>('/src/content/skills/*.md', { eager: true }));
+    const english = files(import.meta.glob<{ frontmatter: SkillFrontmatter }>('/src/content/skills/en/*.md', { eager: true }));
+    const pairs = Object.entries(english)
+      .filter(([, { presentation }]) => presentation === 'icons')
+      .flatMap(([file, { items }]) => items.map((item, index) => [item, spanish[file]?.items[index] ?? ''] as const));
+
+    it('pairs the 29 English items with their Spanish names', () => {
+      expect(pairs).toHaveLength(29);
+    });
+
+    it.each(pairs)('draws "%s" with the icon of "%s"', (item, spanishItem) => {
+      expect(getTechIcon(item)).toBe(getTechIcon(spanishItem));
+    });
+  });
+
   it('throws for an item without icon', () => {
     expect(() => getTechIcon('Tecnología desconocida')).toThrow(/Tecnología desconocida/);
   });

@@ -1,7 +1,7 @@
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { beforeAll, describe, expect, it } from 'vitest';
 import EducationSection from '../../src/components/EducationSection.astro';
-import indexSource from '../../src/pages/index.astro?raw';
+import indexSource from '../../src/components/HomePage.astro?raw';
 
 const entry = (id: string, order: number, status: 'completed' | 'in-progress', startYear: number, endYear: number) => ({
   id,

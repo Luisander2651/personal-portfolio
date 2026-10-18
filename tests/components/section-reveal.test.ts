@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import sectionRevealSource from '../../src/components/SectionReveal.astro?raw';
-import indexSource from '../../src/pages/index.astro?raw';
+import indexSource from '../../src/components/HomePage.astro?raw';
 
 type Rule = { selector: string; body: string };
 

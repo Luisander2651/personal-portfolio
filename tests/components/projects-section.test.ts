@@ -1,7 +1,7 @@
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { beforeAll, describe, expect, it } from 'vitest';
 import ProjectsSection from '../../src/components/ProjectsSection.astro';
-import indexSource from '../../src/pages/index.astro?raw';
+import indexSource from '../../src/components/HomePage.astro?raw';
 
 const project = (id: string, order: number, featured: boolean, achievements: string[]) => ({
   id,

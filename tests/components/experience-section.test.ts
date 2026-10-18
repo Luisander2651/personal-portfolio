@@ -1,7 +1,7 @@
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { beforeAll, describe, expect, it } from 'vitest';
 import ExperienceSection from '../../src/components/ExperienceSection.astro';
-import indexSource from '../../src/pages/index.astro?raw';
+import indexSource from '../../src/components/HomePage.astro?raw';
 
 const entry = (id: string, company: string, achievements: string[]) => ({
   id,

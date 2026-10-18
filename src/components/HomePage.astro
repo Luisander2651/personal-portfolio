@@ -1,0 +1,89 @@
+---
+/*
+ * The home page in one language (specs/015-i18n): navigation, hero, the six sections, the shared
+ * reveal and spotlight, and the footer, with the profile and collections of that language.
+ * `src/pages/index.astro` (Spanish) and `src/pages/en/index.astro` (English) only render it.
+ */
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { entriesForLocale, entryId, type Locale } from '../lib/locale';
+import { getPageMeta } from '../lib/page-meta';
+import { groupProjectsForSection } from '../lib/projects';
+import { groupSkillsForSection } from '../lib/skills';
+import AboutSection from './AboutSection.astro';
+import CardSpotlight from './CardSpotlight.astro';
+import EducationSection from './EducationSection.astro';
+import ExperienceSection from './ExperienceSection.astro';
+import HomeHero from './HomeHero.astro';
+import LanguagesSection from './LanguagesSection.astro';
+import ProjectsSection from './ProjectsSection.astro';
+import SectionReveal from './SectionReveal.astro';
+import SiteFooter from './SiteFooter.astro';
+import SiteNav from './SiteNav.astro';
+import TechStackSection from './TechStackSection.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const profile = await getEntry('profile', entryId('profile', locale));
+if (!profile) {
+  throw new Error(`Missing profile entry for "${locale}" in src/content/profile/`);
+}
+
+const { title, description } = getPageMeta(profile.data);
+const site = Astro.site;
+if (!site) {
+  throw new Error('Missing `site` in astro.config.mjs');
+}
+const {
+  name,
+  role,
+  location,
+  featuredStack,
+  github,
+  linkedin,
+  email,
+  summary,
+  practicalExperience,
+  focusAreas,
+  languages,
+} = profile.data;
+const skillGroups = groupSkillsForSection(entriesForLocale(await getCollection('skills'), locale));
+const projectGroups = groupProjectsForSection(entriesForLocale(await getCollection('projects'), locale));
+const experiences = entriesForLocale(await getCollection('experience'), locale);
+const education = entriesForLocale(await getCollection('education'), locale);
+/** Year of the build, for the footer copyright (specs/011-footer, CA-1.3). */
+const buildYear = new Date().getFullYear();
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  lang={locale}
+  seo={{ profile: { name, role, location, email, github, linkedin }, site }}
+>
+  <SiteNav name={name} locale={locale} />
+  <main id="contenido">
+    <HomeHero
+      name={name}
+      role={role}
+      location={location}
+      featuredStack={featuredStack}
+      github={github}
+      linkedin={linkedin}
+      email={email}
+      locale={locale}
+    />
+    <AboutSection summary={summary} practicalExperience={practicalExperience} focusAreas={focusAreas} locale={locale} />
+    <TechStackSection icons={skillGroups.icons} tags={skillGroups.tags} text={skillGroups.text} locale={locale} />
+    <ProjectsSection featured={projectGroups.featured} rest={projectGroups.rest} locale={locale} />
+    <ExperienceSection experiences={experiences} locale={locale} />
+    <EducationSection entries={education} locale={locale} />
+    <LanguagesSection languages={languages} locale={locale} />
+    <SectionReveal />
+    <CardSpotlight />
+  </main>
+  <SiteFooter name={name} role={role} email={email} github={github} linkedin={linkedin} year={buildYear} locale={locale} />
+</BaseLayout>

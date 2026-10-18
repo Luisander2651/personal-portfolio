@@ -3,7 +3,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import AboutSection from '../../src/components/AboutSection.astro';
 import aboutSource from '../../src/components/AboutSection.astro?raw';
 import sectionHeaderSource from '../../src/components/SectionHeader.astro?raw';
-import indexSource from '../../src/pages/index.astro?raw';
+import indexSource from '../../src/components/HomePage.astro?raw';
 
 const props = {
   summary: 'Resumen de prueba con varias frases. Segunda frase del resumen.',

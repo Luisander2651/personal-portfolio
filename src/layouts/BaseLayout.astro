@@ -3,6 +3,7 @@ import { Font } from 'astro:assets';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import SeoHead from '../components/SeoHead.astro';
+import { DEFAULT_LOCALE, type Locale } from '../lib/locale';
 import type { PersonProfile } from '../lib/seo';
 
 interface Props {
@@ -12,16 +13,18 @@ interface Props {
   seo?: { profile: PersonProfile; site: URL | string };
   /** Asks search engines not to index the page (the 404, specs/013-not-found-page). */
   noindex?: boolean;
+  /** Language of the document (specs/015-i18n); Spanish unless the page says otherwise. */
+  lang?: Locale;
 }
 
 /** Same value as `--color-bg` (a meta tag cannot read CSS variables; a test keeps them equal). */
 const THEME_COLOR = '#05070D';
 
-const { title, description, seo, noindex = false } = Astro.props;
+const { title, description, seo, noindex = false, lang = DEFAULT_LOCALE } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

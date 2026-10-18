@@ -47,9 +47,21 @@ const TECH_ICONS: Readonly<Record<string, TechIcon>> = {
   "OAuth 2.0 (GitHub, Google)": { kind: 'line', slug: "key", paths: ["M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z","M17.5 7.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0"] },
 };
 
-/** Returns the icon of a tech stack item, by its exact name in the CV. */
+/**
+ * English names of `docs/cv.en.md` that differ from the Spanish ones (specs/015-i18n): they take
+ * the icon of their Spanish name. Names that are the same in both languages need no entry.
+ */
+const ENGLISH_NAMES: Readonly<Record<string, string>> = {
+  'REST APIs': 'APIs REST',
+  'Linux (basic level)': 'Linux (nivel básico)',
+  'Native Android (Java, Kotlin)': 'Android nativo (Java, Kotlin)',
+  'JWT authentication': 'autenticación con JWT',
+  'JUnit for unit and integration testing': 'JUnit para pruebas unitarias y de integración',
+};
+
+/** Returns the icon of a tech stack item, by its exact name in the CV (Spanish or English). */
 export function getTechIcon(item: string): TechIcon {
-  const icon = TECH_ICONS[item];
+  const icon = TECH_ICONS[ENGLISH_NAMES[item] ?? item];
   if (!icon) {
     throw new Error(`Missing tech icon for "${item}"`);
   }
