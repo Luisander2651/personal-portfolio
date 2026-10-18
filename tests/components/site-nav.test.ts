@@ -1,6 +1,7 @@
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { beforeAll, describe, expect, it } from 'vitest';
 import SiteNav from '../../src/components/SiteNav.astro';
+import { SECTION_ANCHORS, type SectionKey } from '../../src/lib/i18n';
 import { NAV_LINKS } from '../../src/lib/navigation';
 import indexSource from '../../src/pages/index.astro?raw';
 
@@ -80,7 +81,7 @@ describe('home page', () => {
   const main = indexSource.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
 
   it('renders SiteNav with the profile name before main, and main with its content id', () => {
-    expect(indexSource).toMatch(/<SiteNav\s+name=\{\s*name\s*\}\s*\/>\s*<main\b/);
+    expect(indexSource).toMatch(/<SiteNav\s+name=\{\s*name\s*\}\s+locale=\{\s*locale\s*\}\s*\/>\s*<main\b/);
     expect(indexSource).toMatch(/<main\s+id="contenido"\s*>/);
   });
 
@@ -88,8 +89,9 @@ describe('home page', () => {
     const components = [...main.matchAll(/<([A-Z]\w*)[\s/>]/g)].map(([, name]) => name);
     const sectionIds = components.flatMap((name) => {
       const source = componentSources[`/src/components/${name}.astro`] ?? '';
-      const id = source.match(/<section\s[^>]*\bid="([^"{]+)"/)?.[1];
-      return id ? [id] : [];
+      // Each section takes its anchor from the dictionary entry it reads (`UI[locale].sections.<key>`).
+      const key = source.match(/UI\[locale\]\.sections\.(\w+)/)?.[1] as SectionKey | undefined;
+      return key && /<section\s[^>]*\bid=\{anchor\}/.test(source) ? [SECTION_ANCHORS.es[key]] : [];
     });
 
     expect(sectionIds).toEqual(NAV_LINKS.map(({ anchor }) => anchor));

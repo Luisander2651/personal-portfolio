@@ -5,6 +5,8 @@
  * shared reveal script; no JavaScript of its own.
  */
 import { contactLinks, copyrightLine } from '../lib/contact';
+import { UI } from '../lib/i18n';
+import { DEFAULT_LOCALE, type Locale } from '../lib/locale';
 import ContactIcon from './ContactIcon.astro';
 
 interface Props {
@@ -14,10 +16,11 @@ interface Props {
   github: string;
   linkedin: string;
   year: number;
+  locale?: Locale;
 }
 
-const { name, role, email, github, linkedin, year } = Astro.props;
-const links = contactLinks({ email, github, linkedin });
+const { name, role, email, github, linkedin, year, locale = DEFAULT_LOCALE } = Astro.props;
+const links = contactLinks({ email, github, linkedin }, locale);
 ---
 
 <footer class="site-footer">
@@ -28,7 +31,7 @@ const links = contactLinks({ email, github, linkedin });
         <p class="site-footer-role">{role}</p>
       </div>
 
-      <nav aria-label="Contacto">
+      <nav aria-label={UI[locale].contact.label}>
         <ul class="site-footer-links">
           {
             links.map(({ service, text, href, icon }) => (

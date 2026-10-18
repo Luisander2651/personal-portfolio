@@ -1,5 +1,7 @@
 ---
 import { buildProfileCodeLines } from '../lib/hero-code';
+import { UI } from '../lib/i18n';
+import { DEFAULT_LOCALE, type Locale } from '../lib/locale';
 import ContactIcon from './ContactIcon.astro';
 
 interface Props {
@@ -10,16 +12,18 @@ interface Props {
   github: string;
   linkedin: string;
   email: string;
+  locale?: Locale;
 }
 
-const { name, role, location, featuredStack, github, linkedin, email } = Astro.props;
+const { name, role, location, featuredStack, github, linkedin, email, locale = DEFAULT_LOCALE } = Astro.props;
 
 const codeLines = buildProfileCodeLines({ name, role, featuredStack });
+const text = UI[locale];
 
 const links = [
-  { label: 'GitHub', href: github, icon: 'github' },
-  { label: 'LinkedIn', href: linkedin, icon: 'linkedin' },
-  { label: 'Correo', href: `mailto:${email}`, icon: 'mail' },
+  { label: text.contact.github, href: github, icon: 'github' },
+  { label: text.contact.linkedin, href: linkedin, icon: 'linkedin' },
+  { label: text.contact.email, href: `mailto:${email}`, icon: 'mail' },
 ] as const;
 ---
 
@@ -46,7 +50,7 @@ const links = [
     <article class="hero-card">
       <div class="hero-meta">
         <span class="hero-location">{location}</span>
-        <span class="hero-indicator" aria-hidden="true">render(profile)</span>
+        <span class="hero-indicator" aria-hidden="true">{text.decorative.heroIndicator}</span>
       </div>
       <div class="hero-identity">
         <h1 id="hero-name">{name}</h1>

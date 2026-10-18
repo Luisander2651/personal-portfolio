@@ -130,7 +130,7 @@ Leyenda: `[ ]` pendiente · `[x]` hecha · `[-]` obsoleta · una tarea `[ ]` con
   - Tests en verde; `bun run test` y `bun run build` en verde.
   - Ningún texto de interfaz queda en `src/lib/` fuera de `i18n.ts`.
 
-### [ ] T04 — Componentes sin textos incrustados
+### [x] T04 — Componentes sin textos incrustados
 
 - **Criterios**: CA-1.3, CA-1.5
 - **Diseño**: —
@@ -290,3 +290,4 @@ Leyenda: `[ ]` pendiente · `[x]` hecha · `[-]` obsoleta · una tarea `[ ]` con
 | 2026-10-18 | Implementación (T02) | 19 entradas en `en/`; los ids ingleses llevan el prefijo `en/` (cargador `glob` de Astro) y el filtro `entriesForLocale` separa los idiomas; `entries.test.ts` comprueba los dos CV con las mismas reglas y conserva las comprobaciones fijas en español. `dist/index.html` idéntico byte a byte al de antes de la tarea | Sin filtrar, la home recibía las dos versiones (el build falla por órdenes de categoría duplicados) |
 | 2026-10-18 | Implementación (T03) | `src/lib/i18n.ts` con `UI.es`/`UI.en`, `SECTION_ANCHORS` (correspondencia de anclas, separada de los textos), `homePath`, `otherLocale` y `languageSwitchHref`; `navLinks`, `sectionAnchors`, `statusLabel`, `contactLinks` reciben el idioma (por defecto `es`); `getNotFoundMeta` con el título bilingüe de CA-5.2 (el `<title>` de `dist/404.html` cambia ya en esta tarea) | API compatible: la home en español no cambia hasta T04 |
 | 2026-10-18 | Implementación (T03) | Archivo fuera de la tarea, confirmado: el script de `SiteNav.astro` usa `sectionAnchors()` en lugar de `NAV_LINKS` (y su test lo exige), y los constructores del diccionario llevan `/* @__PURE__ */` | Si no, el diccionario entero en los dos idiomas llegaba al JavaScript de la home; con el cambio solo llegan las anclas: 2359 → 2410 B con gzip (scripts unidos, método de la spec 012) |
+| 2026-10-18 | Implementación (T04) | Prop `locale` opcional (por defecto `es`) en los doce componentes; cada sección toma ancla y `h2` de `UI[locale].sections` y el `headingId` es `{ancla}-title`; `index.astro` pasa `locale`. Los tests en inglés y el recorrido de textos incrustados van en un archivo nuevo, `tests/components/components-locale.test.ts`; `site-nav.test.ts` lee la clave de sección de cada componente en lugar del `id` literal | Los tests existentes en español no cambian; `NotFoundScreen.astro` queda fuera del recorrido hasta T09; `dist/index.html` idéntico byte a byte |

@@ -54,7 +54,7 @@ const buildYear = new Date().getFullYear();
   description={description}
   seo={{ profile: { name, role, location, email, github, linkedin }, site }}
 >
-  <SiteNav name={name} />
+  <SiteNav name={name} locale={locale} />
   <main id="contenido">
     <HomeHero
       name={name}
@@ -64,15 +64,16 @@ const buildYear = new Date().getFullYear();
       github={github}
       linkedin={linkedin}
       email={email}
+      locale={locale}
     />
-    <AboutSection summary={summary} practicalExperience={practicalExperience} focusAreas={focusAreas} />
-    <TechStackSection icons={skillGroups.icons} tags={skillGroups.tags} text={skillGroups.text} />
-    <ProjectsSection featured={projectGroups.featured} rest={projectGroups.rest} />
-    <ExperienceSection experiences={experiences} />
-    <EducationSection entries={education} />
-    <LanguagesSection languages={languages} />
+    <AboutSection summary={summary} practicalExperience={practicalExperience} focusAreas={focusAreas} locale={locale} />
+    <TechStackSection icons={skillGroups.icons} tags={skillGroups.tags} text={skillGroups.text} locale={locale} />
+    <ProjectsSection featured={projectGroups.featured} rest={projectGroups.rest} locale={locale} />
+    <ExperienceSection experiences={experiences} locale={locale} />
+    <EducationSection entries={education} locale={locale} />
+    <LanguagesSection languages={languages} locale={locale} />
     <SectionReveal />
     <CardSpotlight />
   </main>
-  <SiteFooter name={name} role={role} email={email} github={github} linkedin={linkedin} year={buildYear} />
+  <SiteFooter name={name} role={role} email={email} github={github} linkedin={linkedin} year={buildYear} locale={locale} />
 </BaseLayout>

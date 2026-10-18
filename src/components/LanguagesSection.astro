@@ -1,5 +1,7 @@
 ---
 import SectionHeader from './SectionHeader.astro';
+import { UI } from '../lib/i18n';
+import { DEFAULT_LOCALE, type Locale } from '../lib/locale';
 
 type Language = {
   language: string;
@@ -9,14 +11,17 @@ type Language = {
 
 interface Props {
   languages: readonly Language[];
+  locale?: Locale;
 }
 
-const { languages } = Astro.props;
+const { languages, locale = DEFAULT_LOCALE } = Astro.props;
+const { anchor, title } = UI[locale].sections.languages;
+const headingId = `${anchor}-title`;
 ---
 
-<section id="idiomas" class="languages" aria-labelledby="idiomas-title">
+<section id={anchor} class="languages" aria-labelledby={headingId}>
   <div class="languages-inner">
-    <SectionHeader anchor="idiomas" title="Idiomas" headingId="idiomas-title" />
+    <SectionHeader anchor={anchor} title={title} headingId={headingId} locale={locale} />
 
     <div class="languages-list">
       {

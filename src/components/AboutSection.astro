@@ -1,28 +1,33 @@
 ---
 import SectionHeader from './SectionHeader.astro';
+import { UI } from '../lib/i18n';
+import { DEFAULT_LOCALE, type Locale } from '../lib/locale';
 
 interface Props {
   summary: string;
   practicalExperience: readonly string[];
   focusAreas: readonly string[];
+  locale?: Locale;
 }
 
-const { summary, practicalExperience, focusAreas } = Astro.props;
+const { summary, practicalExperience, focusAreas, locale = DEFAULT_LOCALE } = Astro.props;
 
 const groups = [
-  { title: 'Experiencia práctica', points: practicalExperience },
-  { title: 'Enfoque', points: focusAreas },
+  { title: UI[locale].about.practicalExperience, points: practicalExperience },
+  { title: UI[locale].about.focus, points: focusAreas },
 ];
+const { anchor, title } = UI[locale].sections.about;
+const headingId = `${anchor}-title`;
 ---
 
-<section id="sobre-mi" class="about" aria-labelledby="sobre-mi-title">
+<section id={anchor} class="about" aria-labelledby={headingId}>
   <div class="about-inner">
-    <SectionHeader anchor="sobre-mi" title="Sobre mí" headingId="sobre-mi-title" />
+    <SectionHeader anchor={anchor} title={title} headingId={headingId} locale={locale} />
 
     <div class="about-panel" data-reveal>
       <div class="about-panel-header" aria-hidden="true">
-        <span>about.md</span>
-        <span>markdown</span>
+        <span>{UI[locale].about.fileName}</span>
+        <span>{UI[locale].about.fileLanguage}</span>
       </div>
       <div class="about-panel-body">
         <p class="about-summary">{summary}</p>

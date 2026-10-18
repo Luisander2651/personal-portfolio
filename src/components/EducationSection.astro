@@ -3,6 +3,8 @@ import { formatYearRange, sortEducation } from '../lib/education';
 import type { EntryStatus } from '../lib/status';
 import SectionHeader from './SectionHeader.astro';
 import StatusBadge from './StatusBadge.astro';
+import { UI } from '../lib/i18n';
+import { DEFAULT_LOCALE, type Locale } from '../lib/locale';
 
 type Education = {
   id: string;
@@ -20,14 +22,18 @@ type Education = {
 
 interface Props {
   entries: readonly Education[];
+  locale?: Locale;
 }
 
+const { locale = DEFAULT_LOCALE } = Astro.props;
 const entries = sortEducation(Astro.props.entries);
+const { anchor, title } = UI[locale].sections.education;
+const headingId = `${anchor}-title`;
 ---
 
-<section id="formacion" class="education" aria-labelledby="formacion-title">
+<section id={anchor} class="education" aria-labelledby={headingId}>
   <div class="education-inner">
-    <SectionHeader anchor="formacion" title="Formación" headingId="formacion-title" />
+    <SectionHeader anchor={anchor} title={title} headingId={headingId} locale={locale} />
 
     <div class="education-list">
       {
@@ -35,7 +41,7 @@ const entries = sortEducation(Astro.props.entries);
           <article class="education-card" data-reveal data-spotlight>
             <div class="education-meta">
               <span class="education-years">{formatYearRange(data.startYear, data.endYear)}</span>
-              <StatusBadge status={data.status} />
+              <StatusBadge status={data.status} locale={locale} />
             </div>
             <div class="education-heading">
               <h3>{data.degree}</h3>

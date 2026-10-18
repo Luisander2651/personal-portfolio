@@ -4,14 +4,18 @@
  * initials of the profile name, "Menú" button (hidden until the navigation script runs)
  * and the numbered section links. Without JavaScript the list is always visible.
  */
-import { NAV_LINKS } from '../lib/navigation';
+import { UI } from '../lib/i18n';
+import { DEFAULT_LOCALE, type Locale } from '../lib/locale';
+import { navLinks } from '../lib/navigation';
 import SiteBrand from './SiteBrand.astro';
 
 interface Props {
   name: string;
+  locale?: Locale;
 }
 
-const { name } = Astro.props;
+const { name, locale = DEFAULT_LOCALE } = Astro.props;
+const text = UI[locale].nav;
 const listId = 'site-nav-list';
 const number = (index: number) => String(index + 1).padStart(2, '0');
 ---
@@ -25,13 +29,13 @@ const number = (index: number) => String(index + 1).padStart(2, '0');
         <path class="site-nav-toggle-open" d="M2.5 5.5h11M2.5 10.5h11"></path>
         <path class="site-nav-toggle-close" d="M3.5 3.5l9 9M12.5 3.5l-9 9"></path>
       </svg>
-      Menú
+      {text.menu}
     </button>
 
-    <nav class="site-nav-links" aria-label="Principal">
+    <nav class="site-nav-links" aria-label={text.label}>
       <ul id={listId}>
         {
-          NAV_LINKS.map(({ label, anchor }, index) => (
+          navLinks(locale).map(({ label, anchor }, index) => (
             <li>
               <a href={`#${anchor}`}>
                 <span class="site-nav-marker" aria-hidden="true" />

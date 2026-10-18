@@ -1,17 +1,21 @@
 ---
+import { UI } from '../lib/i18n';
+import { DEFAULT_LOCALE, type Locale } from '../lib/locale';
+
 interface Props {
   /** Section anchor without `#`, shown in the decorative path. */
   anchor: string;
   title: string;
   headingId: string;
+  locale?: Locale;
 }
 
-const { anchor, title, headingId } = Astro.props;
+const { anchor, title, headingId, locale = DEFAULT_LOCALE } = Astro.props;
 ---
 
 <header class="section-header" data-reveal>
   <p class="section-header-path" aria-hidden="true">
-    <span>portfolio</span><span class="section-header-separator">/</span><span class="section-header-anchor">{anchor}</span>
+    <span>{UI[locale].decorative.pathRoot}</span><span class="section-header-separator">/</span><span class="section-header-anchor">{anchor}</span>
   </p>
   <h2 id={headingId}>{title}</h2>
 </header>

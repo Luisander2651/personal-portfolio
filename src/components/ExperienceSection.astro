@@ -1,6 +1,8 @@
 ---
 import { parseAchievements } from '../lib/achievements';
 import SectionHeader from './SectionHeader.astro';
+import { UI } from '../lib/i18n';
+import { DEFAULT_LOCALE, type Locale } from '../lib/locale';
 
 type Experience = {
   id: string;
@@ -10,14 +12,17 @@ type Experience = {
 
 interface Props {
   experiences: readonly Experience[];
+  locale?: Locale;
 }
 
-const { experiences } = Astro.props;
+const { experiences, locale = DEFAULT_LOCALE } = Astro.props;
+const { anchor, title } = UI[locale].sections.experience;
+const headingId = `${anchor}-title`;
 ---
 
-<section id="experiencia" class="experience" aria-labelledby="experiencia-title">
+<section id={anchor} class="experience" aria-labelledby={headingId}>
   <div class="experience-inner">
-    <SectionHeader anchor="experiencia" title="Experiencia profesional" headingId="experiencia-title" />
+    <SectionHeader anchor={anchor} title={title} headingId={headingId} locale={locale} />
 
     <div class="experience-rows">
       {

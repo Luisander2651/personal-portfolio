@@ -3,6 +3,8 @@ import { parseAchievements } from '../lib/achievements';
 import type { EntryStatus } from '../lib/status';
 import ProjectCard from './ProjectCard.astro';
 import SectionHeader from './SectionHeader.astro';
+import { UI } from '../lib/i18n';
+import { DEFAULT_LOCALE, type Locale } from '../lib/locale';
 
 type Project = {
   id: string;
@@ -13,9 +15,10 @@ type Project = {
 interface Props {
   featured: readonly Project[];
   rest: readonly Project[];
+  locale?: Locale;
 }
 
-const { featured, rest } = Astro.props;
+const { featured, rest, locale = DEFAULT_LOCALE } = Astro.props;
 
 const cardProps = ({ body, data }: Project) => ({
   order: data.order,
@@ -24,11 +27,13 @@ const cardProps = ({ body, data }: Project) => ({
   achievements: parseAchievements(body ?? ''),
   stack: data.stack,
 });
+const { anchor, title } = UI[locale].sections.projects;
+const headingId = `${anchor}-title`;
 ---
 
-<section id="proyectos" class="projects" aria-labelledby="proyectos-title">
+<section id={anchor} class="projects" aria-labelledby={headingId}>
   <div class="projects-inner">
-    <SectionHeader anchor="proyectos" title="Proyectos" headingId="proyectos-title" />
+    <SectionHeader anchor={anchor} title={title} headingId={headingId} locale={locale} />
 
     {
       featured.length > 0 && (
@@ -36,7 +41,7 @@ const cardProps = ({ body, data }: Project) => ({
           {featured.map((project, index) => (
             <Fragment>
               {index > 0 && <span class="projects-connector" aria-hidden="true" />}
-              <ProjectCard {...cardProps(project)} />
+              <ProjectCard {...cardProps(project)} locale={locale} />
             </Fragment>
           ))}
         </div>
@@ -47,7 +52,7 @@ const cardProps = ({ body, data }: Project) => ({
       rest.length > 0 && (
         <div class="projects-rest">
           {rest.map((project) => (
-            <ProjectCard {...cardProps(project)} />
+            <ProjectCard {...cardProps(project)} locale={locale} />
           ))}
         </div>
       )

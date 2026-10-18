@@ -1,6 +1,8 @@
 ---
 import { getTechIcon } from '../lib/tech-icons';
 import SectionHeader from './SectionHeader.astro';
+import { UI } from '../lib/i18n';
+import { DEFAULT_LOCALE, type Locale } from '../lib/locale';
 
 type SkillCategory = { id: string; data: { category: string; items: readonly string[] } };
 
@@ -8,9 +10,10 @@ interface Props {
   icons: readonly SkillCategory[];
   tags: readonly SkillCategory[];
   text: readonly SkillCategory[];
+  locale?: Locale;
 }
 
-const { icons, tags, text } = Astro.props;
+const { icons, tags, text, locale = DEFAULT_LOCALE } = Astro.props;
 
 /** Lenguajes and Backend open the mosaic; the rest share the second row. */
 const primaryCards = icons.slice(0, 2);
@@ -18,11 +21,13 @@ const secondaryCards = icons.slice(2);
 const cardRows = [primaryCards, secondaryCards].filter((row) => row.length > 0);
 
 const counter = (items: readonly string[]) => String(items.length).padStart(2, '0');
+const { anchor, title } = UI[locale].sections.techStack;
+const headingId = `${anchor}-title`;
 ---
 
-<section id="tecnologias" class="tech" aria-labelledby="tecnologias-title">
+<section id={anchor} class="tech" aria-labelledby={headingId}>
   <div class="tech-inner">
-    <SectionHeader anchor="tecnologias" title="Tecnologías" headingId="tecnologias-title" />
+    <SectionHeader anchor={anchor} title={title} headingId={headingId} locale={locale} />
 
     <div class="tech-bento">
       {
