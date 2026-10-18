@@ -35,7 +35,7 @@ const { title, description, seo, noindex = false, lang = DEFAULT_LOCALE } = Astr
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    {seo && <SeoHead title={title} description={description} profile={seo.profile} site={seo.site} />}
+    {seo && <SeoHead title={title} description={description} profile={seo.profile} site={seo.site} locale={lang} />}
     <Font cssVariable="--font-geist" preload={[{ weight: 400 }]} />
     <Font cssVariable="--font-geist-mono" />
   </head>

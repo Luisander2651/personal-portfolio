@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import appleTouchIcon from '../../public/apple-touch-icon.png?inline';
 import favicon32 from '../../public/favicon-32.png?inline';
 import faviconSvg from '../../public/favicon.svg?raw';
+import ogImageEn from '../../public/og-image-en.png?inline';
 import ogImage from '../../public/og-image.png?inline';
 
 const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
@@ -24,9 +25,12 @@ function pngSize(dataUrl: string): { width: number; height: number } {
 }
 
 describe('brand assets in public/', () => {
-  it('has a 1200×630 Open Graph image of at most 300 kB', () => {
-    expect(pngSize(ogImage)).toEqual({ width: 1200, height: 630 });
-    expect(bytesOf(ogImage).length).toBeLessThanOrEqual(300 * 1024);
+  it.each([
+    ['og-image.png', ogImage],
+    ['og-image-en.png (specs/015-i18n, CA-4.5)', ogImageEn],
+  ])('has %s as a 1200×630 Open Graph image of at most 300 kB', (_name, dataUrl) => {
+    expect(pngSize(dataUrl)).toEqual({ width: 1200, height: 630 });
+    expect(bytesOf(dataUrl).length).toBeLessThanOrEqual(300 * 1024);
   });
 
   it.each([

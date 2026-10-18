@@ -17,6 +17,12 @@ const props = { title: 'Ana Beatriz Cruz — Rol de prueba', description: 'Descr
 
 const attribute = (tag: string, name: string) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
 const decode = (text: string) => text.replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&#39;/g, "'");
+const ogTagsOf = (html: string) =>
+  Object.fromEntries(
+    [...html.matchAll(/<meta\b[^>]*property="(og:[^"]+)"[^>]*>/g)].map(([tag, property]) => [property, decode(attribute(tag, 'content') ?? '')]),
+  );
+const alternatesOf = (html: string) =>
+  (html.match(/<link\b[^>]*rel="alternate"[^>]*>/g) ?? []).map((tag) => [attribute(tag, 'hreflang'), attribute(tag, 'href')]);
 
 describe('SeoHead', () => {
   let html = '';
@@ -32,17 +38,23 @@ describe('SeoHead', () => {
     expect(attribute(canonicals[0] ?? '', 'href')).toBe(`${SITE}/`);
   });
 
-  it('renders the ten Open Graph tags', () => {
-    const tags = Object.fromEntries(
-      [...html.matchAll(/<meta\b[^>]*property="(og:[^"]+)"[^>]*>/g)].map(([tag, property]) => [property, decode(attribute(tag, 'content') ?? '')]),
-    );
-    expect(tags).toEqual({
+  it('links both language homes, with Spanish as x-default (specs/015-i18n, CA-4.1)', () => {
+    expect(alternatesOf(html)).toEqual([
+      ['es', `${SITE}/`],
+      ['en', `${SITE}/en/`],
+      ['x-default', `${SITE}/`],
+    ]);
+  });
+
+  it('renders the Open Graph tags', () => {
+    expect(ogTagsOf(html)).toEqual({
       'og:type': 'website',
       'og:site_name': 'Ana Beatriz Cruz',
       'og:title': props.title,
       'og:description': props.description,
       'og:url': `${SITE}/`,
       'og:locale': 'es_MX',
+      'og:locale:alternate': 'en_US',
       'og:image': `${SITE}/og-image.png`,
       'og:image:width': '1200',
       'og:image:height': '630',
@@ -68,6 +80,34 @@ describe('SeoHead', () => {
     });
   });
 
+  describe('in English (CA-4.1, CA-4.2, CA-4.3)', () => {
+    let english = '';
+
+    beforeAll(async () => {
+      const container = await AstroContainer.create();
+      english = await container.renderToString(SeoHead, { props: { ...props, locale: 'en' } });
+    });
+
+    it('declares the English home as canonical and links both homes', () => {
+      expect((english.match(/<link\b[^>]*rel="canonical"[^>]*>/g) ?? []).map((tag) => attribute(tag, 'href'))).toEqual([`${SITE}/en/`]);
+      expect(alternatesOf(english)).toEqual(alternatesOf(html));
+    });
+
+    it('uses the English locale, URL and image', () => {
+      expect(ogTagsOf(english)).toMatchObject({
+        'og:url': `${SITE}/en/`,
+        'og:locale': 'en_US',
+        'og:locale:alternate': 'es_MX',
+        'og:image': `${SITE}/og-image-en.png`,
+      });
+    });
+
+    it('describes the author with the URL of the English home', () => {
+      const person = JSON.parse(english.match(/<script\b[^>]*>([\s\S]*?)<\/script>/)?.[1] ?? '{}');
+      expect(person.url).toBe(`${SITE}/en/`);
+    });
+  });
+
   it('leaves the site icons and theme-color to BaseLayout', () => {
     expect(html).not.toMatch(/rel="(icon|apple-touch-icon)"/);
     expect(html).not.toContain('theme-color');
@@ -87,6 +127,15 @@ describe('BaseLayout with SEO metadata', () => {
     expect(head).toContain(`<meta name="description" content="${props.description}"`);
     expect(head).toMatch(/rel="canonical"/);
     expect(head).toMatch(/application\/ld\+json/);
+  });
+
+  it('passes its language to the SEO metadata', async () => {
+    const container = await AstroContainer.create();
+    const html = await container.renderToString(BaseLayout, {
+      props: { title: props.title, description: props.description, lang: 'en', seo: { profile, site: props.site } },
+      slots: { default: '<p>Content</p>' },
+    });
+    expect(html).toMatch(/<link\b[^>]*rel="canonical"[^>]*href="https:\/\/example\.com\/en\/"/);
   });
 });
 

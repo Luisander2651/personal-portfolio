@@ -173,7 +173,7 @@ Leyenda: `[ ]` pendiente · `[x]` hecha · `[-]` obsoleta · una tarea `[ ]` con
   - `dist/en/index.html` existe; `dist/index.html` sin cambios.
   - Comprobación manual: `/en/` en `bun run preview`, en móvil y escritorio.
 
-### [ ] T06 — Metadatos bilingües e imagen Open Graph en inglés
+### [x] T06 — Metadatos bilingües e imagen Open Graph en inglés
 
 - **Criterios**: CA-4.1, CA-4.2, CA-4.3, CA-4.4, CA-4.5, CA-1.5
 - **Diseño**: `Imagen OG en inglés 1200×630`
@@ -295,3 +295,6 @@ Leyenda: `[ ]` pendiente · `[x]` hecha · `[-]` obsoleta · una tarea `[ ]` con
 | 2026-10-18 | Implementación (T05) | Archivos fuera de la tarea, confirmados: los 11 tests de componentes que comprueban cómo se monta la home leen `HomePage.astro` en lugar de `index.astro`; `src/lib/tech-icons.ts` (tabla de nombres ingleses → icono del nombre español para "REST APIs", "Linux (basic level)", "Native Android (Java, Kotlin)", "JWT authentication" y "JUnit for unit and integration testing") y `tests/lib/tech-icons.test.ts` | Sin la tabla, el build de `/en/` fallaba por iconos ausentes; ningún icono nuevo |
 | 2026-10-18 | Implementación (T05) | `tests/pages/home-en.test.ts` genera el sitio con el CLI de Astro en `node_modules/.cache/home-en-dist` y comprueba el HTML real | Vitest ve un almacén de colecciones desfasado y no expone `build()` de Astro; el build tarda ~3 s |
 | 2026-10-18 | Implementación (T05) | `dist/index.html` no queda idéntico byte a byte: el CSS de la página pasa de `index.*.css` a `HomePage.*.css` (mismo hash y contenido) y la hoja global se carga antes que la de los componentes, como en la 404 | Ningún selector de componente empata en especificidad con uno global; revisión visual de `/` sin cambios, aceptada por el usuario |
+| 2026-10-18 | Implementación (T06) | `seo.ts`: `canonicalUrl(site, locale)`, `alternateLinks` (es, en y x-default → español), `og:locale` por idioma con `og:locale:alternate` del otro, imagen OG por idioma y JSON-LD con la canónica del idioma; `SeoHead` recibe `locale`; sitemap con las dos homes. `HomePage.astro` no necesitó cambios (ya pasaba `lang`) | `<title>` y description de `/` sin cambios |
+| 2026-10-18 | Implementación (T06) | Archivo fuera de la tarea, confirmado: `BaseLayout.astro` pasa `lang` a `SeoHead` como `locale` | Era la única vía para que la cabecera conociera el idioma de la página |
+| 2026-10-18 | Implementación (T06) | `og-image-en.png` (147 kB) generada como en la spec 012: HTML con la composición del artboard `OG-EN` y los datos de `profile/en/profile.md`, renderizado con Chrome headless fuera del repositorio; calibrado antes con la versión española frente a `og-image.png` (marca cuadrada, tarjeta en y=136, etiquetas Geist Mono 18/400) | Aprobada por el usuario frente al artboard |

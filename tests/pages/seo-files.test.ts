@@ -8,13 +8,14 @@ const SITE = 'https://example.com';
 const context = { site: new URL(SITE) } as APIContext;
 
 describe('sitemap.xml endpoint', () => {
-  it('serves the sitemap of the home as XML', async () => {
+  it('serves the sitemap of both language homes as XML (specs/015-i18n, CA-4.4)', async () => {
     const response = await getSitemap(context);
     const xml = await response.text();
 
     expect(response.headers.get('Content-Type')).toMatch(/^application\/xml/);
     expect(xml).toContain('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
-    expect(xml.match(/<loc>(.*?)<\/loc>/g)).toEqual([`<loc>${SITE}/</loc>`]);
+    expect(xml.match(/<url>/g)).toHaveLength(2);
+    expect(xml.match(/<loc>(.*?)<\/loc>/g)).toEqual([`<loc>${SITE}/</loc>`, `<loc>${SITE}/en/</loc>`]);
     expect(xml).not.toContain('404');
   });
 });

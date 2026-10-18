@@ -1,18 +1,30 @@
 /*
  * Search engine and sharing metadata (specs/012-seo-metadata): canonical URL, sitemap,
  * robots.txt, schema.org Person and Open Graph tags. Everything derives from the site URL and
- * the profile.
+ * the profile, in the language of each home (specs/015-i18n).
  */
+import { homePath, otherLocale } from './i18n';
+import { DEFAULT_LOCALE, LOCALES, type Locale } from './locale';
 
 type Site = string | URL;
 
-/** Open Graph image (public/og-image.png) and its size (designs/012-seo-metadata). */
-const OG_IMAGE = { path: 'og-image.png', width: 1200, height: 630 };
-const OG_LOCALE = 'es_MX';
+/** Open Graph image of each language (public/) and their size (designs/012-seo-metadata). */
+const OG_IMAGE = { path: { es: 'og-image.png', en: 'og-image-en.png' }, width: 1200, height: 630 };
+const OG_LOCALE: Record<Locale, string> = { es: 'es_MX', en: 'en_US' };
 
-/** Absolute URL of the home page, with a trailing slash. */
-export function canonicalUrl(site: Site): string {
-  return new URL('/', site).href;
+/** Absolute URL of the home page of a language, with a trailing slash. */
+export function canonicalUrl(site: Site, locale: Locale = DEFAULT_LOCALE): string {
+  return new URL(homePath(locale), site).href;
+}
+
+export type AlternateLink = { hreflang: string; href: string };
+
+/** `hreflang` alternates of both homes; the Spanish home is the default (CA-4.1). */
+export function alternateLinks(site: Site): AlternateLink[] {
+  return [
+    ...LOCALES.map((locale) => ({ hreflang: locale, href: canonicalUrl(site, locale) })),
+    { hreflang: 'x-default', href: canonicalUrl(site, DEFAULT_LOCALE) },
+  ];
 }
 
 const escapeXml = (text: string) =>
@@ -45,15 +57,19 @@ export type PersonProfile = {
   linkedin: string;
 };
 
-/** schema.org Person for the JSON-LD of the home page. */
-export function personJsonLd({ name, role, location, email, github, linkedin }: PersonProfile, site: Site) {
+/** schema.org Person for the JSON-LD of the home page of a language. */
+export function personJsonLd(
+  { name, role, location, email, github, linkedin }: PersonProfile,
+  site: Site,
+  locale: Locale = DEFAULT_LOCALE,
+) {
   const { region, country } = splitLocation(location);
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name,
     jobTitle: role,
-    url: canonicalUrl(site),
+    url: canonicalUrl(site, locale),
     email: `mailto:${email}`,
     address: { '@type': 'PostalAddress', addressRegion: region, addressCountry: country },
     sameAs: [github, linkedin],
@@ -62,26 +78,29 @@ export function personJsonLd({ name, role, location, email, github, linkedin }: 
 
 export type OpenGraphTag = { property: string; content: string };
 
-/** Open Graph tags of the home page; the image alt is the page title ("Name — Role"). */
+/** Open Graph tags of the home page of a language; the image alt is the page title ("Name — Role"). */
 export function openGraphTags({
   title,
   description,
   siteName,
   site,
+  locale = DEFAULT_LOCALE,
 }: {
   title: string;
   description: string;
   siteName: string;
   site: Site;
+  locale?: Locale;
 }): OpenGraphTag[] {
   return [
     { property: 'og:type', content: 'website' },
     { property: 'og:site_name', content: siteName },
     { property: 'og:title', content: title },
     { property: 'og:description', content: description },
-    { property: 'og:url', content: canonicalUrl(site) },
-    { property: 'og:locale', content: OG_LOCALE },
-    { property: 'og:image', content: new URL(`/${OG_IMAGE.path}`, site).href },
+    { property: 'og:url', content: canonicalUrl(site, locale) },
+    { property: 'og:locale', content: OG_LOCALE[locale] },
+    { property: 'og:locale:alternate', content: OG_LOCALE[otherLocale(locale)] },
+    { property: 'og:image', content: new URL(`/${OG_IMAGE.path[locale]}`, site).href },
     { property: 'og:image:width', content: String(OG_IMAGE.width) },
     { property: 'og:image:height', content: String(OG_IMAGE.height) },
     { property: 'og:image:alt', content: title },

@@ -1,22 +1,26 @@
 ---
 /*
  * Search engine and sharing metadata of the page head (specs/012-seo-metadata): canonical URL,
- * Open Graph tags and schema.org Person (JSON-LD). Site icons and theme color live in BaseLayout.
+ * `hreflang` alternates of both homes (specs/015-i18n), Open Graph tags and schema.org Person
+ * (JSON-LD), in the language of the page. Site icons and theme color live in BaseLayout.
  */
-import { canonicalUrl, openGraphTags, personJsonLd, type PersonProfile } from '../lib/seo';
+import { DEFAULT_LOCALE, type Locale } from '../lib/locale';
+import { alternateLinks, canonicalUrl, openGraphTags, personJsonLd, type PersonProfile } from '../lib/seo';
 
 interface Props {
   title: string;
   description: string;
   profile: PersonProfile;
   site: URL | string;
+  locale?: Locale;
 }
 
-const { title, description, profile, site } = Astro.props;
-const tags = openGraphTags({ title, description, siteName: profile.name, site });
-const person = JSON.stringify(personJsonLd(profile, site));
+const { title, description, profile, site, locale = DEFAULT_LOCALE } = Astro.props;
+const tags = openGraphTags({ title, description, siteName: profile.name, site, locale });
+const person = JSON.stringify(personJsonLd(profile, site, locale));
 ---
 
-<link rel="canonical" href={canonicalUrl(site)} />
+<link rel="canonical" href={canonicalUrl(site, locale)} />
+{alternateLinks(site).map(({ hreflang, href }) => <link rel="alternate" hreflang={hreflang} href={href} />)}
 {tags.map(({ property, content }) => <meta property={property} content={content} />)}
 <script type="application/ld+json" set:html={person} />
