@@ -54,13 +54,15 @@ artboards propios más allá de la barra.
   1120px, los enlaces en línea. Todo lo demás de la barra (spec 010) sigue igual.
   - **Motivo**: entre 1024px y 1119px la marca, los seis enlaces y el selector no caben en línea
     (a 1024px hay 918px de contenido y la barra en español necesita unos 963px).
-- **Orden en el DOM y visual** (igual en todos los anchos): marca → botón "Menú" (por debajo de
-  1120px) → `nav` principal → selector. El selector es siempre el último elemento de la barra, a la
-  derecha:
+- **Orden en el DOM** (igual en todos los anchos): marca → botón "Menú" (por debajo de 1120px) →
+  `nav` principal → selector. Orden visual:
   - **Desde 1120px**: marca a la izquierda; a la derecha, los enlaces y el selector separados
-    `--space-4`.
-  - **Por debajo de 1120px**: marca a la izquierda; a la derecha, el botón "Menú" y el selector
-    separados `--space-2`. El panel del menú sigue bajo la barra y **no** contiene el selector.
+    `--space-4`. El selector es el último elemento de la barra.
+  - **Por debajo de 1120px**: marca a la izquierda; a la derecha, el selector y el botón "Menú",
+    pegado al borde derecho, separados `--space-2` (con `order` en CSS). El panel del menú sigue
+    bajo la barra y **no** contiene el selector. El orden de tabulación (marca → "Menú" → selector)
+    no coincide con el visual en estos dos elementos; se acepta a petición del usuario, por
+    estética, porque son contiguos y el botón conserva su posición junto al panel que despliega.
   - **Sin JavaScript por debajo de 1120px**: el selector se queda en la primera fila, junto a la
     marca (con `order` en CSS), y la lista de enlaces debajo, como en la spec 010. Es la única
     diferencia entre el orden visual y el de tabulación (marca → enlaces → selector), y se acepta
@@ -166,7 +168,7 @@ Se incorporan a `designs/000-design-system/design.md` en la primera tarea del pl
 |--------|-------|-----|
 | Constante nueva "Breakpoint de navegación" | `1120px` | Menú desplegable por debajo y enlaces en línea desde ahí; sustituye al breakpoint ancho (`1024px`) solo en la barra de navegación (el de la spec 006 no cambia) |
 | `--nav-row-height` (uso) | — | "Filas del menú de navegación por debajo de 1120px" |
-| Patrón "Barra de navegación" | — | Desde 1120px enlaces en línea; selector de idioma como último elemento de la barra en todos los anchos |
+| Patrón "Barra de navegación" | — | Desde 1120px enlaces en línea con el selector de idioma como último elemento; por debajo, el selector a la izquierda del botón "Menú" |
 | Patrón nuevo "Selector de idioma" | — | Anatomía y estados de [Composición](#barra-de-navegación-con-selector) |
 
 Sin tokens nuevos.
@@ -181,7 +183,8 @@ Sin tokens nuevos.
   con `aria-current="true"`; el otro como `a` con `hreflang`, `lang` y nombre accesible "English" /
   "Español". El punto de luz y la barra, `aria-hidden`.
 - **Teclado**: marca → "Menú" (por debajo de 1120px) → enlaces → selector → contenido, con el foco
-  visible del sistema (CA-3.4); objetivo táctil ≥ 44px (`--control-height`).
+  visible del sistema (CA-3.4); objetivo táctil ≥ 44px (`--control-height`). Por debajo de 1120px
+  el selector se ve a la izquierda de "Menú" aunque se recorra después (ver Composición).
 - **404**: un único `h1` (español); el bloque inglés con `lang="en"` para que los lectores de
   pantalla cambien de voz; separador decorativo oculto.
 - **Sin JavaScript y reduced motion**: todo visible y utilizable; el selector lleva a la home del
@@ -208,3 +211,4 @@ Sin tokens nuevos.
 | 2026-10-18 | Implícita | Separaciones del selector | `--space-1` entre piezas y padding del enlace (en el canvas inicial 6px, sin token) | designs/000-design-system |
 | 2026-10-18 | Implícita | Holgura de la barra | Si desborda en la implementación, la separación entre enlaces pasa de `--space-1` a `0` | designs/015-i18n |
 | 2026-10-18 | Implícita | Imagen OG en inglés | Composición de la spec 012 con ubicación y rol de `profile` en inglés; textos del canvas provisionales hasta aprobar `docs/cv.en.md` | specs/012-seo-metadata, constitution.md §8 |
+| 2026-10-18 | Refinamiento | Posición del selector en móvil, revisada por el usuario durante la verificación final: el botón "Menú" a la derecha del selector "se ve mal en estética" | Por debajo de 1120px el selector pasa a la izquierda de "Menú", que queda pegado al borde derecho, solo con `order` en CSS (el DOM y el escritorio no cambian); se acepta que el orden de tabulación (Menú → selector) no coincida con el visual en esos dos elementos contiguos. Revierte el refinamiento anterior sobre la posición del selector en móvil | usuario |

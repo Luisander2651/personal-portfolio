@@ -180,10 +180,16 @@ describe('SiteNav styles', () => {
       expect(rules.filter((rule) => /\.site-lang/.test(rule.selector) && HIDES.test(rule.body))).toEqual([]);
     });
 
-    it('keeps the selector on the first row below 1120px: the links come last there', () => {
-      expect(bodyOf(/^\.site-nav-links$/, (rule) => inside(rule, NARROW))).toMatch(/order:\s*1/);
-      expect(bodyOf(/^\.site-nav-toggle:not\(\[hidden\]\)$/, (rule) => inside(rule, NARROW))).toMatch(/margin-inline-start:\s*auto/);
-      expect(bodyOf(/^\.site-nav-inner$/, (rule) => inside(rule, NARROW))).toMatch(/column-gap:\s*var\(--space-2\)/);
+    it('below 1120px shows the selector left of the menu button, which sits on the right edge (T11)', () => {
+      const narrow = (selector: RegExp) => bodyOf(selector, (rule) => inside(rule, NARROW));
+
+      // The selector takes the free space, so it and the button sit together on the right.
+      expect(narrow(/^\.site-lang$/)).toMatch(/margin-inline-start:\s*auto/);
+      expect(narrow(/^\.site-nav-toggle:not\(\[hidden\]\)$/)).not.toMatch(/margin-inline-start/);
+      // Visual order only (the DOM stays brand → button → nav → selector): button, then the list.
+      expect(narrow(/^\.site-nav-toggle:not\(\[hidden\]\)$/)).toMatch(/order:\s*1/);
+      expect(narrow(/^\.site-nav-links$/)).toMatch(/order:\s*2/);
+      expect(narrow(/^\.site-nav-inner$/)).toMatch(/column-gap:\s*var\(--space-2\)/);
     });
 
     it('pushes the links to the right from 1120px, next to the selector', () => {

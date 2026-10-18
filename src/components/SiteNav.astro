@@ -310,20 +310,25 @@ const otherHome = homePath(otherLocale(locale));
   }
 
   /* Below 1120px (navigation breakpoint): rows under the bar; collapsed behind "Menú" only with
-     the script ready. The selector stays on the first row, right of the menu button; without the
-     script, next to the brand with the list in its own row below. */
+     the script ready. The selector stays on the first row, left of the menu button, which sits on
+     the right edge (visual order only, designs/015-i18n); without the script, the selector is
+     next to the brand with the list in its own row below. */
   @media (width < 1120px) {
     .site-nav-inner {
       column-gap: var(--space-2);
     }
 
-    .site-nav-toggle:not([hidden]) {
+    .site-lang {
       margin-inline-start: auto;
+    }
+
+    .site-nav-toggle:not([hidden]) {
+      order: 1;
     }
 
     .site-nav-links {
       flex-basis: 100%;
-      order: 1;
+      order: 2;
     }
 
     .site-nav-links li {

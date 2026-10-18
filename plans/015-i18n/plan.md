@@ -19,7 +19,7 @@ Leyenda: `[ ]` pendiente · `[x]` hecha · `[-]` obsoleta · una tarea `[ ]` con
 |------|--------|
 | Datos y fuentes | T01, T02, T03 |
 | Estructura estática | T04, T05, T06 |
-| Estilos e interacción | T07, T08 |
+| Estilos e interacción | T07, T08, T11 |
 | Pulido | T09 |
 | Verificación final | T10 |
 
@@ -37,9 +37,9 @@ Leyenda: `[ ]` pendiente · `[x]` hecha · `[-]` obsoleta · una tarea `[ ]` con
 | CA-2.3 | T02 |
 | CA-2.4 | T10 |
 | CA-3.1 | T07 |
-| CA-3.2 | T07 |
+| CA-3.2 | T07, T11 |
 | CA-3.3 | T03, T08 |
-| CA-3.4 | T07 |
+| CA-3.4 | T07, T11 |
 | CA-4.1 | T06 |
 | CA-4.2 | T06 |
 | CA-4.3 | T06 |
@@ -256,6 +256,23 @@ Leyenda: `[ ]` pendiente · `[x]` hecha · `[-]` obsoleta · una tarea `[ ]` con
   - Tests en verde; `bun run test` y `bun run build` en verde.
   - Comprobación manual contra los artboards en móvil y escritorio, con foco y reduced motion.
 
+### [x] T11 — Selector a la izquierda de "Menú" en móvil
+
+- **Criterios**: CA-3.2, CA-3.4
+- **Diseño**: `A · Índice — Móvil 390` con el refinamiento del 2026-10-18 (Composición de
+  `designs/015-i18n/design.md`)
+- **Archivos**: `src/components/SiteNav.astro`, `tests/components/site-nav-styles.test.ts`
+  (modificar)
+- **Qué hacer**: por debajo de 1120px, el selector se ve a la izquierda del botón "Menú", que
+  queda pegado al borde derecho, separados `--space-2`; solo con `order` y el margen automático
+  en CSS. El DOM, el escritorio y la vista sin JavaScript no cambian.
+- **Test**: por debajo de 1120px el selector lleva el margen automático, el botón y la lista van
+  detrás en `order` (botón antes que lista) y el botón ya no lleva margen automático; el DOM
+  sigue siendo marca → botón → nav → selector.
+- **Terminado cuando**:
+  - Tests en verde; `bun run test` y `bun run build` en verde.
+  - Comprobación manual a 390px con y sin JavaScript, en `/` y `/en/`.
+
 ### [ ] T10 — Verificación final
 
 - **Criterios**: todos
@@ -305,3 +322,5 @@ Leyenda: `[ ]` pendiente · `[x]` hecha · `[-]` obsoleta · una tarea `[ ]` con
 | 2026-10-18 | Verificación (T08) | En el navegador: hero de `/` → `/en/`; "Proyectos" → `/en/#projects`, que abre esa sección con "03 Projects" activo y el selector apuntando a `/#proyectos`; hero de `/en/` → `/`; sin JavaScript, `/#proyectos` → `/en/` | — |
 | 2026-10-18 | Implementación (T09) | `NotFoundScreen` toma los textos de `UI.es.notFound` y `UI.en.notFound` y añade el bloque `lang="en"` (separador decorativo con `UI.en.language.code`, `p` "Page not found", línea y "Back to home" → `/en/`); separación de `--space-7` con `calc(var(--space-7) - var(--space-6))` sobre el `gap` de la pantalla. `404.astro` no necesitó cambios: el título bilingüe ya venía de T03 | Un único `h1`; descifrado y su JavaScript sin cambios |
 | 2026-10-18 | Implementación (T09) | Archivo fuera de la tarea: `components-locale.test.ts` deja de excluir `NotFoundScreen.astro` del recorrido de textos incrustados, como se anotó en T04 | Ningún componente escribe ya textos de interfaz |
+| 2026-10-18 | Replanificación | Durante T10 el usuario pide en móvil el selector a la izquierda de "Menú" (estética); `designs/015-i18n/design.md` y el sistema de diseño se actualizan (opción A: solo orden visual) | Nueva tarea T11 antes de la verificación final; T10 sigue siendo la última |
+| 2026-10-18 | Implementación (T11) | Por debajo de 1120px: margen automático en el selector, `order: 1` en el botón "Menú" y `order: 2` en la lista; el botón deja de llevar margen automático. Medido a 390px en `/` y `/en/`: "Menú" llega al borde del contenido y el selector queda a `--space-2`; sin JavaScript, el selector junto al borde derecho y la lista debajo; escritorio sin cambios | Aprobado por el usuario |

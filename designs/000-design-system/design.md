@@ -4,7 +4,7 @@ title: Sistema de diseño
 status: approved
 canvas: https://claude.ai/code/artifact/7951e0c7-1841-4152-9d8e-8752078f7990
 created: 2026-09-13
-updated: 2026-09-19
+updated: 2026-10-18
 ---
 
 # Sistema de diseño
@@ -434,8 +434,9 @@ Referencia: artboard `B · about.md — Escritorio 1440` y `— Móvil 390` del 
 - **Desde 1120px** (breakpoint de navegación): enlaces en línea. **Por debajo**: botón "Menú"
   (variante mono del botón secundario, alto `--control-height`) que despliega un panel de filas de
   `--nav-row-height`; sin JavaScript la lista siempre se ve.
-- **Selector de idioma**: último elemento de la barra en todos los anchos (tras los enlaces desde
-  1120px; tras el botón "Menú" por debajo, nunca dentro del panel). Detalle: `designs/015-i18n/design.md`.
+- **Selector de idioma**: desde 1120px, último elemento de la barra tras los enlaces; por debajo, a
+  la izquierda del botón "Menú" (pegado al borde derecho), nunca dentro del panel. Detalle:
+  `designs/015-i18n/design.md`.
 - Las secciones con ancla dejan `scroll-margin-top: var(--nav-height)`.
 - Detalle y movimiento: `designs/010-navigation/design.md`.
 
@@ -644,3 +645,4 @@ Estilos globales que aplican a todas las páginas:
 | 2026-09-18 | Se quita "Saltar al contenido" del patrón "Barra de navegación" | Refinamiento de la spec 010: poco útil con solo tres enlaces enfocables tras la barra; los landmarks y encabezados ya permiten saltarla | usuario, specs/010-navigation |
 | 2026-09-19 | Tokens `--shadow-glow-text` (halo de texto protagonista) y sección "Página 404" (`--not-found-code-size`) | Dirección A · Señal de la página 404, incorporada en la tarea T01 del plan 013 | designs/013-not-found-page |
 | 2026-10-18 | Constante "breakpoint de navegación" (`1120px`) en lugar del breakpoint ancho en la barra, selector de idioma como último elemento de la barra y patrón "Selector de idioma"; sin tokens nuevos | La marca, los seis enlaces y el selector no caben en línea por debajo de 1120px. Dirección A · Índice del selector, incorporada en la tarea T01 del plan 015 | designs/015-i18n |
+| 2026-10-18 | Por debajo de 1120px el selector de idioma pasa a la izquierda del botón "Menú", que queda pegado al borde derecho (solo orden visual con `order` en CSS) | Petición del usuario por estética durante la verificación final de la spec 015 | designs/015-i18n |
