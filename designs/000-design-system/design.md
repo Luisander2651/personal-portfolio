@@ -49,6 +49,7 @@ Todas las tablas de tokens de este documento usan las columnas
 |-----------|-------|-----|
 | Breakpoint | `768px` | Cambio de valores en modo `768` (`min-width: 768px`) |
 | Breakpoint ancho | `1024px` | Composiciones en fila que no caben entre 768px y 1023px (panel destacado y fila de proyectos de la spec 006); los tokens siguen cambiando solo en `768px` |
+| Breakpoint de navegación | `1120px` | Barra de navegación: menú desplegable por debajo y enlaces en línea desde ahí (spec 015: la marca, los seis enlaces y el selector de idioma no caben en línea por debajo) |
 | Viewport mínimo de interpolación | `390px` | Extremo inferior del modo `fluido` |
 | Viewport máximo de interpolación | `1440px` | Extremo superior del modo `fluido` |
 
@@ -289,7 +290,7 @@ de `--border-width` en `--color-grid-line` cada `--grid-size`, y `--color-bg`.
 |-------|------|-------|------------|-----|
 | `--nav-height` | 768 | `60px` | `64px` | Alto de la barra de navegación y `scroll-margin-top` de las secciones con ancla |
 | `--color-nav-bg` | fijo | `rgba(5, 7, 13, 0.92)` | — | Fondo de la barra de navegación (el panel del menú usa `--color-bg`, opaco) |
-| `--nav-row-height` | fijo | `56px` | — | Filas del menú de navegación por debajo de 1024px |
+| `--nav-row-height` | fijo | `56px` | — | Filas del menú de navegación por debajo de 1120px |
 | `--nav-marker-size` | fijo | `6px` | — | Punto de luz del enlace activo y de la marca |
 | `--shadow-nav-marker` | fijo | `0 0 10px rgba(34, 211, 238, 0.8)` | — | Halo del punto de luz de la navegación |
 
@@ -430,9 +431,11 @@ Referencia: artboard `B · about.md — Escritorio 1440` y `— Móvil 390` del 
   `--section-max-width` y `--space-gutter`.
 - **Marca**: punto de luz de `--nav-marker-size` en `--color-glow` con `--shadow-nav-marker` y
   las iniciales en `--font-mono`; el nombre completo como nombre accesible.
-- **Desde 1024px** (breakpoint ancho): enlaces en línea. **Por debajo**: botón "Menú" (variante
-  mono del botón secundario, alto `--control-height`) que despliega un panel de filas de
+- **Desde 1120px** (breakpoint de navegación): enlaces en línea. **Por debajo**: botón "Menú"
+  (variante mono del botón secundario, alto `--control-height`) que despliega un panel de filas de
   `--nav-row-height`; sin JavaScript la lista siempre se ve.
+- **Selector de idioma**: último elemento de la barra en todos los anchos (tras los enlaces desde
+  1120px; tras el botón "Menú" por debajo, nunca dentro del panel). Detalle: `designs/015-i18n/design.md`.
 - Las secciones con ancla dejan `scroll-margin-top: var(--nav-height)`.
 - Detalle y movimiento: `designs/010-navigation/design.md`.
 
@@ -445,6 +448,20 @@ Referencia: artboard `B · about.md — Escritorio 1440` y `— Móvil 390` del 
 - **Activo** (`aria-current="true"`): marcador `--color-glow` con `--shadow-nav-marker`, número
   `--color-glow`, texto `--color-text`.
 - **Foco**: `outline: var(--focus-ring)`, `outline-offset: var(--focus-ring-offset)`.
+
+### Selector de idioma
+
+- **Anatomía**: `nav` con etiqueta accesible del idioma de la página, en fila con separación
+  `--space-1`, `--font-mono` y `--text-small-size`, siempre en el orden "ES / EN":
+  1. **Idioma actual** (`aria-current="true"`, no es enlace): punto de luz de `--nav-marker-size`
+     en `--color-glow` con `--shadow-nav-marker`, separado `--space-1` del código en `--color-text`.
+  2. **Barra** "/" decorativa en `--color-border-strong`.
+  3. **Otro idioma**: enlace con su código, alto mínimo `--control-height`, padding horizontal
+     `--space-1`, `--radius-sm`, `--color-text-secondary`, con `hreflang`, `lang` y el nombre del
+     idioma como nombre accesible.
+- **Hover**: `--color-text` y subrayado `--color-glow` separado `--space-1`.
+- **Foco**: `outline: var(--focus-ring)`, `outline-offset: var(--focus-ring-offset)`.
+- Detalle y movimiento: `designs/015-i18n/design.md`.
 
 ## Tokens de movimiento
 
@@ -626,3 +643,4 @@ Estilos globales que aplican a todas las páginas:
 | 2026-09-18 | Sección de tokens "Navegación" (`--nav-height`, `--color-nav-bg`, `--nav-row-height`, `--nav-marker-size`, `--shadow-nav-marker`) y patrones "Barra de navegación" y "Enlace de navegación" | Dirección A · Índice de la navegación, incorporada en la tarea T01 del plan 010 | designs/010-navigation |
 | 2026-09-18 | Se quita "Saltar al contenido" del patrón "Barra de navegación" | Refinamiento de la spec 010: poco útil con solo tres enlaces enfocables tras la barra; los landmarks y encabezados ya permiten saltarla | usuario, specs/010-navigation |
 | 2026-09-19 | Tokens `--shadow-glow-text` (halo de texto protagonista) y sección "Página 404" (`--not-found-code-size`) | Dirección A · Señal de la página 404, incorporada en la tarea T01 del plan 013 | designs/013-not-found-page |
+| 2026-10-18 | Constante "breakpoint de navegación" (`1120px`) en lugar del breakpoint ancho en la barra, selector de idioma como último elemento de la barra y patrón "Selector de idioma"; sin tokens nuevos | La marca, los seis enlaces y el selector no caben en línea por debajo de 1120px. Dirección A · Índice del selector, incorporada en la tarea T01 del plan 015 | designs/015-i18n |

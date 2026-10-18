@@ -215,13 +215,14 @@ describe('content entries', () => {
       expect(featured).toEqual(['DentissaApp — Dental Practice Management Platform', 'DentissaApp — Auth Microservice']);
     });
 
-    it('marks only the Auth Microservice as in progress', () => {
-      const statuses = Object.fromEntries(projects.map(({ data }) => [data.name, data.status]));
-
-      expect(statuses['DentissaApp — Auth Microservice']).toBe('in-progress');
-      for (const [name, status] of Object.entries(statuses)) {
-        if (name !== 'DentissaApp — Auth Microservice') expect(status, name).toBe('completed');
+    it('marks as in progress exactly the projects marked "(en curso)" in cv.md', () => {
+      for (const { data } of projects) {
+        const inProgress = section.includes(`### ${data.name} *(en curso)*\n`);
+        expect(data.status, data.name).toBe(inProgress ? 'in-progress' : 'completed');
       }
+      expect(projects.filter(({ data }) => data.status === 'in-progress').map(({ data }) => data.name)).toEqual([
+        'DentissaApp — Auth Microservice',
+      ]);
     });
   });
 

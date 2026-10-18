@@ -35,7 +35,7 @@ Docker, Git, GitHub, Vite, Linux (nivel básico)
 OAuth 2.0 (GitHub, Google), autenticación con JWT, JUnit para pruebas unitarias y de integración
 
 ### Desarrollo asistido por IA
-Uso habitual de Claude (Anthropic) para programación en pareja, revisión de código y automatización de flujos de trabajo
+Flujos de desarrollo con Claude Code centrados en la validación de arquitectura y el control de calidad: criterio para decidir qué generar, qué descartar y cómo verificarlo antes de integrarlo
 
 ### Arquitectura y prácticas
 Clean Architecture, Hexagonal Architecture, monolitos modulares, microservicios, metodologías ágiles (XP/Scrum)
@@ -53,8 +53,11 @@ Creación y optimización de Dockerfiles multi-stage y arquitecturas multiconten
 ### DentissaApp — Dental Practice Management Platform
 - Diseñé y desarrollé un backend modular con Laravel 12 y PostgreSQL siguiendo los principios de Clean Architecture para desacoplar la lógica de negocio de los frameworks externos.
 - Integré Vite y Redis para optimizar la entrega de recursos y el almacenamiento en caché de sesiones, garantizando baja latencia en la programación de citas y la actualización de expedientes de pacientes.
+- Desplegué la plataforma en producción en DigitalOcean con HTTPS (Let's Encrypt), Cloudflare y firewall UFW, y almacené en Cloudflare R2 el contenido gestionado de la galería y las certificaciones.
+- Implementé colas de Laravel para enviar en segundo plano mensajes automáticos de WhatsApp con plantillas y correos de restablecimiento de contraseña.
+- Escribí pruebas unitarias y de integración con PHPUnit, Pest y Mockery.
 
-**Stack:** Laravel 12, PostgreSQL, Vite, Redis
+**Stack:** Laravel 12, PostgreSQL, Vite, Redis, Laravel Queues, Cloudflare R2, DigitalOcean, Cloudflare, Let's Encrypt, UFW, PHPUnit, Pest, Mockery
 
 ---
 

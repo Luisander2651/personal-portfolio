@@ -55,7 +55,7 @@ Leyenda: `[ ]` pendiente · `[x]` hecha · `[-]` obsoleta · una tarea `[ ]` con
 
 ## Tareas
 
-### [ ] T01 — Traducción del CV e incorporación al sistema de diseño
+### [x] T01 — Traducción del CV e incorporación al sistema de diseño
 
 - **Criterios**: CA-2.1, CA-2.2
 - **Diseño**: "Cambios a incorporar al sistema" de `designs/015-i18n/design.md`
@@ -285,3 +285,5 @@ Leyenda: `[ ]` pendiente · `[x]` hecha · `[-]` obsoleta · una tarea `[ ]` con
 | 2026-10-18 | Planificación | Sin internacionalización integrada de Astro: `src/pages/en/index.astro` y un componente `HomePage` común | Basta con una ruta; ninguna configuración ni dependencia nueva (CA-6.2) |
 | 2026-10-18 | Planificación | `og-image-en.png` generada como `og-image.png` (Chrome headless, fuera del repositorio) | Mismo método aprobado en la spec 012; sin dependencias |
 | 2026-10-18 | Planificación | T01 incorpora al sistema el breakpoint de navegación y el patrón del selector, antes del código | El diseño 015 pide incorporarlo en la primera tarea |
+| 2026-10-18 | Implementación (T01) | `docs/cv.en.md` aprobado por el usuario; "TSU" como "Associate Degree (TSU) in Information Technology" | CA-2.1 |
+| 2026-10-18 | Implementación (T01) | A petición del usuario, antes de traducir: nuevo texto de "Desarrollo asistido por IA" (Claude Code, validación de arquitectura y control de calidad) y tres logros y nueve tecnologías nuevas en DentissaApp — Dental Practice Management Platform (sigue finalizado), en `docs/cv.md`, `docs/cv.en.md` y sus entradas. Archivos fuera de la tarea, confirmados: `src/content/skills/ai-assisted-development.md`, `src/content/projects/dentissa-app.md`, `docs/cv.md`, `tests/content/entries.test.ts` (el estado de cada proyecto se deriva ahora de "(en curso)" en `cv.md`) y el registro de `specs/015-i18n/spec.md` | Traducir el CV una sola vez; excepción a CA-1.5 anotada en la spec |
