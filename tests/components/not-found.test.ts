@@ -4,6 +4,7 @@ import BrandHeader from '../../src/components/BrandHeader.astro';
 import NotFoundScreen from '../../src/components/NotFoundScreen.astro';
 import SiteBrand from '../../src/components/SiteBrand.astro';
 import siteBrandSource from '../../src/components/SiteBrand.astro?raw';
+import { getNotFoundMeta } from '../../src/lib/page-meta';
 import notFoundSource from '../../src/pages/404.astro?raw';
 
 const textOf = (html: string) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
@@ -77,13 +78,37 @@ describe('NotFoundScreen', () => {
     expect(html).toMatch(/aria-hidden="true"[^>]*>404</);
   });
 
-  it('links back to the home with a decorative arrow', () => {
+  it('links back to each home with a decorative arrow: "Volver al inicio" and "Back to home"', () => {
     const links = [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)];
 
-    expect(links).toHaveLength(1);
-    expect(attribute(links[0]?.[1] ?? '', 'href')).toBe('/');
-    expect(textOf(links[0]?.[2] ?? '')).toBe('Volver al inicio');
-    expect(links[0]?.[2]).toMatch(/<svg\b[^>]*aria-hidden="true"/);
+    expect(links.map(([, attrs = '', inner = '']) => [attribute(attrs, 'href'), textOf(inner)])).toEqual([
+      ['/', 'Volver al inicio'],
+      ['/en/', 'Back to home'],
+    ]);
+    for (const [, , inner = ''] of links) expect(inner).toMatch(/<svg\b[^>]*aria-hidden="true"/);
+  });
+
+  describe('English block (specs/015-i18n, CA-5.1)', () => {
+    const block = () => html.match(/<div\b[^>]*\slang="en"[^>]*>([\s\S]*?)<\/a>/)?.[1] ?? '';
+
+    it('follows "Volver al inicio" inside an element with lang="en"', () => {
+      expect(html.match(/\slang="en"/g)).toHaveLength(1);
+      expect(html.indexOf('lang="en"')).toBeGreaterThan(html.indexOf('Volver al inicio'));
+    });
+
+    it('opens with a decorative "EN" separator hidden from assistive technology', () => {
+      const separator = block().match(/^\s*<div\b[^>]*>[\s\S]*?<\/div>/)?.[0] ?? '';
+      expect(separator).toMatch(/^\s*<div\b[^>]*aria-hidden="true"/);
+      expect(textOf(separator)).toBe('EN');
+    });
+
+    it('shows "Page not found" as a paragraph, its line and "Back to home", in that order', () => {
+      const visible = block().replace(/<div\b[^>]*aria-hidden="true"[\s\S]*?<\/div>/, '').replace(/<\/(p|svg)>/g, '$& ');
+      const text = accessibleTextOf(visible);
+      expect(text.replace(/&#39;/g, "'")).toBe("Page not found The page you're looking for doesn't exist or has been moved. Back to home");
+      expect(block()).toMatch(/<p\b[^>]*>Page not found<\/p>/);
+      expect(block()).not.toMatch(/<h[1-6]\b/);
+    });
   });
 
   it('has all its content in the HTML, without JavaScript', () => {
@@ -101,6 +126,14 @@ describe('404 page', () => {
     const order = ['<BrandHeader', '<main', '<NotFoundScreen', '</main>', '<SiteFooter'].map((tag) => notFoundSource.indexOf(tag));
     expect(order.every((index) => index > -1)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
+  });
+
+  it('is titled in both languages (specs/015-i18n, CA-5.2)', () => {
+    expect(getNotFoundMeta({ name: 'Ana Cruz' }).title).toBe('Página no encontrada · Page not found — Ana Cruz');
+  });
+
+  it('has no language selector', () => {
+    expect(notFoundSource).not.toMatch(/SiteNav|hreflang|site-lang/);
   });
 
   it('is not indexed and carries no sharing metadata', () => {

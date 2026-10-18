@@ -120,6 +120,45 @@ describe('404 styles', () => {
     }
   });
 
+  describe('English block (designs/015-i18n, "404 bilingüe", CA-6.3)', () => {
+    const WIDE = /@media\s*\(\s*min-width:\s*768px\s*\)/;
+
+    it('sits --space-7 below "Volver al inicio", in a centred column', () => {
+      const block = bodyOf(/^\.not-found-en$/);
+      expect(block).toMatch(/flex-direction:\s*column/);
+      expect(block).toMatch(/align-items:\s*center/);
+      // The screen separates its children by --space-6; the block adds the rest up to --space-7.
+      expect(block).toMatch(/margin-block-start:\s*calc\(var\(--space-7\) - var\(--space-6\)\)/);
+    });
+
+    it('draws the separator as two border lines around the mono "EN" label', () => {
+      expect(bodyOf(/^\.not-found-separator$/)).toMatch(/gap:\s*var\(--space-3\)/);
+      const rule = rules.filter((r) => /^\.not-found-rule$/.test(r.selector) && r.ancestors.length === 0).map(({ body }) => body).join(';');
+      expect(rule).toMatch(/width:\s*var\(--space-7\)/);
+      expect(rule).toMatch(/border-top:\s*var\(--border-width\) solid var\(--color-border\)/);
+      expect(rules.filter((r) => /^\.not-found-rule$/.test(r.selector) && inside(r, WIDE)).map(({ body }) => body).join(';')).toMatch(
+        /width:\s*var\(--space-8\)/,
+      );
+      const label = bodyOf(/^\.not-found-label$/);
+      for (const token of ['--font-mono', '--text-mono-label-size', '--text-mono-label-weight', '--text-mono-label-tracking', '--text-mono-label-transform', '--color-text-muted']) {
+        expect(label).toContain(`var(${token})`);
+      }
+    });
+
+    it('sets "Page not found" with the h3 tokens in the secondary text color, --space-5 below the separator', () => {
+      const title = bodyOf(/^\.not-found-en-title$/);
+      for (const token of ['--text-h3-size', '--text-h3-line-height', '--text-h3-weight', '--color-text-secondary']) {
+        expect(title).toContain(`var(${token})`);
+      }
+      expect(title).toMatch(/margin:\s*var\(--space-5\) 0 0/);
+    });
+
+    it('puts the line --space-2 below the title and the button --space-5 below the line', () => {
+      expect(bodyOf(/^\.not-found-en \.not-found-line$/)).toMatch(/margin-block-start:\s*var\(--space-2\)/);
+      expect(bodyOf(/^\.not-found-en \.not-found-link$/)).toMatch(/margin-block-start:\s*var\(--space-5\)/);
+    });
+  });
+
   it('has no styles that hide content', () => {
     expect(rules.filter(({ body }) => HIDES.test(body))).toEqual([]);
   });

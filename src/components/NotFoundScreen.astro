@@ -2,23 +2,41 @@
 /*
  * 404 screen, direction A · "Señal" (designs/013-not-found-page/design.md): the code, the
  * heading, one line and the link back to the home. The code is decoded on load by the script
- * added in T04; without JavaScript it reads "404" already.
+ * added in T04; without JavaScript it reads "404" already. Below, direction A · "Apilado"
+ * (designs/015-i18n/design.md): the same message in English, with its link to the English home.
  */
+import { homePath, UI } from '../lib/i18n';
+
 const CODE = '404';
+const es = UI.es.notFound;
+const en = UI.en.notFound;
 ---
 
 <div class="not-found">
   <p class="not-found-code" aria-label={CODE}><span class="not-found-code-text" aria-hidden="true">{CODE}</span></p>
   <div class="not-found-message">
-    <h1>Página no encontrada</h1>
-    <p class="not-found-line">La ruta que buscas no existe o se ha movido.</p>
+    <h1>{es.title}</h1>
+    <p class="not-found-line">{es.line}</p>
   </div>
-  <a class="not-found-link" href="/">
+  <a class="not-found-link" href={homePath('es')}>
     <svg class="not-found-arrow" viewBox="0 0 16 16" aria-hidden="true">
       <path d="M13 8H3M7 4L3 8l4 4"></path>
     </svg>
-    Volver al inicio
+    {es.back}
   </a>
+  <div class="not-found-en" lang="en">
+    <div class="not-found-separator" aria-hidden="true">
+      <span class="not-found-rule"></span><span class="not-found-label">{UI.en.language.code}</span><span class="not-found-rule"></span>
+    </div>
+    <p class="not-found-en-title">{en.title}</p>
+    <p class="not-found-line">{en.line}</p>
+    <a class="not-found-link" href={homePath('en')}>
+      <svg class="not-found-arrow" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M13 8H3M7 4L3 8l4 4"></path>
+      </svg>
+      {en.back}
+    </a>
+  </div>
 </div>
 
 <script>
@@ -127,6 +145,58 @@ const CODE = '404';
   .not-found-link:focus-visible {
     outline: var(--focus-ring);
     outline-offset: var(--focus-ring-offset);
+  }
+
+  /* English block, direction A · "Apilado" (designs/015-i18n/design.md, "404 bilingüe"). */
+  .not-found-en {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* The screen separates its children by --space-6; the block sits --space-7 below the link. */
+    margin-block-start: calc(var(--space-7) - var(--space-6));
+  }
+
+  .not-found-separator {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .not-found-rule {
+    width: var(--space-7);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  .not-found-label {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-mono-label-size);
+    line-height: var(--text-mono-label-line-height);
+    font-weight: var(--text-mono-label-weight);
+    letter-spacing: var(--text-mono-label-tracking);
+    text-transform: var(--text-mono-label-transform);
+  }
+
+  .not-found-en-title {
+    margin: var(--space-5) 0 0;
+    color: var(--color-text-secondary);
+    font-size: var(--text-h3-size);
+    line-height: var(--text-h3-line-height);
+    font-weight: var(--text-h3-weight);
+  }
+
+  .not-found-en .not-found-line {
+    margin-block-start: var(--space-2);
+  }
+
+  .not-found-en .not-found-link {
+    margin-block-start: var(--space-5);
+  }
+
+  @media (min-width: 768px) {
+    .not-found-rule {
+      width: var(--space-8);
+    }
   }
 
   /* M-2: the link changes smoothly only without reduced motion. */

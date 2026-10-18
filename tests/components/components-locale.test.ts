@@ -145,9 +145,7 @@ describe('interface texts in src/components', () => {
     string,
     string
   >;
-  // T09 moves the 404 texts to the dictionary (plans/015-i18n).
-  const pending = new Set(['/src/components/NotFoundScreen.astro']);
-  const files = Object.keys(sources).filter((file) => !pending.has(file));
+  const files = Object.keys(sources);
 
   const leaves = (value: unknown): string[] =>
     typeof value === 'string' ? [value] : Object.values(value as object).flatMap(leaves);

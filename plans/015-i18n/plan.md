@@ -239,7 +239,7 @@ Leyenda: `[ ]` pendiente · `[x]` hecha · `[-]` obsoleta · una tarea `[ ]` con
   - Comprobación manual: desde "Proyectos" el enlace lleva a `/en/#projects` y viceversa; sobre
     el hero lleva al inicio de la otra home; sin JavaScript lleva a la otra home.
 
-### [ ] T09 — 404 bilingüe
+### [x] T09 — 404 bilingüe
 
 - **Criterios**: CA-5.1, CA-5.2, CA-6.3
 - **Diseño**: `404 · A Apilado — Escritorio 1440`, `404 · A Apilado — Móvil 390`
@@ -303,3 +303,5 @@ Leyenda: `[ ]` pendiente · `[x]` hecha · `[-]` obsoleta · una tarea `[ ]` con
 | 2026-10-18 | Implementación (T08) | El script de la navegación lee el idioma de `<html lang>`, usa `sectionAnchors(locale)` y, en cada cambio de sección activa, pone en el enlace del selector `languageSwitchHref(locale, active)` | Corrige además un fallo de T05: en `/en/` el script buscaba las anclas en español y no marcaba el enlace activo |
 | 2026-10-18 | Implementación (T08) | Presupuesto de JS medido en el sitio generado (build del CLI en `node_modules/.cache/site-nav-js-dist`): scripts en línea y empaquetados, siguiendo sus `import` relativos, unidos y con gzip (`CompressionStream`). Resultado: 2687 B en cada home (antes 2579 B) | Corrige la cifra de T03 (2410 B): aquella medición no seguía el `import` de `hero-motion.*.js` desde el script del hero |
 | 2026-10-18 | Verificación (T08) | En el navegador: hero de `/` → `/en/`; "Proyectos" → `/en/#projects`, que abre esa sección con "03 Projects" activo y el selector apuntando a `/#proyectos`; hero de `/en/` → `/`; sin JavaScript, `/#proyectos` → `/en/` | — |
+| 2026-10-18 | Implementación (T09) | `NotFoundScreen` toma los textos de `UI.es.notFound` y `UI.en.notFound` y añade el bloque `lang="en"` (separador decorativo con `UI.en.language.code`, `p` "Page not found", línea y "Back to home" → `/en/`); separación de `--space-7` con `calc(var(--space-7) - var(--space-6))` sobre el `gap` de la pantalla. `404.astro` no necesitó cambios: el título bilingüe ya venía de T03 | Un único `h1`; descifrado y su JavaScript sin cambios |
+| 2026-10-18 | Implementación (T09) | Archivo fuera de la tarea: `components-locale.test.ts` deja de excluir `NotFoundScreen.astro` del recorrido de textos incrustados, como se anotó en T04 | Ningún componente escribe ya textos de interfaz |
