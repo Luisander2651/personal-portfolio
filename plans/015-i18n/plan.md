@@ -105,7 +105,7 @@ Leyenda: `[ ]` pendiente · `[x]` hecha · `[-]` obsoleta · una tarea `[ ]` con
   - Tests en verde; `bun run test` y `bun run build` en verde.
   - `dist/index.html` igual que antes de la tarea (sin textos en inglés).
 
-### [ ] T03 — Diccionario de interfaz y correspondencia de anclas
+### [x] T03 — Diccionario de interfaz y correspondencia de anclas
 
 - **Criterios**: CA-1.2, CA-1.3, CA-1.4, CA-3.3, CA-5.2
 - **Diseño**: — (textos de la tabla "Textos de interfaz" de la spec)
@@ -288,3 +288,5 @@ Leyenda: `[ ]` pendiente · `[x]` hecha · `[-]` obsoleta · una tarea `[ ]` con
 | 2026-10-18 | Implementación (T01) | `docs/cv.en.md` aprobado por el usuario; "TSU" como "Associate Degree (TSU) in Information Technology" | CA-2.1 |
 | 2026-10-18 | Implementación (T01) | A petición del usuario, antes de traducir: nuevo texto de "Desarrollo asistido por IA" (Claude Code, validación de arquitectura y control de calidad) y tres logros y nueve tecnologías nuevas en DentissaApp — Dental Practice Management Platform (sigue finalizado), en `docs/cv.md`, `docs/cv.en.md` y sus entradas. Archivos fuera de la tarea, confirmados: `src/content/skills/ai-assisted-development.md`, `src/content/projects/dentissa-app.md`, `docs/cv.md`, `tests/content/entries.test.ts` (el estado de cada proyecto se deriva ahora de "(en curso)" en `cv.md`) y el registro de `specs/015-i18n/spec.md` | Traducir el CV una sola vez; excepción a CA-1.5 anotada en la spec |
 | 2026-10-18 | Implementación (T02) | 19 entradas en `en/`; los ids ingleses llevan el prefijo `en/` (cargador `glob` de Astro) y el filtro `entriesForLocale` separa los idiomas; `entries.test.ts` comprueba los dos CV con las mismas reglas y conserva las comprobaciones fijas en español. `dist/index.html` idéntico byte a byte al de antes de la tarea | Sin filtrar, la home recibía las dos versiones (el build falla por órdenes de categoría duplicados) |
+| 2026-10-18 | Implementación (T03) | `src/lib/i18n.ts` con `UI.es`/`UI.en`, `SECTION_ANCHORS` (correspondencia de anclas, separada de los textos), `homePath`, `otherLocale` y `languageSwitchHref`; `navLinks`, `sectionAnchors`, `statusLabel`, `contactLinks` reciben el idioma (por defecto `es`); `getNotFoundMeta` con el título bilingüe de CA-5.2 (el `<title>` de `dist/404.html` cambia ya en esta tarea) | API compatible: la home en español no cambia hasta T04 |
+| 2026-10-18 | Implementación (T03) | Archivo fuera de la tarea, confirmado: el script de `SiteNav.astro` usa `sectionAnchors()` en lugar de `NAV_LINKS` (y su test lo exige), y los constructores del diccionario llevan `/* @__PURE__ */` | Si no, el diccionario entero en los dos idiomas llegaba al JavaScript de la home; con el cambio solo llegan las anclas: 2359 → 2410 B con gzip (scripts unidos, método de la spec 012) |

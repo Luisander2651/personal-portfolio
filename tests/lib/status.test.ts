@@ -8,4 +8,11 @@ describe('statusLabel', () => {
   ] as const)('labels %s as "%s"', (status, label) => {
     expect(statusLabel(status)).toBe(label);
   });
+
+  it.each([
+    ['completed', 'Completed'],
+    ['in-progress', 'In progress'],
+  ] as const)('labels %s as "%s" in English', (status, label) => {
+    expect(statusLabel(status, 'en')).toBe(label);
+  });
 });

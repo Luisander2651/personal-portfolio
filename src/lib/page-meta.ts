@@ -1,3 +1,5 @@
+import { UI } from './i18n';
+
 type ProfileMetaSource = { name: string; role: string; summary: string };
 
 export type PageMeta = { title: string; description: string };
@@ -10,10 +12,13 @@ export function getPageMeta({ name, role, summary }: ProfileMetaSource): PageMet
   };
 }
 
-/** Title and description of the 404 page (specs/013-not-found-page). */
+/**
+ * Title and description of the 404 page: one page for both languages, so the title names it in
+ * Spanish and English (specs/013-not-found-page, 015-i18n CA-5.2).
+ */
 export function getNotFoundMeta({ name }: Pick<ProfileMetaSource, 'name'>): PageMeta {
   return {
-    title: `Página no encontrada — ${name}`,
-    description: 'La ruta que buscas no existe o se ha movido.',
+    title: `${UI.es.notFound.title} · ${UI.en.notFound.title} — ${name}`,
+    description: UI.es.notFound.line,
   };
 }

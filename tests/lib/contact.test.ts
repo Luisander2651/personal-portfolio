@@ -34,6 +34,14 @@ describe('contactLinks', () => {
     ]);
   });
 
+  it('names the email service in English on the English pages', () => {
+    const english = contactLinks(
+      { email: 'ana@example.com', github: 'https://github.com/ana', linkedin: 'https://www.linkedin.com/in/ana/' },
+      'en',
+    );
+    expect(english.map(({ service }) => service)).toEqual(['Email', 'GitHub', 'LinkedIn']);
+  });
+
   it('links the email with mailto: and shows the address as it is', () => {
     expect(links[0]).toMatchObject({ href: 'mailto:ana@example.com', text: 'ana@example.com' });
   });

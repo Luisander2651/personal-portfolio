@@ -18,9 +18,9 @@ describe('getPageMeta', () => {
 });
 
 describe('getNotFoundMeta', () => {
-  it('titles the 404 page "Página no encontrada — Name" and explains it in the description', () => {
+  it('titles the 404 page in both languages and explains it in Spanish (specs/015-i18n, CA-5.2)', () => {
     expect(getNotFoundMeta(profile)).toEqual({
-      title: 'Página no encontrada — Test Person',
+      title: 'Página no encontrada · Page not found — Test Person',
       description: 'La ruta que buscas no existe o se ha movido.',
     });
   });

@@ -1,18 +1,24 @@
+import { SECTION_ANCHORS, SECTION_KEYS, UI } from './i18n';
+import { DEFAULT_LOCALE, type Locale } from './locale';
+
 /** A link of the main navigation: its visible label and the id of the section it leads to. */
 export type NavLink = {
   label: string;
   anchor: string;
 };
 
-/** The sections of the home in page order (specs/010-navigation, "Contenido"). */
-export const NAV_LINKS: readonly NavLink[] = [
-  { label: 'Sobre mí', anchor: 'sobre-mi' },
-  { label: 'Tecnologías', anchor: 'tecnologias' },
-  { label: 'Proyectos', anchor: 'proyectos' },
-  { label: 'Experiencia', anchor: 'experiencia' },
-  { label: 'Formación', anchor: 'formacion' },
-  { label: 'Idiomas', anchor: 'idiomas' },
-];
+/** The sections of the home in page order, in the given language (specs/010-navigation, 015-i18n). */
+export function navLinks(locale: Locale = DEFAULT_LOCALE): NavLink[] {
+  return SECTION_KEYS.map((key) => ({ label: UI[locale].sections[key].navLabel, anchor: UI[locale].sections[key].anchor }));
+}
+
+/** The Spanish navigation links. */
+export const NAV_LINKS: readonly NavLink[] = /* @__PURE__ */ navLinks(DEFAULT_LOCALE);
+
+/** Anchors of the sections in page order: what client scripts need, without the interface texts. */
+export function sectionAnchors(locale: Locale = DEFAULT_LOCALE): string[] {
+  return SECTION_KEYS.map((key) => SECTION_ANCHORS[locale][key]);
+}
 
 /** First letter of each word of a name, uppercased ("Luis Mario Gutiérrez Valdovinos" → "LMGV"). */
 export function initialsOf(name: string): string {

@@ -1,5 +1,30 @@
 import { describe, expect, it } from 'vitest';
-import { initialsOf, NAV_LINKS, pickActiveSection } from '../../src/lib/navigation';
+import { initialsOf, NAV_LINKS, navLinks, pickActiveSection, sectionAnchors } from '../../src/lib/navigation';
+
+describe('sectionAnchors', () => {
+  it('lists the anchors of the navigation links of each language, in order', () => {
+    expect(sectionAnchors('es')).toEqual(navLinks('es').map(({ anchor }) => anchor));
+    expect(sectionAnchors('en')).toEqual(navLinks('en').map(({ anchor }) => anchor));
+  });
+});
+
+describe('navLinks', () => {
+  it('is the Spanish navigation by default', () => {
+    expect(navLinks()).toEqual(NAV_LINKS);
+    expect(navLinks('es')).toEqual(NAV_LINKS);
+  });
+
+  it('lists the six English sections in order (specs/015-i18n, CA-1.2)', () => {
+    expect(navLinks('en')).toEqual([
+      { label: 'About', anchor: 'about' },
+      { label: 'Tech stack', anchor: 'tech-stack' },
+      { label: 'Projects', anchor: 'projects' },
+      { label: 'Experience', anchor: 'experience' },
+      { label: 'Education', anchor: 'education' },
+      { label: 'Languages', anchor: 'languages' },
+    ]);
+  });
+});
 
 describe('NAV_LINKS', () => {
   it('lists the six sections in order with their labels and anchors', () => {

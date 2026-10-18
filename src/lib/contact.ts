@@ -1,3 +1,6 @@
+import { UI } from './i18n';
+import { DEFAULT_LOCALE, type Locale } from './locale';
+
 /** Icons of the contact links (see `ContactIcon`). */
 export type ContactIconName = 'mail' | 'github' | 'linkedin';
 
@@ -21,11 +24,15 @@ export function displayUrl(url: string): string {
 }
 
 /** The footer contact links in page order: email, GitHub and LinkedIn (specs/011-footer). */
-export function contactLinks({ email, github, linkedin }: ContactProfile): ContactLink[] {
+export function contactLinks(
+  { email, github, linkedin }: ContactProfile,
+  locale: Locale = DEFAULT_LOCALE,
+): ContactLink[] {
+  const names = UI[locale].contact;
   return [
-    { service: 'Correo', text: email, href: `mailto:${email}`, icon: 'mail' },
-    { service: 'GitHub', text: displayUrl(github), href: github, icon: 'github' },
-    { service: 'LinkedIn', text: displayUrl(linkedin), href: linkedin, icon: 'linkedin' },
+    { service: names.email, text: email, href: `mailto:${email}`, icon: 'mail' },
+    { service: names.github, text: displayUrl(github), href: github, icon: 'github' },
+    { service: names.linkedin, text: displayUrl(linkedin), href: linkedin, icon: 'linkedin' },
   ];
 }
 

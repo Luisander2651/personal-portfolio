@@ -39,7 +39,9 @@ describe('SiteNav scripts', () => {
 
     it('uses the navigation logic and no package', () => {
       expect(imports).toEqual(['../lib/navigation']);
-      expect(body).toMatch(/\bNAV_LINKS\b/);
+      // Only the anchors reach the client, never the interface dictionary (specs/015-i18n, CA-6.1).
+      expect(body).toMatch(/\bsectionAnchors\(/);
+      expect(body).not.toMatch(/\bNAV_LINKS\b|\bnavLinks\b/);
       expect(body).toMatch(/\bpickActiveSection\b/);
     });
 
