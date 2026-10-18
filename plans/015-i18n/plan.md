@@ -80,7 +80,7 @@ Leyenda: `[ ]` pendiente · `[x]` hecha · `[-]` obsoleta · una tarea `[ ]` con
   - El usuario aprobó `docs/cv.en.md`.
   - `designs/000-design-system/design.md` recoge los cambios del diseño 015.
 
-### [ ] T02 — Entradas en inglés y filtro por idioma
+### [x] T02 — Entradas en inglés y filtro por idioma
 
 - **Criterios**: CA-2.3, CA-1.5
 - **Diseño**: —
@@ -287,3 +287,4 @@ Leyenda: `[ ]` pendiente · `[x]` hecha · `[-]` obsoleta · una tarea `[ ]` con
 | 2026-10-18 | Planificación | T01 incorpora al sistema el breakpoint de navegación y el patrón del selector, antes del código | El diseño 015 pide incorporarlo en la primera tarea |
 | 2026-10-18 | Implementación (T01) | `docs/cv.en.md` aprobado por el usuario; "TSU" como "Associate Degree (TSU) in Information Technology" | CA-2.1 |
 | 2026-10-18 | Implementación (T01) | A petición del usuario, antes de traducir: nuevo texto de "Desarrollo asistido por IA" (Claude Code, validación de arquitectura y control de calidad) y tres logros y nueve tecnologías nuevas en DentissaApp — Dental Practice Management Platform (sigue finalizado), en `docs/cv.md`, `docs/cv.en.md` y sus entradas. Archivos fuera de la tarea, confirmados: `src/content/skills/ai-assisted-development.md`, `src/content/projects/dentissa-app.md`, `docs/cv.md`, `tests/content/entries.test.ts` (el estado de cada proyecto se deriva ahora de "(en curso)" en `cv.md`) y el registro de `specs/015-i18n/spec.md` | Traducir el CV una sola vez; excepción a CA-1.5 anotada en la spec |
+| 2026-10-18 | Implementación (T02) | 19 entradas en `en/`; los ids ingleses llevan el prefijo `en/` (cargador `glob` de Astro) y el filtro `entriesForLocale` separa los idiomas; `entries.test.ts` comprueba los dos CV con las mismas reglas y conserva las comprobaciones fijas en español. `dist/index.html` idéntico byte a byte al de antes de la tarea | Sin filtrar, la home recibía las dos versiones (el build falla por órdenes de categoría duplicados) |
