@@ -222,7 +222,7 @@ Leyenda: `[ ]` pendiente · `[x]` hecha · `[-]` obsoleta · una tarea `[ ]` con
     (si desborda, separación entre enlaces a `0` según `design.md`), menú y selector por debajo
     de 1120px, sin JavaScript, foco con Tab y reduced motion.
 
-### [ ] T08 — Destino del selector según la sección activa
+### [x] T08 — Destino del selector según la sección activa
 
 - **Criterios**: CA-3.3, CA-6.1
 - **Diseño**: `M-2`
@@ -300,3 +300,6 @@ Leyenda: `[ ]` pendiente · `[x]` hecha · `[-]` obsoleta · una tarea `[ ]` con
 | 2026-10-18 | Implementación (T06) | `og-image-en.png` (147 kB) generada como en la spec 012: HTML con la composición del artboard `OG-EN` y los datos de `profile/en/profile.md`, renderizado con Chrome headless fuera del repositorio; calibrado antes con la versión española frente a `og-image.png` (marca cuadrada, tarjeta en y=136, etiquetas Geist Mono 18/400) | Aprobada por el usuario frente al artboard |
 | 2026-10-18 | Implementación (T07) | Selector `nav.site-lang` como último elemento de la barra ("ES / EN": actual con punto de luz y `aria-current`, barra decorativa, enlace con `hreflang`, `lang` y nombre accesible); punto de corte de la barra a 1120px; por debajo, `order` lleva la lista a su propia fila y el botón "Menú" toma el margen automático; desde 1120px el margen automático pasa a la lista para juntarla con el selector | Medido en `/` y `/en/` a 1120, 1200, 1280, 1440 y 1920px: sin desbordar y en una fila, así que la separación entre enlaces sigue en `--space-1` |
 | 2026-10-18 | Implementación (T07) | Archivos fuera de la tarea: `components-locale.test.ts` (T04) y `home-en.test.ts` (T05) recogían todos los enlaces de la cabecera; ahora solo los de la nav principal | Ajuste mecánico: el enlace de idioma es un enlace más de la cabecera |
+| 2026-10-18 | Implementación (T08) | El script de la navegación lee el idioma de `<html lang>`, usa `sectionAnchors(locale)` y, en cada cambio de sección activa, pone en el enlace del selector `languageSwitchHref(locale, active)` | Corrige además un fallo de T05: en `/en/` el script buscaba las anclas en español y no marcaba el enlace activo |
+| 2026-10-18 | Implementación (T08) | Presupuesto de JS medido en el sitio generado (build del CLI en `node_modules/.cache/site-nav-js-dist`): scripts en línea y empaquetados, siguiendo sus `import` relativos, unidos y con gzip (`CompressionStream`). Resultado: 2687 B en cada home (antes 2579 B) | Corrige la cifra de T03 (2410 B): aquella medición no seguía el `import` de `hero-motion.*.js` desde el script del hero |
+| 2026-10-18 | Verificación (T08) | En el navegador: hero de `/` → `/en/`; "Proyectos" → `/en/#projects`, que abre esa sección con "03 Projects" activo y el selector apuntando a `/#proyectos`; hero de `/en/` → `/`; sin JavaScript, `/#proyectos` → `/en/` | — |

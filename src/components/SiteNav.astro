@@ -84,8 +84,12 @@ const otherHome = homePath(otherLocale(locale));
 <script>
   /* M-1 menu and M-2 current link (designs/010-navigation/design.md). The inline script above
      already fixed the bar and showed the button before the first paint. */
+  import { languageSwitchHref } from '../lib/i18n';
   import { pickActiveSection, sectionAnchors } from '../lib/navigation';
 
+  // The page language, from `<html lang>` (specs/015-i18n): its anchors and the language link.
+  const locale = document.documentElement.lang === 'en' ? 'en' : 'es';
+  const languageLink = document.querySelector<HTMLAnchorElement>('.site-lang a');
   const toggle = document.querySelector<HTMLButtonElement>('.site-nav-toggle');
   const links = [...document.querySelectorAll<HTMLAnchorElement>('.site-nav-links a')];
   const isOpen = () => toggle?.getAttribute('aria-expanded') === 'true';
@@ -99,7 +103,7 @@ const otherHome = homePath(otherLocale(locale));
   });
   for (const link of links) link.addEventListener('click', () => setOpen(false));
 
-  const sections = sectionAnchors().flatMap((anchor) => document.getElementById(anchor) ?? []);
+  const sections = sectionAnchors(locale).flatMap((anchor) => document.getElementById(anchor) ?? []);
   const markActive = () => {
     const active = pickActiveSection(
       sections.map((section) => {
@@ -112,6 +116,8 @@ const otherHome = homePath(otherLocale(locale));
       if (active !== null && link.hash === `#${active}`) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     }
+    // M-2 (designs/015-i18n): the same section in the other language, or its home from the hero.
+    languageLink?.setAttribute('href', languageSwitchHref(locale, active));
   };
 
   if (sections.length > 0 && 'IntersectionObserver' in window) {
