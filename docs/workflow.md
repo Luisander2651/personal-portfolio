@@ -76,13 +76,15 @@ están fijados: al terminar una spec, la siguiente es la primera `pendiente` de 
 | 012 | `seo-metadata` | ✅ done | Favicon, imagen Open Graph, sitemap y `robots.txt` |
 | 013 | `not-found-page` | ✅ done | Página 404 con el estilo del sitio y enlace a la home |
 | 014 | `deployment` | ✅ done | Conectar el repositorio a un hosting estático y verificar el sitio publicado; el hosting se elige en `/spec` |
+| 015 | `i18n` | 🟦 active | Versión en inglés en `/en/` (traducción fiel de `cv.md` en `docs/cv.en.md`), selector "ES / EN" en la nav, `hreflang`, imagen OG en inglés y 404 bilingüe |
 
 ### Reglas del roadmap
 
 - **Una sola página**: todas las secciones viven en la home, una debajo de otra, en el orden
-  de la tabla. La única página adicional es la 404.
+  de la tabla. Las únicas páginas adicionales son la 404 y la home en inglés en `/en/`
+  (spec 015), que repite las mismas secciones traducidas.
 - **Anclas en español**: cada spec de sección fija su ancla en sus criterios de aceptación;
-  la nav (010) solo las enlaza.
+  la nav (010) solo las enlaza. La home en inglés (`/en/`) usa anclas en inglés (spec 015).
 - **Sin sección de contacto**: el hero y el footer cubren correo, GitHub y LinkedIn.
 - **Datos nuevos**: si una spec necesita un dato que no está en `cv.md` (como Desarrollo
   móvil en 005), la propia spec lo añade al CV con aprobación del usuario.
@@ -101,6 +103,7 @@ están fijados: al terminar una spec, la siguiente es la primera `pendiente` de 
 | `specs/*/spec.md` | Especificaciones existentes | 4 |
 | Petición actual | Lo que pides en la invocación | 5 |
 | `docs/cv.md` | **Única** fuente de datos profesionales | — (nunca se inventan datos) |
+| `docs/cv.en.md` | Traducción fiel de `cv.md` para la versión en inglés (spec 015), sin datos nuevos | — (debe coincidir con `cv.md`) |
 
 ---
 

@@ -40,5 +40,7 @@ Principios innegociables. Toda spec, plan y tarea debe cumplirlos.
    sobre cualquier efecto visual.
 8. **Datos veraces**: todo contenido profesional proviene de `docs/cv.md`.
    Prohibido inventar experiencia, logros, métricas o tecnologías.
-9. **Idioma**: código, identificadores y commits en inglés; contenido del
-   sitio y documentación en español.
+9. **Idioma**: código, identificadores y commits en inglés; documentación en
+   español. El contenido del sitio está en español (idioma principal) y se
+   ofrece además en inglés como traducción fiel aprobada por el usuario, cuya
+   única fuente es `docs/cv.en.md`, traducción de `docs/cv.md` sin datos nuevos.
