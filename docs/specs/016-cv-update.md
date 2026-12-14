@@ -243,13 +243,13 @@ Rama `spec/016-cv-update` en este equipo (carril L, plugin odd 0.4.0). Lo actual
 
 | Quién | Modelo | Respuestas | Entrada (sin caché + escritura) | Lectura de caché | Salida | Minutos activos | Costo estimado (USD) |
 | ----- | ------ | ---------- | ------------------------------- | ---------------- | ------ | --------------- | -------------------- |
-| Sesión principal | claude-opus-5-5 | 42 | 537,851 | 10,621,612 | 52,014 | 44 | $7.47 |
+| Sesión principal | claude-opus-5-5 | 49 | 559,535 | 11,436,568 | 56,546 | 45 | $7.89 |
 | odd:implementador: T4 tech stack icons | claude-sonnet-5-5 | 6 | 22,932 | 92,249 | 3,792 | 3 | $0.14 |
-| **Total** | claude-opus-5-5 | 42 | 537,851 | 10,621,612 | 52,014 |  | $7.47 |
+| **Total** | claude-opus-5-5 | 49 | 559,535 | 11,436,568 | 56,546 |  | $7.89 |
 | **Total** | claude-sonnet-5-5 | 6 | 22,932 | 92,249 | 3,792 |  | $0.14 |
 
-**Costo estimado total:** $7.61 (precios del 2026-12-14 de `.claude/odd-precios.json`).
-<!-- odd-datos:{"tipo":"rama","rama":"spec/016-cv-update","carril":"L","version":"0.4.0","desde":"2026-12-14T16:24:50.849Z","respuestas":48,"entrada":106,"escrituraCache":560677,"lecturaCache":10713861,"salida":55806,"minutos":44,"costo":7.6058833,"porModelo":{"claude-opus-5-5":{"respuestas":42,"entrada":94,"escrituraCache":537757,"lecturaCache":10621612,"salida":52014},"claude-sonnet-5-5":{"respuestas":6,"entrada":12,"escrituraCache":22920,"lecturaCache":92249,"salida":3792}}} -->
+**Costo estimado total:** $8.03 (precios del 2026-12-14 de `.claude/odd-precios.json`).
+<!-- odd-datos:{"tipo":"rama","rama":"spec/016-cv-update","carril":"L","version":"0.4.0","desde":"2026-12-14T16:24:50.849Z","respuestas":55,"entrada":126,"escrituraCache":582341,"lecturaCache":11528817,"salida":60338,"minutos":45,"costo":8.0329065,"porModelo":{"claude-opus-5-5":{"respuestas":49,"entrada":114,"escrituraCache":559421,"lecturaCache":11436568,"salida":56546},"claude-sonnet-5-5":{"respuestas":6,"entrada":12,"escrituraCache":22920,"lecturaCache":92249,"salida":3792}}} -->
 <!-- /odd-consumo:rama:spec/016-cv-update -->
 
 - **Tareas en paralelo:** T4 (subagente, 3.5 min) a la vez que T1 a T3.
