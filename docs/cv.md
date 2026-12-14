@@ -10,7 +10,7 @@
 
 ## Resumen profesional
 
-Ingeniero de Software en Digie e Ingeniero en Tecnologías de la Información (título en trámite), con experiencia práctica en el diseño de APIs REST modulares, arquitecturas en tiempo real orientadas a eventos y sistemas de bases de datos relacionales. Dominio de TypeScript, Node.js, PHP (Laravel 12) y Java / Spring Boot, con un fuerte enfoque en Clean Architecture, microservicios, desarrollo asistido por IA guiado por specs y trabajo en equipo ágil.
+Ingeniero de Software en Digie e Ingeniero en Desarrollo y Gestión de Software (título en trámite), con experiencia práctica en el diseño de APIs REST modulares, arquitecturas en tiempo real orientadas a eventos y sistemas de bases de datos relacionales. Dominio de TypeScript, Node.js, PHP (Laravel 12) y Java / Spring Boot, con un fuerte enfoque en Clean Architecture, microservicios, desarrollo asistido por IA guiado por specs y trabajo en equipo ágil.
 
 ---
 
@@ -103,7 +103,7 @@ Dockerfiles multi-stage y entornos multicontenedor con Docker Compose para desar
 
 ## Formación
 
-- **Ingeniería en Tecnologías de la Información** (Desarrollo de Software Multiplataforma)
+- **Ingeniería en Desarrollo y Gestión de Software** (Desarrollo de Software Multiplataforma)
   Universidad Tecnológica de la Costa Grande de Guerrero (UTCGG) — *2025 – 2026 · Título en trámite*
 
 - **TSU en Tecnologías de la Información** (Desarrollo de Software)

@@ -46,3 +46,13 @@ Decidió: Luisander.
 - **Alternativas descartadas:** conservar los proyectos que el CV nuevo no trae; mostrar DentissaApp "En producción", como dice el documento.
 - **Qué cambia:** el spec 016 sustituye las reglas de las specs 004 a 008 que cita. Los documentos de diseño se actualizan al implementarlo.
 - **Para quien no programa:** el sitio muestra el trabajo, los proyectos y las tecnologías actuales.
+
+## 004 — Nombre correcto de la ingeniería (2026-12-14)
+
+Decidió: Luisander.
+
+- **Qué se decidió:** el título es Ingeniero en Desarrollo y Gestión de Software. En inglés, "Software Development and Management Engineering".
+- **Por qué:** el CV entregado y el sitio decían "Tecnologías de la Información".
+- **Alternativas descartadas:** ninguna; es una corrección de un dato.
+- **Qué cambia:** sustituye el nombre que fijaba la spec 008 (CA-1.3). Cambian el resumen y la sección "Formación" en ambos idiomas.
+- **Para quien no programa:** el sitio muestra el nombre correcto del título.

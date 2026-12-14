@@ -10,7 +10,7 @@
 
 ## Professional summary
 
-Software Engineer at Digie and Information Technology Engineer (degree conferral in progress), with hands-on experience designing modular REST APIs, real-time event-driven architectures and relational database systems. Proficient in TypeScript, Node.js, PHP (Laravel 12) and Java / Spring Boot, with a strong focus on Clean Architecture, microservices, spec-driven AI-assisted development and agile teamwork.
+Software Engineer at Digie and Software Development and Management Engineer (degree conferral in progress), with hands-on experience designing modular REST APIs, real-time event-driven architectures and relational database systems. Proficient in TypeScript, Node.js, PHP (Laravel 12) and Java / Spring Boot, with a strong focus on Clean Architecture, microservices, spec-driven AI-assisted development and agile teamwork.
 
 ---
 
@@ -103,7 +103,7 @@ Multi-stage Dockerfiles and multi-container Docker Compose setups for developmen
 
 ## Education
 
-- **Information Technology Engineering** (Multiplatform Software Development)
+- **Software Development and Management Engineering** (Multiplatform Software Development)
   Universidad Tecnológica de la Costa Grande de Guerrero (UTCGG) — *2025 – 2026 · Degree pending*
 
 - **Associate Degree (TSU) in Information Technology** (Software Development)

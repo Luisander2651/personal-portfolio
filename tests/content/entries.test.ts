@@ -297,7 +297,7 @@ describe('content entries', () => {
 
     it('has the professional summary of the current job and degree (docs/specs/016-cv-update.md, CA-3)', () => {
       expect(profile.summary).toBe(
-        'Ingeniero de Software en Digie e Ingeniero en Tecnologías de la Información (título en trámite), con experiencia práctica en el diseño de APIs REST modulares, arquitecturas en tiempo real orientadas a eventos y sistemas de bases de datos relacionales. Dominio de TypeScript, Node.js, PHP (Laravel 12) y Java / Spring Boot, con un fuerte enfoque en Clean Architecture, microservicios, desarrollo asistido por IA guiado por specs y trabajo en equipo ágil.',
+        'Ingeniero de Software en Digie e Ingeniero en Desarrollo y Gestión de Software (título en trámite), con experiencia práctica en el diseño de APIs REST modulares, arquitecturas en tiempo real orientadas a eventos y sistemas de bases de datos relacionales. Dominio de TypeScript, Node.js, PHP (Laravel 12) y Java / Spring Boot, con un fuerte enfoque en Clean Architecture, microservicios, desarrollo asistido por IA guiado por specs y trabajo en equipo ágil.',
       );
     });
 
@@ -359,7 +359,7 @@ describe('content entries', () => {
     });
 
     it('orders, dates and marks the Engineering and the TSU as in the spec', () => {
-      expect(byDegree('Ingeniería en Tecnologías de la Información')).toMatchObject({
+      expect(byDegree('Ingeniería en Desarrollo y Gestión de Software')).toMatchObject({
         order: 1,
         startYear: 2025,
         endYear: 2026,

@@ -5,7 +5,7 @@ location: "Estado de México, México"
 email: "luisander.dev@gmail.com"
 github: "https://github.com/Luisander2651"
 linkedin: "https://www.linkedin.com/in/luis-mario-gutierrez-valdovinos-6998a6357"
-summary: "Ingeniero de Software en Digie e Ingeniero en Tecnologías de la Información (título en trámite), con experiencia práctica en el diseño de APIs REST modulares, arquitecturas en tiempo real orientadas a eventos y sistemas de bases de datos relacionales. Dominio de TypeScript, Node.js, PHP (Laravel 12) y Java / Spring Boot, con un fuerte enfoque en Clean Architecture, microservicios, desarrollo asistido por IA guiado por specs y trabajo en equipo ágil."
+summary: "Ingeniero de Software en Digie e Ingeniero en Desarrollo y Gestión de Software (título en trámite), con experiencia práctica en el diseño de APIs REST modulares, arquitecturas en tiempo real orientadas a eventos y sistemas de bases de datos relacionales. Dominio de TypeScript, Node.js, PHP (Laravel 12) y Java / Spring Boot, con un fuerte enfoque en Clean Architecture, microservicios, desarrollo asistido por IA guiado por specs y trabajo en equipo ágil."
 languages:
   - language: "Español"
     level: "Dominio completo"

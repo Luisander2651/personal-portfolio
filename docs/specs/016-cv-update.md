@@ -47,8 +47,8 @@ Los textos en inglés siguen el documento entregado; los de español son su trad
 
 ### Sobre mí
 
-- **ES:** Ingeniero de Software en Digie e Ingeniero en Tecnologías de la Información (título en trámite), con experiencia práctica en el diseño de APIs REST modulares, arquitecturas en tiempo real orientadas a eventos y sistemas de bases de datos relacionales. Dominio de TypeScript, Node.js, PHP (Laravel 12) y Java / Spring Boot, con un fuerte enfoque en Clean Architecture, microservicios, desarrollo asistido por IA guiado por specs y trabajo en equipo ágil.
-- **EN:** Software Engineer at Digie and Information Technology Engineer (degree conferral in progress), with hands-on experience designing modular REST APIs, real-time event-driven architectures and relational database systems. Proficient in TypeScript, Node.js, PHP (Laravel 12) and Java / Spring Boot, with a strong focus on Clean Architecture, microservices, spec-driven AI-assisted development and agile teamwork.
+- **ES:** Ingeniero de Software en Digie e Ingeniero en Desarrollo y Gestión de Software (título en trámite), con experiencia práctica en el diseño de APIs REST modulares, arquitecturas en tiempo real orientadas a eventos y sistemas de bases de datos relacionales. Dominio de TypeScript, Node.js, PHP (Laravel 12) y Java / Spring Boot, con un fuerte enfoque en Clean Architecture, microservicios, desarrollo asistido por IA guiado por specs y trabajo en equipo ágil.
+- **EN:** Software Engineer at Digie and Software Development and Management Engineer (degree conferral in progress), with hands-on experience designing modular REST APIs, real-time event-driven architectures and relational database systems. Proficient in TypeScript, Node.js, PHP (Laravel 12) and Java / Spring Boot, with a strong focus on Clean Architecture, microservices, spec-driven AI-assisted development and agile teamwork.
 
 | Lista | ES | EN |
 | ----- | -- | -- |
@@ -134,7 +134,7 @@ Quedan 4. Salen "Real-Time Movement & Telemetry Tracking System", "Automated Eve
 
 ### Formación
 
-La ingeniería pasa de "En curso" a **"Título en trámite"** / **"Degree pending"**; conserva 2025 – 2026. El TSU no cambia.
+La ingeniería pasa de "En curso" a **"Título en trámite"** / **"Degree pending"**; conserva 2025 – 2026 y su especialidad. Su nombre correcto es "Ingeniería en Desarrollo y Gestión de Software" / "Software Development and Management Engineering" (decisión 004). El TSU no cambia.
 
 ## Datos
 
@@ -242,11 +242,13 @@ Rama `spec/016-cv-update` en este equipo (carril L, plugin odd 0.4.0). Lo actual
 
 | Quién | Modelo | Respuestas | Entrada (sin caché + escritura) | Lectura de caché | Salida | Minutos activos | Costo estimado (USD) |
 | ----- | ------ | ---------- | ------------------------------- | ---------------- | ------ | --------------- | -------------------- |
-| Sesión principal | claude-opus-5-5 | 2 | 18,986 | 591,687 | 2,746 | 0 | $0.33 |
-| **Total** | claude-opus-5-5 | 2 | 18,986 | 591,687 | 2,746 |  | $0.33 |
+| Sesión principal | claude-opus-5-5 | 17 | 438,404 | 5,536,206 | 34,145 | 16 | $5.30 |
+| odd:implementador: T4 tech stack icons | claude-sonnet-5-5 | 6 | 22,932 | 92,249 | 3,792 | 3 | $0.14 |
+| **Total** | claude-opus-5-5 | 17 | 438,404 | 5,536,206 | 34,145 |  | $5.30 |
+| **Total** | claude-sonnet-5-5 | 6 | 22,932 | 92,249 | 3,792 |  | $0.14 |
 
-**Costo estimado total:** $0.33 (precios del 2026-12-14 de `.claude/odd-precios.json`).
-<!-- odd-datos:{"tipo":"rama","rama":"spec/016-cv-update","carril":"L","version":"0.4.0","desde":"2026-12-14T16:24:50.849Z","respuestas":2,"entrada":4,"escrituraCache":18982,"lecturaCache":591687,"salida":2746,"minutos":0,"costo":0.3251294,"porModelo":{"claude-opus-5-5":{"respuestas":2,"entrada":4,"escrituraCache":18982,"lecturaCache":591687,"salida":2746}}} -->
+**Costo estimado total:** $5.44 (precios del 2026-12-14 de `.claude/odd-precios.json`).
+<!-- odd-datos:{"tipo":"rama","rama":"spec/016-cv-update","carril":"L","version":"0.4.0","desde":"2026-12-14T16:24:50.849Z","respuestas":23,"entrada":50,"escrituraCache":461286,"lecturaCache":5628455,"salida":37937,"minutos":16,"costo":5.4360701,"porModelo":{"claude-opus-5-5":{"respuestas":17,"entrada":38,"escrituraCache":438366,"lecturaCache":5536206,"salida":34145},"claude-sonnet-5-5":{"respuestas":6,"entrada":12,"escrituraCache":22920,"lecturaCache":92249,"salida":3792}}} -->
 <!-- /odd-consumo:rama:spec/016-cv-update -->
 
 - **Tareas en paralelo:** T4 (subagente, 3.5 min) a la vez que T1 a T3.
