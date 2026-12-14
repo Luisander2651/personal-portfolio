@@ -1,6 +1,6 @@
 # Spec 016 — Actualización del CV
 
-- **Estado:** Aprobado
+- **Estado:** En progreso
 - **Tamaño:** L
 - **Rama:** `spec/016-cv-update`
 - **Depende de:** ninguno pendiente (parte de las specs 004 a 008 y 015, terminadas)
@@ -207,7 +207,18 @@ No aplica: no hay servidor. Los esquemas y las pruebas detienen el build o la CI
 
 ## Plan de tareas
 
-Se llena al empezar a implementar, con el visto bueno de Luisander. Por riesgo alto, los textos del CV y el contenido los hace la sesión principal.
+Pendiente del visto bueno de Luisander. Cada tarea empieza por su prueba en rojo y termina con `bun run test` y `bun run build` en verde, en su propio commit.
+
+| Tarea | Archivos | Criterios | Riesgo | La hace | Depende de |
+| ----- | -------- | --------- | ------ | ------- | ---------- |
+| T1 · Estados nuevos | `src/content/schemas.ts`, `src/lib/status.ts`, `src/lib/i18n.ts`, `StatusBadge.astro` y sus pruebas | CA-8, CA-9 | Alto (contratos) | Sesión principal | — |
+| T2 · Orden y duración opcional de la experiencia | `src/content/schemas.ts`, `src/lib/experience.ts` (nuevo), `ExperienceSection.astro`, `HomePage.astro`, `order` en la entrada de Syspyra y sus pruebas | CA-6, CA-8 | Alto (contratos) | Sesión principal | T1 |
+| T3 · Bloque destacado con un solo proyecto | `ProjectsSection.astro` y sus pruebas | CA-5 | Medio | Sesión principal (pocas líneas) | — |
+| T4 · Iconos de las tecnologías nuevas | `src/lib/tech-icons.ts`, `tests/lib/tech-icons.test.ts` | CA-4 | Medio | `odd:implementador`, en paralelo con T1 a T3 | — |
+| T5 · CV y contenido en ambos idiomas | `docs/cv.md`, `docs/cv.en.md`, `src/content/`, `tests/content/` | CA-1 a CA-5, CA-7 | Alto (datos del CV) | Sesión principal | T1 a T4 |
+| T6 · Recorrido del flujo principal en `/` y `/en/` | `tests/pages/` | CA-10 | Medio | Sesión principal | T5 |
+| T7 · Documentos | `designs/000`, `005`, `006`, `007` y `008`, `docs/funcionamiento.md`, `docs/guia-tecnica.md` | — | Bajo | Sesión principal | T5 |
+| T8 · Verificación final | Seguridad, revisión en Chrome y Lighthouse | CA-11, CA-12 y todos | Alto | Sesión principal | T6, T7 |
 
 ## Preguntas abiertas que lo afectan
 
