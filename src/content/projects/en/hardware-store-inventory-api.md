@@ -1,14 +1,14 @@
 ---
 name: "Hardware Store Inventory Management API"
-order: 3
+order: 4
 status: "completed"
 featured: false
 stack:
   - "Node.js"
-  - "Express.js"
+  - "Express 5"
+  - "PostgreSQL"
   - "JWT"
-  - "CORS"
 ---
 
-- Led a team of 3 developers under XP/Agile methodologies, delivering a fully functional REST API within a strict 2-week deadline.
-- Designed the database schema and service layers in Node.js / Express.js, implementing structured middleware for validation, error handling and role-based access, with a focus on API security through JWT, CORS, roles and cookies.
+- Led a 3-developer XP/Agile team that delivered a fully functional REST API in 2 weeks.
+- Designed the PostgreSQL schema and Express 5 layers, with validation, rate limiting, roles and JWT cookies.

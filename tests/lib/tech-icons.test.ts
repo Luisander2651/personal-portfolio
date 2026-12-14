@@ -16,12 +16,53 @@ const LINE_ICONS = [
   'APIs REST',
   'WebSockets',
   'WebHooks',
-  'OAuth 2.0 (GitHub, Google)',
+  'OAuth 2.0',
+  'Azure App Service',
+  'rate limiting',
+  'PHPUnit',
+  'Pest',
 ];
 
+const NEW_ICONS = [
+  ['Hono', 'logo', 'hono'],
+  ['React', 'logo', 'react'],
+  ['Astro', 'logo', 'astro'],
+  ['Tailwind CSS', 'logo', 'tailwindcss'],
+  ['Cloudflare D1 (SQLite)', 'logo', 'sqlite'],
+  ['Drizzle ORM', 'logo', 'drizzle'],
+  ['Flyway', 'logo', 'flyway'],
+  ['DigitalOcean', 'logo', 'digitalocean'],
+  ['Cloudflare (Workers, D1, R2)', 'logo', 'cloudflare'],
+  ['Vercel', 'logo', 'vercel'],
+  ['Laravel Sanctum', 'logo', 'laravel'],
+  ['Vitest', 'logo', 'vitest'],
+  ["Linux (UFW, Let's Encrypt)", 'logo', 'linux'],
+  ['OAuth 2.0', 'line', 'key'],
+  ['JWT', 'logo', 'jsonwebtokens'],
+  ['JUnit', 'logo', 'junit5'],
+  ['Azure App Service', 'line', 'cloud'],
+  ['rate limiting', 'line', 'gauge'],
+  ['PHPUnit', 'line', 'check'],
+  ['Pest', 'line', 'check'],
+] as const;
+
 describe('tech icons', () => {
-  it('reads the 29 items of the icon categories', () => {
-    expect(iconItems).toHaveLength(29);
+  describe('icons of the CV update (docs/specs/016-cv-update.md, CA-4)', () => {
+    it.each(NEW_ICONS)('draws "%s" as %s "%s"', (item, kind, slug) => {
+      const icon = getTechIcon(item);
+
+      expect(icon.kind).toBe(kind);
+      expect(icon.slug).toBe(slug);
+      expect(icon.paths.length).toBeGreaterThan(0);
+      for (const path of icon.paths) {
+        expect(path.trim()).not.toBe('');
+        expect(path).toMatch(/^[Mm]/);
+      }
+    });
+  });
+
+  it('reads the 45 items of the icon categories', () => {
+    expect(iconItems).toHaveLength(45);
   });
 
   it.each(iconItems)('has an icon for "%s"', (item) => {
@@ -32,11 +73,11 @@ describe('tech icons', () => {
     expect(getTechIcon(item).kind).toBe(LINE_ICONS.includes(item) ? 'line' : 'logo');
   });
 
-  it('uses 23 logos and 6 line icons', () => {
+  it('uses 35 logos and 10 line icons', () => {
     const kinds = iconItems.map((item) => getTechIcon(item).kind);
 
-    expect(kinds.filter((kind) => kind === 'logo')).toHaveLength(23);
-    expect(kinds.filter((kind) => kind === 'line')).toHaveLength(6);
+    expect(kinds.filter((kind) => kind === 'logo')).toHaveLength(35);
+    expect(kinds.filter((kind) => kind === 'line')).toHaveLength(10);
   });
 
   it('gives "Android nativo (Java, Kotlin)" the Android logo', () => {
@@ -68,8 +109,8 @@ describe('tech icons', () => {
       .filter(([, { presentation }]) => presentation === 'icons')
       .flatMap(([file, { items }]) => items.map((item, index) => [item, spanish[file]?.items[index] ?? ''] as const));
 
-    it('pairs the 29 English items with their Spanish names', () => {
-      expect(pairs).toHaveLength(29);
+    it('pairs the 45 English items with their Spanish names', () => {
+      expect(pairs).toHaveLength(45);
     });
 
     it.each(pairs)('draws "%s" with the icon of "%s"', (item, spanishItem) => {

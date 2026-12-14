@@ -97,7 +97,7 @@ describe('English home (dist/en/index.html)', () => {
   it('shows the interface texts in English', () => {
     const text = textOf(html);
 
-    for (const label of [en.about.practicalExperience, en.about.focus, en.status.completed, en.status['in-progress']]) {
+    for (const label of [en.about.practicalExperience, en.about.focus, en.status.completed, en.status['in-production'], en.status['degree-pending']]) {
       expect(text).toContain(label);
     }
     expect(html).toContain(`aria-label="${en.contact.label}"`);
@@ -107,7 +107,7 @@ describe('English home (dist/en/index.html)', () => {
 
   it('shows none of the Spanish interface texts', () => {
     const text = textOf(html);
-    const spanish = [UI.es.about.practicalExperience, UI.es.about.focus, UI.es.status.completed, UI.es.status['in-progress'], UI.es.nav.menu];
+    const spanish = [UI.es.about.practicalExperience, UI.es.about.focus, ...Object.values(UI.es.status), UI.es.nav.menu];
 
     expect(spanish.filter((label) => text.includes(label))).toEqual([]);
     expect(html).not.toMatch(/aria-label="(Principal|Contacto|Correo)/);
@@ -121,6 +121,81 @@ describe('English home (dist/en/index.html)', () => {
     expect(text).toContain(field(enProfileSource, 'location'));
     expect(text).not.toContain(field(esProfileSource, 'summary'));
     expect(text).not.toContain(field(esProfileSource, 'location'));
+  });
+});
+
+/*
+ * Main flow of the site (docs/funcionamiento.md §3, docs/specs/016-cv-update.md CA-10): who the
+ * author is, the six sections from the navigation, the contact and the other language.
+ */
+describe.each([
+  { locale: 'es', page: () => es, source: esProfileSource, otherHome: '/en/', position: 'Ingeniero de Software', current: 'noviembre de 2026 – presente' },
+  { locale: 'en', page: () => html, source: enProfileSource, otherHome: '/', position: 'Software Engineer', current: 'November 2026 – Present' },
+] as const)('main flow of the $locale home', ({ locale, page, source, otherHome, position, current }) => {
+  const ui = UI[locale];
+  const blockById = (id: string) => page().match(new RegExp(`<section id="${id}"[\\s\\S]*?</section>`))?.[0] ?? '';
+  const namesIn = (block: string) => [...block.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/g)].map(([, name]) => textOf(name ?? ''));
+
+  it('says who the author is in the hero and describes the page with the summary', () => {
+    const main = textOf(page().match(/<main[\s\S]*?<\/main>/)?.[0] ?? '');
+    const description = decode(page().match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '');
+
+    expect(textOf(page().match(/<h1[\s\S]*?<\/h1>/)?.[0] ?? '')).toContain(field(source, 'name'));
+    expect(main).toContain(field(source, 'role'));
+    expect(main).toContain(field(source, 'location'));
+    expect(textOf(blockById(ui.sections.about.anchor))).toContain(field(source, 'summary'));
+    expect(description).toBe(field(source, 'summary'));
+  });
+
+  it('reaches the six sections from the navigation', () => {
+    const header = page().match(/<header class="site-nav"[\s\S]*?<\/header>/)?.[0] ?? '';
+
+    for (const key of SECTION_KEYS) {
+      const { anchor, title } = ui.sections[key];
+      expect(header).toContain(`href="#${anchor}"`);
+      expect(textOf(blockById(anchor).match(/<h2[\s\S]*?<\/h2>/)?.[0] ?? '')).toBe(title);
+    }
+  });
+
+  it('shows the current job first, without duration', () => {
+    const experience = blockById(ui.sections.experience.anchor);
+    const period = experience.match(/<p[^>]*class="experience-period"[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '';
+
+    expect(namesIn(experience)).toEqual(['Digie', 'Syspyra Solutions']);
+    expect(textOf(experience)).toContain(position);
+    expect(textOf(period)).toBe(current);
+  });
+
+  it('shows the four projects with DentissaApp alone in the featured panel', () => {
+    const projects = blockById(ui.sections.projects.anchor);
+
+    expect(namesIn(projects)).toEqual([
+      'DentissaApp — Dental Practice Management Platform',
+      'Refacciones Tortilleras — AI Function-Calling Parts Catalog',
+      'AI-Driven Development Plugins for Claude Code (ai-dd, odd)',
+      'Hardware Store Inventory Management API',
+    ]);
+    expect(projects).toMatch(/projects-featured--single/);
+    expect(projects).not.toMatch(/projects-connector/);
+  });
+
+  it('shows the 45 technologies with one inline icon each, and the new statuses', () => {
+    const items = [...blockById(ui.sections.techStack.anchor).matchAll(/<li[^>]*class="tech-item"[^>]*>([\s\S]*?)<\/li>/g)];
+
+    expect(items).toHaveLength(45);
+    for (const [, item = ''] of items) expect(item.match(/<svg\b/g)).toHaveLength(1);
+    expect(textOf(blockById(ui.sections.projects.anchor))).toContain(ui.status['in-production']);
+    expect(textOf(blockById(ui.sections.education.anchor))).toContain(ui.status['degree-pending']);
+  });
+
+  it('offers the contact in the footer and the other language in the bar', () => {
+    const footer = page().match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? '';
+    const switcher = page().match(/<nav class="site-lang"[\s\S]*?<\/nav>/)?.[0] ?? '';
+
+    expect(footer).toContain(`href="mailto:${field(source, 'email')}"`);
+    expect(footer).toContain(`href="${field(source, 'github')}"`);
+    expect(footer).toContain(`href="${field(source, 'linkedin')}"`);
+    expect(switcher).toContain(`href="${otherHome}"`);
   });
 });
 

@@ -1,6 +1,6 @@
 ---
 degree: "Associate Degree (TSU) in Information Technology"
-specialization: "Software Development"
+specialization: "Multiplatform Software Development"
 institution: "Universidad Tecnológica de la Costa Grande de Guerrero"
 institutionShort: "UTCGG"
 status: "completed"

@@ -10,7 +10,7 @@
 
 ## Professional summary
 
-Information Technology Engineering student, specializing in Multiplatform Software Development, with hands-on experience in modular REST API design, event-driven real-time architectures and relational database systems. Proficient in TypeScript, Node.js, PHP (Laravel 12) and Java / Spring Boot, with a strong focus on Clean Architecture, microservices, system scalability and agile teamwork.
+Software Engineer at Digie and Software Development and Management Engineer (degree conferral in progress), with hands-on experience designing modular REST APIs, real-time event-driven architectures and relational database systems. Proficient in TypeScript, Node.js, PHP (Laravel 12) and Java / Spring Boot, with a strong focus on Clean Architecture, microservices, spec-driven AI-assisted development and agile teamwork.
 
 ---
 
@@ -20,85 +20,82 @@ Information Technology Engineering student, specializing in Multiplatform Softwa
 TypeScript, JavaScript, PHP, Java, Python, C++, SQL
 
 ### Backend and web
-Node.js, NestJS, Next.js, Express.js, Laravel 12, Spring Boot, REST APIs, WebSockets, WebHooks
+Node.js, NestJS, Next.js, Express.js, Hono, Laravel 12, Spring Boot, React, Astro, Vite, Tailwind CSS, REST APIs, WebSockets, WebHooks
 
 ### Mobile development
 Native Android (Java, Kotlin), Ionic
 
 ### Databases and caching
-PostgreSQL, MySQL, Redis
+PostgreSQL, MySQL, Redis, Cloudflare D1 (SQLite), Drizzle ORM, Flyway
 
-### DevOps and tools
-Docker, Git, GitHub, Vite, Linux (basic level)
+### Cloud and DevOps
+Docker, Git, GitHub, DigitalOcean, Cloudflare (Workers, D1, R2), Azure App Service, Vercel, Linux (UFW, Let's Encrypt)
 
 ### Security and testing
-OAuth 2.0 (GitHub, Google), JWT authentication, JUnit for unit and integration testing
+OAuth 2.0, JWT, Laravel Sanctum, rate limiting, PHPUnit, Pest, JUnit, Vitest
 
 ### AI-assisted development
-Claude Code development workflows focused on architecture validation and quality control: the judgment to decide what to generate, what to discard and how to verify it before integration
+I lead AI-assisted development workflows focused on architecture validation and quality control: going beyond code generation, I apply the judgment to decide what to generate, what to discard and how to verify it before integration
 
 ### Architecture and practices
-Clean Architecture, Hexagonal Architecture, modular monoliths, microservices, agile methodologies (XP/Scrum)
+Clean Architecture, Hexagonal Architecture, DDD, modular monoliths, microservices, spec-driven development, semantic versioning, agile methodologies (XP/Scrum)
 
 ### CI/CD
-Implementation of Continuous Integration and Continuous Deployment (CI/CD) pipelines with GitHub Actions to automate building Docker images and deploying them to Azure App Service
+GitHub Actions pipelines that run tests, build Docker images, push them to GHCR and deploy to Azure App Service
 
 ### Containers / environments
-Creation and optimization of multi-stage Dockerfiles and multi-container architectures with Docker Compose for local development and production
+Multi-stage Dockerfiles and multi-container Docker Compose setups for development and production
 
 ---
 
 ## Featured projects
 
 ### DentissaApp — Dental Practice Management Platform
-- Designed and developed a modular backend with Laravel 12 and PostgreSQL following Clean Architecture principles to decouple business logic from external frameworks.
-- Integrated Vite and Redis to optimize asset delivery and session caching, ensuring low latency in appointment scheduling and patient record updates.
-- Deployed the platform to production on DigitalOcean with HTTPS (Let's Encrypt), Cloudflare and a UFW firewall, and stored the managed gallery and certification content on Cloudflare R2.
-- Implemented Laravel queues to send automated WhatsApp template messages and password reset emails in the background.
-- Wrote unit and integration tests with PHPUnit, Pest and Mockery.
+- Designed a modular monolith in Laravel 12 and PostgreSQL with Domain, Application and Infrastructure layers per module and Sanctum SPA authentication.
+- Built async notifications with Redis-backed Laravel Queues: Brevo emails and automated WhatsApp messages via Twilio (later retired to comply with Meta's privacy requirements).
+- Deployed the platform to production on DigitalOcean behind Cloudflare with HTTPS (Let's Encrypt), a UFW firewall and Cloudflare R2 storage; 200+ PHPUnit and Pest test files run in GitHub Actions.
 
-**Stack:** Laravel 12, PostgreSQL, Vite, Redis, Laravel Queues, Cloudflare R2, DigitalOcean, Cloudflare, Let's Encrypt, UFW, PHPUnit, Pest, Mockery
+**Stack:** Laravel 12, PostgreSQL, Redis, Laravel Queues, Laravel Sanctum, Brevo, DigitalOcean, Cloudflare, Cloudflare R2, PHPUnit, Pest, GitHub Actions
 
 ---
 
-### DentissaApp — Auth Microservice *(in progress)*
-- Designed and decoupled a standalone authentication, users and roles microservice from the main Laravel monolith, built with Java (Spring Boot) and PostgreSQL.
-- OAuth 2.0 authentication with the Google provider will be implemented, along with JWT-based session management for secure API access.
-- Wrote unit and integration tests with JUnit for the core entities; containerized PostgreSQL with Docker, with database migrations and a deployment file ready for Azure App Service.
+### Refacciones Tortilleras — AI Function-Calling Parts Catalog *(in production)*
+- Developed, for a family parts business with outdated prices, a catalog and admin panel on Cloudflare Workers (Hono, React, D1, Drizzle, zod) at zero infrastructure cost; 74 test files.
+- Built a remote MCP server with OAuth: Claude searches parts despite typos and proposes batch price changes, new products and removals; the server does the math and nothing changes until the admin approves.
 
-**Stack:** Java, Spring Boot, PostgreSQL, Docker, JUnit, OAuth 2.0, JWT, Azure App Service
+**Stack:** Cloudflare Workers, Hono, React, Cloudflare D1, Drizzle ORM, zod, MCP, OAuth
+
+---
+
+### AI-Driven Development Plugins for Claude Code (ai-dd, odd) *(in production)*
+- Created two Claude Code plugins that take AI agents from an approved spec to plan, review and human-approved release, tracking token cost; odd is used daily at Digie.
+
+**Stack:** Claude Code
 
 ---
 
 ### Hardware Store Inventory Management API
-- Led a team of 3 developers under XP/Agile methodologies, delivering a fully functional REST API within a strict 2-week deadline.
-- Designed the database schema and service layers in Node.js / Express.js, implementing structured middleware for validation, error handling and role-based access, with a focus on API security through JWT, CORS, roles and cookies.
+- Led a 3-developer XP/Agile team that delivered a fully functional REST API in 2 weeks.
+- Designed the PostgreSQL schema and Express 5 layers, with validation, rate limiting, roles and JWT cookies.
 
-**Stack:** Node.js, Express.js, JWT, CORS
-
----
-
-### Real-Time Movement & Telemetry Tracking System
-- Developed a low-latency tracking system that integrates ESP32 microcontrollers with a Node.js backend over WebSocket protocols for live data streaming.
-
-**Stack:** Node.js, WebSockets, ESP32
-
----
-
-### Automated Event-Driven Integration API
-- Built an asynchronous microservice with Node.js and Python to receive HTTP Webhooks in real time, process the payload data and execute downstream commands with high reliability.
-
-**Stack:** Node.js, Python, Webhooks
+**Stack:** Node.js, Express 5, PostgreSQL, JWT
 
 ---
 
 ## Experience
 
+### Digie — Software Engineer
+**Period:** November 2026 – Present
+
+- Building a client's POS system end to end (in progress) with a spec-driven, security-reviewed workflow.
+- Integrated Projects and Tasks into the company ERP, with hourly labor cost and margin rules.
+
+---
+
 ### Syspyra Solutions — Webmaster (intern)
 **Period:** May – August 2025
 **Duration:** 4 months
 
-- Contributed to building a section of the corporate home page to present a product that was not yet in the catalog, and developed a dedicated section for that product.
 - Maintained and optimized corporate web platforms, deploying custom features that improved the site structure and user navigation.
 - Wrote technical documentation and API usage guides for internal teams, streamlining staff onboarding and platform maintenance.
 
@@ -106,10 +103,10 @@ Creation and optimization of multi-stage Dockerfiles and multi-container archite
 
 ## Education
 
-- **Information Technology Engineering** (Multiplatform Software Development)
-  Universidad Tecnológica de la Costa Grande de Guerrero (UTCGG) — *2025 – 2026 · In progress*
+- **Software Development and Management Engineering**
+  Universidad Tecnológica de la Costa Grande de Guerrero (UTCGG) — *2025 – 2026 · Degree pending*
 
-- **Associate Degree (TSU) in Information Technology** (Software Development)
+- **Associate Degree (TSU) in Information Technology** (Multiplatform Software Development)
   Universidad Tecnológica de la Costa Grande de Guerrero (UTCGG) — *2023 – 2025 · Completed*
 
 ---

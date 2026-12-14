@@ -3,7 +3,9 @@ import { z } from 'astro/zod';
 const text = z.string().min(1);
 const nonEmptyList = <T extends z.ZodType>(item: T) => z.array(item).min(1);
 const position = z.int().positive();
-const status = z.enum(['completed', 'in-progress']);
+/** Each collection only accepts the statuses that make sense for it (docs/specs/016-cv-update.md). */
+const projectStatus = z.enum(['completed', 'in-progress', 'in-production']);
+const educationStatus = z.enum(['completed', 'in-progress', 'degree-pending']);
 /** How a skill category is shown in the tech stack section. */
 const presentation = z.enum(['icons', 'tags', 'text']);
 
@@ -32,7 +34,7 @@ export const skillSchema = z.object({
 export const projectSchema = z.object({
   name: text,
   order: position,
-  status,
+  status: projectStatus,
   /** Part of the featured block of the projects section. */
   featured: z.boolean(),
   stack: nonEmptyList(text),
@@ -42,18 +44,21 @@ export const projectSchema = z.object({
 export const experienceSchema = z.object({
   company: text,
   position: text,
+  order: position,
   /** Months and year of the role, as written in the CV. */
   period: text,
-  duration: text,
+  /** Omitted in an ongoing role. */
+  duration: text.optional(),
 });
 
 export const educationSchema = z.object({
   degree: text,
-  specialization: text,
+  /** Omitted when the degree name already says it. */
+  specialization: text.optional(),
   institution: text,
   /** Short name of the institution, shown next to the full one. */
   institutionShort: text,
-  status,
+  status: educationStatus,
   order: position,
   startYear: z.int(),
   /** Year the studies ended or are expected to end. */

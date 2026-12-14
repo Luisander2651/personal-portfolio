@@ -14,12 +14,14 @@ const rules: Rule[] = [...styles.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, sele
 }));
 const textOf = (html: string) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
+const STATUSES = ['completed', 'in-progress', 'in-production', 'degree-pending'];
+
 describe('StatusBadge', () => {
   const rendered: Record<string, string> = {};
 
   beforeAll(async () => {
     const container = await AstroContainer.create();
-    for (const status of ['completed', 'in-progress']) {
+    for (const status of STATUSES) {
       rendered[status] = await container.renderToString(StatusBadge, { props: { status } });
     }
   });
@@ -27,11 +29,13 @@ describe('StatusBadge', () => {
   it.each([
     ['completed', 'Finalizado'],
     ['in-progress', 'En curso'],
+    ['in-production', 'En producción'],
+    ['degree-pending', 'Título en trámite'],
   ])('shows the visible label of %s', (status, label) => {
     expect(textOf(rendered[status] ?? '')).toBe(label);
   });
 
-  it.each(['completed', 'in-progress'])('marks the %s variant and hides its dot from assistive technology', (status) => {
+  it.each(STATUSES)('marks the %s variant and hides its dot from assistive technology', (status) => {
     const html = rendered[status] ?? '';
 
     expect(html).toMatch(new RegExp(`class="[^"]*status-badge--${status}`));
@@ -54,6 +58,8 @@ describe('StatusBadge', () => {
     it.each([
       ['completed', 'success'],
       ['in-progress', 'warning'],
+      ['in-production', 'success'],
+      ['degree-pending', 'warning'],
     ])('paints the %s variant with the %s colors', (status, tone) => {
       const body = rules
         .filter(({ selector }) => selector.includes(`status-badge--${status}`))

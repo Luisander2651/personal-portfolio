@@ -37,7 +37,7 @@ const headingId = `${anchor}-title`;
 
     {
       featured.length > 0 && (
-        <div class="projects-featured">
+        <div class:list={['projects-featured', featured.length === 1 && 'projects-featured--single']}>
           {featured.map((project, index) => (
             <Fragment>
               {index > 0 && <span class="projects-connector" aria-hidden="true" />}
@@ -132,6 +132,11 @@ const headingId = `${anchor}-title`;
   @media (min-width: 1024px) {
     .projects-featured {
       grid-template-columns: minmax(0, 7fr) var(--space-7) minmax(0, 5fr);
+    }
+
+    /* One featured project has no connector and takes the whole panel. */
+    .projects-featured--single {
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .projects-connector {

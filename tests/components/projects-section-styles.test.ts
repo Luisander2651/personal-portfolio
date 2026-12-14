@@ -89,6 +89,10 @@ describe('ProjectsSection styles', () => {
     expect(bodyOf(/^\.projects-connector$/, wide)).toMatch(/height:\s*var\(--border-width\)/);
   });
 
+  it('gives the whole panel to a single featured project from 1024px', () => {
+    expect(bodyOf(/^\.projects-featured--single$/, wide)).toMatch(/grid-template-columns:\s*minmax\(0,\s*1fr\)/);
+  });
+
   it('draws the connector as a glowing line between two dots', () => {
     const line = bodyOf(/\.projects-connector$/, () => true);
     const dots = bodyOf(/\.projects-connector::(before|after)/, () => true);

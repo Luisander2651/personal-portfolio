@@ -3,11 +3,12 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import ExperienceSection from '../../src/components/ExperienceSection.astro';
 import indexSource from '../../src/components/HomePage.astro?raw';
 
-const entry = (id: string, company: string, achievements: string[]) => ({
+const entry = (id: string, company: string, achievements: string[], order = 1) => ({
   id,
   body: `\n${achievements.map((text) => `- ${text}`).join('\n')}\n`,
   data: {
     company,
+    order,
     position: `Puesto de ${id}`,
     period: `periodo de ${id}`,
     duration: `${achievements.length} meses`,
@@ -19,7 +20,9 @@ const props = { experiences: [entry('a', 'Empresa A', ['Logro A1.', 'Logro A2.']
 const HIDDEN = /<(\w+)[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/\1>/g;
 const textOf = (html: string) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 const attribute = (tag: string, name: string) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
-const render = async (sectionProps: { experiences: ReturnType<typeof entry>[] }) => {
+type Entry = ReturnType<typeof entry>;
+type OngoingEntry = Omit<Entry, 'data'> & { data: Omit<Entry['data'], 'duration'> };
+const render = async (sectionProps: { experiences: (Entry | OngoingEntry)[] }) => {
   const container = await AstroContainer.create();
   return container.renderToString(ExperienceSection, { props: sectionProps });
 };
@@ -70,9 +73,18 @@ describe('ExperienceSection', () => {
     for (const item of items) expect(item).toMatch(/<span[^>]*aria-hidden="true"[^>]*><\/span>/);
   });
 
-  it('renders every experience of the collection, in order', async () => {
+  it('shows only the period of a role without duration', async () => {
+    const { data, ...rest } = entry('a', 'Empresa A', ['Logro A1.']);
+    const { duration: _omitted, ...ongoing } = data;
+    const current = await render({ experiences: [{ ...rest, data: ongoing }] });
+    const period = current.match(/<p[^>]*class="[^"]*experience-period[^"]*"[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '';
+
+    expect(textOf(period)).toBe('periodo de a');
+  });
+
+  it('renders every experience of the collection, by ascending order', async () => {
     const two = await render({
-      experiences: [entry('a', 'Empresa A', ['Logro A1.']), entry('b', 'Empresa B', ['Logro B1.'])],
+      experiences: [entry('b', 'Empresa B', ['Logro B1.'], 2), entry('a', 'Empresa A', ['Logro A1.'], 1)],
     });
 
     expect((two.match(/<article\b/g) ?? []).length).toBe(2);

@@ -1,5 +1,6 @@
 ---
 import { parseAchievements } from '../lib/achievements';
+import { sortExperience } from '../lib/experience';
 import SectionHeader from './SectionHeader.astro';
 import { UI } from '../lib/i18n';
 import { DEFAULT_LOCALE, type Locale } from '../lib/locale';
@@ -7,7 +8,7 @@ import { DEFAULT_LOCALE, type Locale } from '../lib/locale';
 type Experience = {
   id: string;
   body?: string;
-  data: { company: string; position: string; period: string; duration: string };
+  data: { company: string; position: string; order: number; period: string; duration?: string };
 };
 
 interface Props {
@@ -15,7 +16,8 @@ interface Props {
   locale?: Locale;
 }
 
-const { experiences, locale = DEFAULT_LOCALE } = Astro.props;
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const experiences = sortExperience(Astro.props.experiences);
 const { anchor, title } = UI[locale].sections.experience;
 const headingId = `${anchor}-title`;
 ---
@@ -30,10 +32,14 @@ const headingId = `${anchor}-title`;
           <article class="experience-row" data-reveal data-spotlight>
             <p class="experience-period">
               <span>{data.period}</span>
-              <span class="experience-period-separator" aria-hidden="true">
-                ·
-              </span>
-              <span>{data.duration}</span>
+              {data.duration && (
+                <Fragment>
+                  <span class="experience-period-separator" aria-hidden="true">
+                    ·
+                  </span>
+                  <span>{data.duration}</span>
+                </Fragment>
+              )}
             </p>
             <div class="experience-body">
               <div class="experience-heading">

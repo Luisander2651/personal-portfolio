@@ -5,7 +5,7 @@ spec: specs/006-projects/spec.md
 status: approved
 canvas: https://claude.ai/artifact/PBgd66h2DwqMKpuyVvmgUR
 created: 2026-09-15
-updated: 2026-09-15
+updated: 2026-12-14
 ---
 
 # Diseño — Proyectos
@@ -204,3 +204,4 @@ Sin tokens nuevos.
 | 2026-09-15 | Implícita | Valores del panel, conector y logros | Solo tokens existentes (`--card-padding`, `--grid-size`, `--space-*`, `--status-dot-size`, `--border-width`); canvas ajustado a esos valores | designs/000-design-system |
 | 2026-09-15 | Implícita | Spotlight | Mismo patrón y script común que en "Tecnologías"; en táctil sin efecto (cards no interactivas); los logros se aclaran con la luz | specs/006-projects, designs/005-tech-stack |
 | 2026-09-15 | Implícita | Revelado del panel destacado | Se revelan las cards, no el panel ni el conector (visibles mientras entran) | specs/006-projects (CA-4.4) |
+| 2026-12-14 | Refinado | Queda un solo proyecto destacado (spec 016) | Desde 1024px su card ocupa todo el ancho del panel y no hay conector. Con dos destacados se mantiene el reparto 7:5 | docs/decisiones.md (003) |

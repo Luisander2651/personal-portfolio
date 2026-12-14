@@ -56,8 +56,18 @@ describe('UI dictionaries', () => {
   it('translate the interface texts of the spec table (CA-1.3)', () => {
     expect(UI.es.about).toMatchObject({ practicalExperience: 'Experiencia práctica', focus: 'Enfoque' });
     expect(UI.en.about).toMatchObject({ practicalExperience: 'Hands-on experience', focus: 'Focus' });
-    expect(UI.es.status).toEqual({ completed: 'Finalizado', 'in-progress': 'En curso' });
-    expect(UI.en.status).toEqual({ completed: 'Completed', 'in-progress': 'In progress' });
+    expect(UI.es.status).toEqual({
+      completed: 'Finalizado',
+      'in-progress': 'En curso',
+      'in-production': 'En producción',
+      'degree-pending': 'Título en trámite',
+    });
+    expect(UI.en.status).toEqual({
+      completed: 'Completed',
+      'in-progress': 'In progress',
+      'in-production': 'In production',
+      'degree-pending': 'Degree pending',
+    });
     expect(UI.es.nav).toEqual({ label: 'Principal', menu: 'Menú' });
     expect(UI.en.nav).toEqual({ label: 'Main', menu: 'Menu' });
     expect(UI.es.contact).toMatchObject({ label: 'Contacto', email: 'Correo' });

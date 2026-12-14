@@ -40,13 +40,15 @@ const { status, locale = DEFAULT_LOCALE } = Astro.props;
     background-color: currentColor;
   }
 
-  .status-badge--completed {
+  .status-badge--completed,
+  .status-badge--in-production {
     border-color: var(--color-success-border);
     background-color: var(--color-success-bg);
     color: var(--color-success);
   }
 
-  .status-badge--in-progress {
+  .status-badge--in-progress,
+  .status-badge--degree-pending {
     border-color: var(--color-warning-border);
     background-color: var(--color-warning-bg);
     color: var(--color-warning);

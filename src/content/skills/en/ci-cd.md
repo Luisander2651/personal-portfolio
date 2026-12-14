@@ -3,5 +3,5 @@ category: "CI/CD"
 order: 9
 presentation: "text"
 items:
-  - "Implementation of Continuous Integration and Continuous Deployment (CI/CD) pipelines with GitHub Actions to automate building Docker images and deploying them to Azure App Service"
+  - "GitHub Actions pipelines that run tests, build Docker images, push them to GHCR and deploy to Azure App Service"
 ---

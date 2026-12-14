@@ -10,7 +10,7 @@
 
 ## Resumen profesional
 
-Estudiante de Ingeniería en Tecnologías de la Información, especializado en Desarrollo de Software Multiplataforma, con experiencia práctica en el diseño de APIs REST modulares, arquitecturas en tiempo real orientadas a eventos y sistemas de bases de datos relacionales. Dominio de TypeScript, Node.js, PHP (Laravel 12) y Java / Spring Boot, con un fuerte enfoque en Clean Architecture, microservicios, escalabilidad de sistemas y trabajo en equipo ágil.
+Ingeniero de Software en Digie e Ingeniero en Desarrollo y Gestión de Software (título en trámite), con experiencia práctica en el diseño de APIs REST modulares, arquitecturas en tiempo real orientadas a eventos y sistemas de bases de datos relacionales. Dominio de TypeScript, Node.js, PHP (Laravel 12) y Java / Spring Boot, con un fuerte enfoque en Clean Architecture, microservicios, desarrollo asistido por IA guiado por specs y trabajo en equipo ágil.
 
 ---
 
@@ -20,85 +20,82 @@ Estudiante de Ingeniería en Tecnologías de la Información, especializado en D
 TypeScript, JavaScript, PHP, Java, Python, C++, SQL
 
 ### Backend y web
-Node.js, NestJS, Next.js, Express.js, Laravel 12, Spring Boot, APIs REST, WebSockets, WebHooks
+Node.js, NestJS, Next.js, Express.js, Hono, Laravel 12, Spring Boot, React, Astro, Vite, Tailwind CSS, APIs REST, WebSockets, WebHooks
 
 ### Desarrollo móvil
 Android nativo (Java, Kotlin), Ionic
 
 ### Bases de datos y caché
-PostgreSQL, MySQL, Redis
+PostgreSQL, MySQL, Redis, Cloudflare D1 (SQLite), Drizzle ORM, Flyway
 
-### DevOps y herramientas
-Docker, Git, GitHub, Vite, Linux (nivel básico)
+### Cloud y DevOps
+Docker, Git, GitHub, DigitalOcean, Cloudflare (Workers, D1, R2), Azure App Service, Vercel, Linux (UFW, Let's Encrypt)
 
 ### Seguridad y pruebas
-OAuth 2.0 (GitHub, Google), autenticación con JWT, JUnit para pruebas unitarias y de integración
+OAuth 2.0, JWT, Laravel Sanctum, rate limiting, PHPUnit, Pest, JUnit, Vitest
 
 ### Desarrollo asistido por IA
-Flujos de desarrollo con Claude Code centrados en la validación de arquitectura y el control de calidad: criterio para decidir qué generar, qué descartar y cómo verificarlo antes de integrarlo
+Lidero flujos de desarrollo asistido por IA centrados en la validación de arquitectura y el control de calidad: más allá de generar código, aplico el criterio para decidir qué generar, qué descartar y cómo verificarlo antes de integrarlo
 
 ### Arquitectura y prácticas
-Clean Architecture, Hexagonal Architecture, monolitos modulares, microservicios, metodologías ágiles (XP/Scrum)
+Clean Architecture, Hexagonal Architecture, DDD, monolitos modulares, microservicios, desarrollo guiado por specs, versionado semántico, metodologías ágiles (XP/Scrum)
 
 ### CI/CD
-Implementación de pipelines de Integración Continua y Despliegue Continuo (CI/CD) con GitHub Actions para automatizar la construcción de imágenes Docker y su despliegue en Azure App Service
+Pipelines de GitHub Actions que ejecutan pruebas, construyen imágenes Docker, las publican en GHCR y despliegan en Azure App Service
 
 ### Contenedores / entornos
-Creación y optimización de Dockerfiles multi-stage y arquitecturas multicontenedor con Docker Compose para desarrollo local y producción
+Dockerfiles multi-stage y entornos multicontenedor con Docker Compose para desarrollo y producción
 
 ---
 
 ## Proyectos destacados
 
 ### DentissaApp — Dental Practice Management Platform
-- Diseñé y desarrollé un backend modular con Laravel 12 y PostgreSQL siguiendo los principios de Clean Architecture para desacoplar la lógica de negocio de los frameworks externos.
-- Integré Vite y Redis para optimizar la entrega de recursos y el almacenamiento en caché de sesiones, garantizando baja latencia en la programación de citas y la actualización de expedientes de pacientes.
-- Desplegué la plataforma en producción en DigitalOcean con HTTPS (Let's Encrypt), Cloudflare y firewall UFW, y almacené en Cloudflare R2 el contenido gestionado de la galería y las certificaciones.
-- Implementé colas de Laravel para enviar en segundo plano mensajes automáticos de WhatsApp con plantillas y correos de restablecimiento de contraseña.
-- Escribí pruebas unitarias y de integración con PHPUnit, Pest y Mockery.
+- Diseñé un monolito modular con Laravel 12 y PostgreSQL, con capas Domain, Application e Infrastructure por módulo y autenticación SPA con Sanctum.
+- Implementé notificaciones asíncronas con Laravel Queues sobre Redis: correos con Brevo y mensajes automáticos de WhatsApp con Twilio (retirados después para cumplir los requisitos de privacidad de Meta).
+- Desplegué la plataforma en producción en DigitalOcean detrás de Cloudflare, con HTTPS (Let's Encrypt), firewall UFW y almacenamiento en Cloudflare R2; más de 200 archivos de pruebas con PHPUnit y Pest se ejecutan en GitHub Actions.
 
-**Stack:** Laravel 12, PostgreSQL, Vite, Redis, Laravel Queues, Cloudflare R2, DigitalOcean, Cloudflare, Let's Encrypt, UFW, PHPUnit, Pest, Mockery
+**Stack:** Laravel 12, PostgreSQL, Redis, Laravel Queues, Laravel Sanctum, Brevo, DigitalOcean, Cloudflare, Cloudflare R2, PHPUnit, Pest, GitHub Actions
 
 ---
 
-### DentissaApp — Auth Microservice *(en curso)*
-- Diseñé y desacoplé un microservicio independiente de autenticación, usuarios y roles a partir del monolito principal en Laravel, construido con Java (Spring Boot) y PostgreSQL.
-- Se implementará autenticación OAuth 2.0 con el proveedor de Google, además de gestión de sesiones basada en JWT para un acceso seguro a la API.
-- Escribí pruebas unitarias y de integración con JUnit para las entidades principales; contenericé PostgreSQL con Docker, con migraciones de base de datos y un archivo de despliegue listo para Azure App Service.
+### Refacciones Tortilleras — AI Function-Calling Parts Catalog *(en producción)*
+- Desarrollé, para un negocio familiar de refacciones con precios desactualizados, un catálogo y un panel de administración en Cloudflare Workers (Hono, React, D1, Drizzle, zod) sin costo de infraestructura; 74 archivos de pruebas.
+- Construí un servidor MCP remoto con OAuth: Claude busca refacciones aunque haya erratas y propone cambios de precio por lote, altas y bajas; el servidor hace los cálculos y nada cambia hasta que el administrador lo aprueba.
 
-**Stack:** Java, Spring Boot, PostgreSQL, Docker, JUnit, OAuth 2.0, JWT, Azure App Service
+**Stack:** Cloudflare Workers, Hono, React, Cloudflare D1, Drizzle ORM, zod, MCP, OAuth
+
+---
+
+### AI-Driven Development Plugins for Claude Code (ai-dd, odd) *(en producción)*
+- Creé dos plugins de Claude Code que llevan a los agentes de IA de un spec aprobado al plan, la revisión y una publicación aprobada por una persona, con registro del costo en tokens; odd se usa a diario en Digie.
+
+**Stack:** Claude Code
 
 ---
 
 ### Hardware Store Inventory Management API
-- Lideré un equipo de 3 desarrolladores bajo metodologías XP/Ágil, entregando una API REST completamente funcional en un plazo estricto de 2 semanas.
-- Diseñé el esquema de la base de datos y las capas de servicio en Node.js / Express.js, implementando middleware estructurado para validación, manejo de errores y acceso basado en roles, con enfoque en la seguridad de la API mediante JWT, CORS, roles y cookies.
+- Lideré un equipo de 3 desarrolladores con metodología XP/Ágil que entregó una API REST completamente funcional en 2 semanas.
+- Diseñé el esquema de PostgreSQL y las capas en Express 5, con validación, rate limiting, roles y cookies JWT.
 
-**Stack:** Node.js, Express.js, JWT, CORS
-
----
-
-### Real-Time Movement & Telemetry Tracking System
-- Desarrollé un sistema de seguimiento de baja latencia que integra microcontroladores ESP32 con un backend en Node.js mediante protocolos WebSocket para la transmisión de datos en vivo.
-
-**Stack:** Node.js, WebSockets, ESP32
-
----
-
-### Automated Event-Driven Integration API
-- Construí un microservicio asíncrono con Node.js y Python para recibir Webhooks HTTP en tiempo real, procesar los datos del payload y ejecutar comandos posteriores con alta fiabilidad.
-
-**Stack:** Node.js, Python, Webhooks
+**Stack:** Node.js, Express 5, PostgreSQL, JWT
 
 ---
 
 ## Experiencia
 
+### Digie — Ingeniero de Software
+**Periodo:** noviembre de 2026 – presente
+
+- Estoy desarrollando de principio a fin el sistema POS de un cliente (en curso), con un flujo guiado por specs y con revisiones de seguridad.
+- Integré Proyectos y Tareas en el ERP de la empresa, con reglas de costo de mano de obra por hora y de margen.
+
+---
+
 ### Syspyra Solutions — Webmaster (practicante)
 **Periodo:** mayo – agosto de 2025
 **Duración:** 4 meses
 
-- Contribuí a la construcción de una sección de la página principal corporativa para presentar un producto que aún no estaba en el catálogo, y desarrollé una sección específica dedicada a ese producto.
 - Mantuve y optimicé plataformas web corporativas, desplegando funcionalidades a medida que mejoraron la estructura del sitio y la navegación de los usuarios.
 - Redacté documentación técnica y guías de uso de APIs para equipos internos, agilizando la incorporación de personal y el mantenimiento de las plataformas.
 
@@ -106,10 +103,10 @@ Creación y optimización de Dockerfiles multi-stage y arquitecturas multiconten
 
 ## Formación
 
-- **Ingeniería en Tecnologías de la Información** (Desarrollo de Software Multiplataforma)
-  Universidad Tecnológica de la Costa Grande de Guerrero (UTCGG) — *2025 – 2026 · En curso*
+- **Ingeniería en Desarrollo y Gestión de Software**
+  Universidad Tecnológica de la Costa Grande de Guerrero (UTCGG) — *2025 – 2026 · Título en trámite*
 
-- **TSU en Tecnologías de la Información** (Desarrollo de Software)
+- **TSU en Tecnologías de la Información** (Desarrollo de Software Multiplataforma)
   Universidad Tecnológica de la Costa Grande de Guerrero (UTCGG) — *2023 – 2025 · Finalizado*
 
 ---

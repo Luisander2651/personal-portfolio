@@ -5,7 +5,7 @@ spec: specs/007-experience/spec.md
 status: approved
 canvas: https://claude.ai/artifact/2zAjPc24ztTFx2miTmyMjh
 created: 2026-09-15
-updated: 2026-09-15
+updated: 2026-12-14
 ---
 
 # Diseño — Experiencia profesional
@@ -180,3 +180,4 @@ efecto táctil, como las cards sin enlace de la spec 006.
 | 2026-09-15 | Implícita | Marca de los logros y colores | Los mismos de la card de proyecto (006), para no inventar un tratamiento nuevo | designs/006-projects |
 | 2026-09-15 | Implícita | Varias experiencias | Filas consecutivas que comparten borde; el diseño no cambia con más entradas (CA-1.4) | specs/007-experience |
 | 2026-09-15 | Refinado | En la revisión manual de T04 el usuario pidió que en escritorio la fila se vea como card, como en el artboard (que estaba dibujado con el spotlight encendido) | Desde 768px la fila es una card del sistema en reposo (superficie, borde y `--radius-lg`, separación `--space-4`); por debajo de 768px se mantiene entre líneas finas. El spotlight solo añade luz, borde luminoso y sombra. Canvas y patrón del sistema actualizados | usuario |
+| 2026-12-14 | Refinado | Trabajo actual sin duración (spec 016) | Se muestra solo el periodo, sin el separador `·`; las filas siguen el campo `order` | docs/decisiones.md (003) |
