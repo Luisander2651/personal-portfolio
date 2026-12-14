@@ -125,9 +125,9 @@ Quedan 4. Salen "Real-Time Movement & Telemetry Tracking System", "Automated Eve
 
 **Digie** (cliente sin nombre, P-01)
 
-- ES: Desarrollo de principio a fin el sistema POS de un cliente, con un flujo guiado por specs y con revisiones de seguridad.
+- ES: Estoy desarrollando de principio a fin el sistema POS de un cliente (en curso), con un flujo guiado por specs y con revisiones de seguridad.
 - ES: Integré Proyectos y Tareas en el ERP de la empresa, con reglas de costo de mano de obra por hora y de margen.
-- EN: Building a client's POS system end to end with a spec-driven, security-reviewed workflow.
+- EN: Building a client's POS system end to end (in progress) with a spec-driven, security-reviewed workflow.
 - EN: Integrated Projects and Tasks into the company ERP, with hourly labor cost and margin rules.
 
 **Syspyra Solutions:** se quita el logro de la sección de producto; los otros dos quedan igual en ambos idiomas.
@@ -243,13 +243,13 @@ Rama `spec/016-cv-update` en este equipo (carril L, plugin odd 0.4.0). Lo actual
 
 | Quién | Modelo | Respuestas | Entrada (sin caché + escritura) | Lectura de caché | Salida | Minutos activos | Costo estimado (USD) |
 | ----- | ------ | ---------- | ------------------------------- | ---------------- | ------ | --------------- | -------------------- |
-| Sesión principal | claude-opus-5-5 | 19 | 443,463 | 6,345,607 | 37,344 | 19 | $5.56 |
+| Sesión principal | claude-opus-5-5 | 24 | 457,812 | 8,415,277 | 42,936 | 22 | $6.20 |
 | odd:implementador: T4 tech stack icons | claude-sonnet-5-5 | 6 | 22,932 | 92,249 | 3,792 | 3 | $0.14 |
-| **Total** | claude-opus-5-5 | 19 | 443,463 | 6,345,607 | 37,344 |  | $5.56 |
+| **Total** | claude-opus-5-5 | 24 | 457,812 | 8,415,277 | 42,936 |  | $6.20 |
 | **Total** | claude-sonnet-5-5 | 6 | 22,932 | 92,249 | 3,792 |  | $0.14 |
 
-**Costo estimado total:** $5.70 (precios del 2026-12-14 de `.claude/odd-precios.json`).
-<!-- odd-datos:{"tipo":"rama","rama":"spec/016-cv-update","carril":"L","version":"0.4.0","desde":"2026-12-14T16:24:50.849Z","respuestas":25,"entrada":56,"escrituraCache":466339,"lecturaCache":6437856,"salida":41136,"minutos":19,"costo":5.7023783,"porModelo":{"claude-opus-5-5":{"respuestas":19,"entrada":44,"escrituraCache":443419,"lecturaCache":6345607,"salida":37344},"claude-sonnet-5-5":{"respuestas":6,"entrada":12,"escrituraCache":22920,"lecturaCache":92249,"salida":3792}}} -->
+**Costo estimado total:** $6.34 (precios del 2026-12-14 de `.claude/odd-precios.json`).
+<!-- odd-datos:{"tipo":"rama","rama":"spec/016-cv-update","carril":"L","version":"0.4.0","desde":"2026-12-14T16:24:50.849Z","respuestas":30,"entrada":68,"escrituraCache":480676,"lecturaCache":8507526,"salida":46728,"minutos":22,"costo":6.3428963000000005,"porModelo":{"claude-opus-5-5":{"respuestas":24,"entrada":56,"escrituraCache":457756,"lecturaCache":8415277,"salida":42936},"claude-sonnet-5-5":{"respuestas":6,"entrada":12,"escrituraCache":22920,"lecturaCache":92249,"salida":3792}}} -->
 <!-- /odd-consumo:rama:spec/016-cv-update -->
 
 - **Tareas en paralelo:** T4 (subagente, 3.5 min) a la vez que T1 a T3.
