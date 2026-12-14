@@ -207,7 +207,7 @@ No aplica: no hay servidor. Los esquemas y las pruebas detienen el build o la CI
 
 ## Plan de tareas
 
-Pendiente del visto bueno de Luisander. Cada tarea empieza por su prueba en rojo y termina con `bun run test` y `bun run build` en verde, en su propio commit.
+Visto bueno de Luisander, 2026-12-14. Cada tarea empieza por su prueba en rojo y termina con `bun run test` y `bun run build` en verde, en su propio commit.
 
 | Tarea | Archivos | Criterios | Riesgo | La hace | Depende de |
 | ----- | -------- | --------- | ------ | ------- | ---------- |
@@ -227,8 +227,28 @@ Pendiente del visto bueno de Luisander. Cada tarea empieza por su prueba en rojo
 
 ## Notas de implementación
 
+- **Pruebas:** 1202 pasan; tipos y build en verde. Todos los criterios tienen prueba, salvo CA-11 (búsqueda en la revisión de seguridad) y CA-12 (a mano).
+- **CA-12:** sin desbordes a 390, 768, 1024 y 1440 px en ambos idiomas. Lighthouse móvil en local: `/` 99 / 100 / 100 / 100 y `/en/` 100 / 100 / 100 / 100. **Falta** que Luisander confirme la revisión visual.
+- **Arquitectura:** respeta A-1 a A-5; sin cambios a `arquitectura.md`.
+- **Diseño:** respeta el sistema, con los cambios de la decisión 003.
+- **Seguridad:** S-04, S-05, S-06 y S-07 sin hallazgos en el código del cambio. S-08: los avisos altos de `bun audit` son anteriores y siguen abiertos; hay que corregirlos o aceptarlos antes del PR.
+- **Cambios respecto al plan:** `devops-tools.md` pasa a `cloud-devops.md`. Con el Auth Microservice retirado, ningún contenido usa "En curso"; el estado se conserva.
+- **Sin probar:** la vista previa y la producción de Vercel.
+
 ### Consumo
 
-- **Tareas en paralelo:** —
-- **Correcciones de la sesión principal a lo delegado:** —
-- **Vueltas de retrabajo:** —
+<!-- odd-consumo:rama:spec/016-cv-update -->
+Rama `spec/016-cv-update` en este equipo (carril L, plugin odd 0.4.0). Lo actualizan solos los hooks de odd al terminar cada respuesta.
+
+| Quién | Modelo | Respuestas | Entrada (sin caché + escritura) | Lectura de caché | Salida | Minutos activos | Costo estimado (USD) |
+| ----- | ------ | ---------- | ------------------------------- | ---------------- | ------ | --------------- | -------------------- |
+| Sesión principal | claude-opus-5-5 | 2 | 18,986 | 591,687 | 2,746 | 0 | $0.33 |
+| **Total** | claude-opus-5-5 | 2 | 18,986 | 591,687 | 2,746 |  | $0.33 |
+
+**Costo estimado total:** $0.33 (precios del 2026-12-14 de `.claude/odd-precios.json`).
+<!-- odd-datos:{"tipo":"rama","rama":"spec/016-cv-update","carril":"L","version":"0.4.0","desde":"2026-12-14T16:24:50.849Z","respuestas":2,"entrada":4,"escrituraCache":18982,"lecturaCache":591687,"salida":2746,"minutos":0,"costo":0.3251294,"porModelo":{"claude-opus-5-5":{"respuestas":2,"entrada":4,"escrituraCache":18982,"lecturaCache":591687,"salida":2746}}} -->
+<!-- /odd-consumo:rama:spec/016-cv-update -->
+
+- **Tareas en paralelo:** T4 (subagente, 3.5 min) a la vez que T1 a T3.
+- **Correcciones de la sesión principal a lo delegado:** 1, el contorno del icono de nube.
+- **Vueltas de retrabajo:** 0

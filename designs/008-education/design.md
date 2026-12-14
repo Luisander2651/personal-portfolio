@@ -5,7 +5,7 @@ spec: specs/008-education/spec.md
 status: approved
 canvas: https://claude.ai/artifact/EMeyH5csqSD8zJ6pSiRKvN
 created: 2026-09-16
-updated: 2026-09-16
+updated: 2026-12-14
 ---
 
 # Diseño — Formación
@@ -166,3 +166,4 @@ esquema de `education` y a las dos entradas, y la abreviatura a `docs/cv.md`.
 | 2026-09-16 | Brecha | Abreviatura de la universidad | Etiqueta mono `UTCGG` (etiqueta de tecnología del sistema) delante del nombre completo; dato nuevo que la spec 008 debe añadir a `docs/cv.md` y a la colección como `institutionShort` | usuario |
 | 2026-09-16 | Implícita | Indicador de estado y rango de años | Badge del sistema y años en mono, en la misma fila que abre la card | specs/008-education, designs/000-design-system |
 | 2026-09-16 | Implícita | Spotlight y revelado | Los comunes de la home, sin JavaScript nuevo | specs/005-tech-stack, specs/006-projects, specs/007-experience |
+| 2026-12-14 | Refinado | Ingeniería terminada con el título pendiente (spec 016) | Badge "Título en trámite" con los tokens de "En curso", sin halo | docs/decisiones.md (003) |

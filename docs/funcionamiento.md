@@ -19,7 +19,7 @@ Solo hay visitantes anónimos. El sitio no tiene cuentas, formularios, cookies n
 3. Encuentra el contacto (correo, GitHub y LinkedIn) en el hero y en el footer.
 4. Cambia de idioma y ve el mismo contenido en `/en/`.
 
-**Prueba:** `tests/pages/home-en.test.ts` construye el sitio y recorre la home en inglés (hero, seis secciones, navegación, footer y datos del perfil), y comprueba que la española tiene la misma estructura. El contenido de la home en español solo se comprueba por piezas (`tests/components/`, `tests/content/`); completar ese recorrido queda en el spec 016.
+**Prueba:** `tests/pages/home-en.test.ts` construye el sitio y recorre `/` y `/en/`: hero, seis secciones desde la navegación, trabajo actual, proyectos, contacto y enlace al otro idioma.
 
 ## 4. Contenido
 
@@ -34,13 +34,13 @@ Solo hay visitantes anónimos. El sitio no tiene cuentas, formularios, cookies n
 | Hero | `#top` | Nombre, rol, ubicación, stack destacado y enlaces; un bloque de código se transforma en la tarjeta | 003 |
 | Sobre mí | `#sobre-mi` / `#about` | Resumen y dos listas (experiencia práctica y enfoque) cuyos puntos aparecen en el resumen | 004 |
 | Tecnologías | `#tecnologias` / `#tech-stack` | Categorías con iconos, después las de etiquetas y al final las de texto, cada grupo en el orden del CV | 005 |
-| Proyectos | `#proyectos` / `#projects` | Bloque destacado y resto, en orden, con número, estado, logros y stack | 006 |
-| Experiencia | `#experiencia` / `#experience` | Periodo, duración, empresa, puesto y logros | 007 |
-| Formación | `#formacion` / `#education` | Años, estado, titulación, especialidad e institución | 008 |
+| Proyectos | `#proyectos` / `#projects` | Bloque destacado y resto, en orden, con número, estado ("Finalizado", "En curso" o "En producción"), logros y stack | 006, 016 |
+| Experiencia | `#experiencia` / `#experience` | Periodo, duración (si ya terminó), empresa, puesto y logros, en el orden indicado | 007, 016 |
+| Formación | `#formacion` / `#education` | Años, estado ("Finalizado", "En curso" o "Título en trámite"), titulación, especialidad e institución | 008, 016 |
 | Idiomas | `#idiomas` / `#languages` | Idioma, nivel y etiqueta (MCER o lengua materna) | 009 |
 
 - Un ítem de una categoría con iconos sin icono asignado detiene el build.
-- Dos proyectos, categorías o titulaciones con el mismo orden detienen el build.
+- Dos proyectos, categorías, experiencias o titulaciones con el mismo orden detienen el build.
 - El estado se transmite siempre con texto, no solo con color.
 
 ## 6. Navegación e idioma

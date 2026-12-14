@@ -5,7 +5,7 @@ spec: specs/005-tech-stack/spec.md
 status: approved
 canvas: https://claude.ai/artifact/LmYFpxT1xKVunFxSWTRz7T
 created: 2026-09-15
-updated: 2026-09-15
+updated: 2026-12-14
 ---
 
 # Diseño — Tecnologías
@@ -264,3 +264,4 @@ plan 005:
 | 2026-09-15 | Refinado | Scroll con trackpad trabado con revelados ligados al scroll en encabezados, panel de "Sobre mí" y bloques de "Tecnologías" (bloqueo de T05); pruebas del usuario: fluido con solo los encabezados y también con revelado por tiempo con script | Solo se revelan los encabezados de sección, con rango `entry` (desde que asoma hasta que entra completo) y `--ease-out`; paneles, cards y bloques estáticos; se eliminan `--reveal-range-start` y `--reveal-range-length`; sin JavaScript nuevo. Sustituye el revelado de cards de la primera versión de M-2 y el del panel de 004 | usuario, constitution.md §7 |
 | 2026-09-15 | Refinado | Tras el cambio de specs 004 y 005 (revelado disparado al entrar, cada vez que entra, con script común) | M-2 por tiempo: umbral 10 %, `--duration-reveal` / `--ease-out`, sin desenfoque, escalonado `--stagger`, oculto sin animación al salir del todo; aplica a encabezado, cards, arquitectura y notas (y a encabezado y caja de 004). Sustituye la versión "solo encabezados"; se eliminan `--reveal-range-start`, `--reveal-range-length` y `--reveal-blur` | usuario, specs/004-about, specs/005-tech-stack |
 | 2026-09-15 | Refinado | En la revisión de T09 el revelado empezaba con el 10 % del alto del bloque (casi pegado al borde en el encabezado); al cambiar de técnica solo debía cambiar la ejecución, no el momento de inicio | El revelado empieza cuando el borde superior ha entrado `--reveal-start-distance` (80px / 120px, los valores aprobados antes) o cuando el bloque ya se ve completo; se sustituye la constante del 10 % por ese token | usuario |
+| 2026-12-14 | Refinado | Contenido del CV nuevo (spec 016) | 45 ítems con icono; "DevOps y herramientas" pasa a "Cloud y DevOps". Logos nuevos: Hono, React, Astro, Tailwind CSS, SQLite (Cloudflare D1), Drizzle, Flyway, DigitalOcean, Cloudflare, Vercel, Laravel (Sanctum) y Vitest. Línea: nube (Azure App Service), medidor (rate limiting) y marca de verificación (PHPUnit y Pest). La correspondencia vigente está en `src/lib/tech-icons.ts` | docs/decisiones.md (003) |

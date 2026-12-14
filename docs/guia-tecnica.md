@@ -45,7 +45,7 @@ Colecciones validadas con `src/content/schemas.ts`; cada una existe en español 
 | `profile` | Nombre, rol, ubicación, contacto, resumen, idiomas, stack destacado, experiencia práctica y enfoque |
 | `skills` | Categoría, orden, presentación (`icons`, `tags`, `text`) e ítems |
 | `projects` | Nombre, orden, estado, destacado y stack; el cuerpo son los logros |
-| `experience` | Empresa, puesto, periodo y duración; el cuerpo son los logros |
+| `experience` | Empresa, puesto, orden, periodo y duración opcional; el cuerpo son los logros |
 | `education` | Titulación, especialidad, institución, estado, orden y años |
 
 ## 5. Pruebas

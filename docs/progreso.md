@@ -16,6 +16,16 @@ Formato:
 **Sigue:** …
 ```
 
+## 2026-12-14 — Spec 016 implementado (rama `spec/016-cv-update`)
+
+- **Hecho:** CV y contenido nuevos en ambos idiomas, estados, orden de las experiencias, 16 tecnologías con icono y prueba del flujo principal en `/` y `/en/`.
+- **Pruebas:** 1202 pasan; tipos y build en verde. Lighthouse 99–100.
+- **Seguridad:** sin hallazgos en el código del cambio; siguen abiertos los avisos previos de dependencias.
+
+**Sin probar:** vista previa y producción de Vercel.
+
+**Sigue:** confirmación visual de Luisander, decidir sobre `bun audit` y abrir el PR.
+
 ## 2026-12-14 — Adopción de odd y borrador del spec 016 (rama `chore/adopt-odd`)
 
 - **Hecho:** perfil production, documentos base armados desde el código y las specs 001–015, decisiones 001 y 002, y spec 016 aprobado con cambios (decisión 003).

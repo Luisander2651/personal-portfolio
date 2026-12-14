@@ -4,7 +4,7 @@ title: Sistema de diseño
 status: approved
 canvas: https://claude.ai/code/artifact/7951e0c7-1841-4152-9d8e-8752078f7990
 created: 2026-09-13
-updated: 2026-10-18
+updated: 2026-12-14
 ---
 
 # Sistema de diseño
@@ -95,12 +95,12 @@ Solo para estados de proyectos/formación. **Siempre acompañados de texto**, nu
 
 | Token | Modo | Móvil | Escritorio | Uso |
 |-------|------|-------|------------|-----|
-| `--color-warning` | fijo | `#F5B84A` | — | Texto y punto de "En curso" · 11.4:1 |
-| `--color-warning-bg` | fijo | `rgba(245, 184, 74, 0.1)` | — | Fondo del badge "En curso" |
-| `--color-warning-border` | fijo | `rgba(245, 184, 74, 0.3)` | — | Borde del badge "En curso" |
-| `--color-success` | fijo | `#4ADE80` | — | Texto y punto de "Finalizado" · 11.6:1 |
-| `--color-success-bg` | fijo | `rgba(74, 222, 128, 0.1)` | — | Fondo del badge "Finalizado" |
-| `--color-success-border` | fijo | `rgba(74, 222, 128, 0.3)` | — | Borde del badge "Finalizado" |
+| `--color-warning` | fijo | `#F5B84A` | — | Texto y punto de "En curso" y "Título en trámite" · 11.4:1 |
+| `--color-warning-bg` | fijo | `rgba(245, 184, 74, 0.1)` | — | Fondo de los badges "En curso" y "Título en trámite" |
+| `--color-warning-border` | fijo | `rgba(245, 184, 74, 0.3)` | — | Borde de los badges "En curso" y "Título en trámite" |
+| `--color-success` | fijo | `#4ADE80` | — | Texto y punto de "Finalizado" y "En producción" · 11.6:1 |
+| `--color-success-bg` | fijo | `rgba(74, 222, 128, 0.1)` | — | Fondo de los badges "Finalizado" y "En producción" |
+| `--color-success-border` | fijo | `rgba(74, 222, 128, 0.3)` | — | Borde de los badges "Finalizado" y "En producción" |
 
 ### Componentes y código
 
@@ -346,7 +346,8 @@ Referencia: artboard `A · Luz en la oscuridad — Sistema · escritorio`, secci
 - Punto de `--status-dot-size` del color del estado.
 - "En curso": texto y punto `--color-warning`, fondo `--color-warning-bg`, borde
   `--color-warning-border`; el punto lleva un halo `0 0 8px` de `--color-warning`.
-- "Finalizado": texto y punto `--color-success`, fondo `--color-success-bg`, borde
+- "Título en trámite" (spec 016): como "En curso", sin halo.
+- "Finalizado" y "En producción" (spec 016): texto y punto `--color-success`, fondo `--color-success-bg`, borde
   `--color-success-border`.
 
 ### Card de proyecto
@@ -403,6 +404,7 @@ Referencia: artboard `A · Luz en la oscuridad — Sistema · escritorio`, secci
   usa `--color-glow`.
 - Iconos genéricos de línea añadidos por la spec 005: taza, tabla, llaves, flechas
   bidireccionales, enlace con flecha saliente y llave (trazados del canvas de la spec 005).
+- Iconos genéricos de línea añadidos por la spec 016: nube, medidor y marca de verificación.
 - **Excepción · logos de tecnología**: solo en la sección de tecnologías se usan logos de
   Simple Icons (licencia CC0) copiados al proyecto con su fuente y licencia anotadas; son
   marcas rellenas en un solo color del sistema (`currentColor`), nunca con colores de marca.
@@ -646,3 +648,4 @@ Estilos globales que aplican a todas las páginas:
 | 2026-09-19 | Tokens `--shadow-glow-text` (halo de texto protagonista) y sección "Página 404" (`--not-found-code-size`) | Dirección A · Señal de la página 404, incorporada en la tarea T01 del plan 013 | designs/013-not-found-page |
 | 2026-10-18 | Constante "breakpoint de navegación" (`1120px`) en lugar del breakpoint ancho en la barra, selector de idioma como último elemento de la barra y patrón "Selector de idioma"; sin tokens nuevos | La marca, los seis enlaces y el selector no caben en línea por debajo de 1120px. Dirección A · Índice del selector, incorporada en la tarea T01 del plan 015 | designs/015-i18n |
 | 2026-10-18 | Por debajo de 1120px el selector de idioma pasa a la izquierda del botón "Menú", que queda pegado al borde derecho (solo orden visual con `order` en CSS) | Petición del usuario por estética durante la verificación final de la spec 015 | designs/015-i18n |
+| 2026-12-14 | Badges "En producción" y "Título en trámite" con los tokens existentes; iconos de línea nube, medidor y marca de verificación | Contenido del CV nuevo (decisión 003); sin tokens nuevos | docs/specs/016-cv-update |
