@@ -229,10 +229,10 @@ Visto bueno de Luisander, 2026-12-14. Cada tarea empieza por su prueba en rojo y
 ## Notas de implementación
 
 - **Pruebas:** 1204 pasan; tipos y build en verde. Todos los criterios tienen prueba, salvo CA-11 (búsqueda en la revisión de seguridad) y CA-12 (a mano).
-- **CA-12:** sin desbordes a 390, 768, 1024 y 1440 px en ambos idiomas. Lighthouse móvil en local: `/` 99 / 100 / 100 / 100 y `/en/` 100 / 100 / 100 / 100. **Falta** que Luisander confirme la revisión visual.
+- **CA-12:** sin desbordes a 390, 768, 1024 y 1440 px en ambos idiomas. Lighthouse móvil en local: 100 en las cuatro categorías en `/` y `/en/`, ya con las dependencias corregidas. Luisander confirmó la revisión visual el 2026-12-14.
 - **Arquitectura:** respeta A-1 a A-5; sin cambios a `arquitectura.md`.
 - **Diseño:** respeta el sistema, con los cambios de la decisión 003.
-- **Seguridad:** S-04, S-05, S-06 y S-07 sin hallazgos en el código del cambio. S-08: los avisos altos de `bun audit` son anteriores y siguen abiertos; hay que corregirlos o aceptarlos antes del PR.
+- **Seguridad:** S-04, S-05, S-06 y S-07 sin hallazgos en el código del cambio. S-08: los 12 avisos altos, anteriores al cambio, se corrigieron con `bun audit fix` y `bun dedupe` (sin él quedaban dos versiones de Vite y fallaban los tipos). Quedan 5 medios; ver "Pendientes" en `docs/seguridad.md`.
 - **Cambios respecto al plan:** `devops-tools.md` pasa a `cloud-devops.md`. Con el Auth Microservice retirado, ningún contenido usa "En curso"; el estado se conserva.
 - **Sin probar:** la vista previa y la producción de Vercel.
 
@@ -243,13 +243,13 @@ Rama `spec/016-cv-update` en este equipo (carril L, plugin odd 0.4.0). Lo actual
 
 | Quién | Modelo | Respuestas | Entrada (sin caché + escritura) | Lectura de caché | Salida | Minutos activos | Costo estimado (USD) |
 | ----- | ------ | ---------- | ------------------------------- | ---------------- | ------ | --------------- | -------------------- |
-| Sesión principal | claude-opus-5-5 | 24 | 457,812 | 8,415,277 | 42,936 | 22 | $6.20 |
+| Sesión principal | claude-opus-5-5 | 42 | 537,851 | 10,621,612 | 52,014 | 44 | $7.47 |
 | odd:implementador: T4 tech stack icons | claude-sonnet-5-5 | 6 | 22,932 | 92,249 | 3,792 | 3 | $0.14 |
-| **Total** | claude-opus-5-5 | 24 | 457,812 | 8,415,277 | 42,936 |  | $6.20 |
+| **Total** | claude-opus-5-5 | 42 | 537,851 | 10,621,612 | 52,014 |  | $7.47 |
 | **Total** | claude-sonnet-5-5 | 6 | 22,932 | 92,249 | 3,792 |  | $0.14 |
 
-**Costo estimado total:** $6.34 (precios del 2026-12-14 de `.claude/odd-precios.json`).
-<!-- odd-datos:{"tipo":"rama","rama":"spec/016-cv-update","carril":"L","version":"0.4.0","desde":"2026-12-14T16:24:50.849Z","respuestas":30,"entrada":68,"escrituraCache":480676,"lecturaCache":8507526,"salida":46728,"minutos":22,"costo":6.3428963000000005,"porModelo":{"claude-opus-5-5":{"respuestas":24,"entrada":56,"escrituraCache":457756,"lecturaCache":8415277,"salida":42936},"claude-sonnet-5-5":{"respuestas":6,"entrada":12,"escrituraCache":22920,"lecturaCache":92249,"salida":3792}}} -->
+**Costo estimado total:** $7.61 (precios del 2026-12-14 de `.claude/odd-precios.json`).
+<!-- odd-datos:{"tipo":"rama","rama":"spec/016-cv-update","carril":"L","version":"0.4.0","desde":"2026-12-14T16:24:50.849Z","respuestas":48,"entrada":106,"escrituraCache":560677,"lecturaCache":10713861,"salida":55806,"minutos":44,"costo":7.6058833,"porModelo":{"claude-opus-5-5":{"respuestas":42,"entrada":94,"escrituraCache":537757,"lecturaCache":10621612,"salida":52014},"claude-sonnet-5-5":{"respuestas":6,"entrada":12,"escrituraCache":22920,"lecturaCache":92249,"salida":3792}}} -->
 <!-- /odd-consumo:rama:spec/016-cv-update -->
 
 - **Tareas en paralelo:** T4 (subagente, 3.5 min) a la vez que T1 a T3.

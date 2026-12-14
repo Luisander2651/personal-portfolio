@@ -118,5 +118,5 @@ Lista de lo que hay que cuidar en personal-website y cómo se revisa. La usan:
 
 | Hallazgo | Gravedad | Amenaza | Dónde se corrige |
 | -------- | -------- | ------- | ---------------- |
-| `bun audit` (2026-12-14): 38 avisos en dependencias indirectas de Astro y Vitest (12 altos, 20 medios, 6 bajos). Son herramientas de build y desarrollo; falta confirmar que ninguno afecte al sitio generado | Por valorar (hasta alta) | S-08 | Propuesta: cambio aparte con `bun audit fix`, antes o junto al spec 016 |
+| `bun audit` (2026-12-14): 5 avisos medios en herramientas de desarrollo y build: `@vitest/mocker` 5.0.0 (2) y `css-what` 7.0.0 (3). Los otros 33, incluidos los 12 altos, se corrigieron en `spec/016-cv-update` | Media | S-08 | `@vitest/mocker`: al actualizar Vitest a 5.0.3 o posterior. `css-what`: cuando `svgo` y `css-select` admitan la 8.1.0 |
 | La CI no corre un escáner de dependencias ni hay actualizaciones automáticas (E-01) | Media | S-08 | Propuesta: spec de CI de seguridad |
