@@ -16,7 +16,11 @@ const LINE_ICONS = [
   'APIs REST',
   'WebSockets',
   'WebHooks',
-  'OAuth 2.0 (GitHub, Google)',
+  'OAuth 2.0',
+  'Azure App Service',
+  'rate limiting',
+  'PHPUnit',
+  'Pest',
 ];
 
 const NEW_ICONS = [
@@ -43,7 +47,7 @@ const NEW_ICONS = [
 ] as const;
 
 describe('tech icons', () => {
-  describe('icons of the CV update (specs/016-cv-update)', () => {
+  describe('icons of the CV update (docs/specs/016-cv-update.md, CA-4)', () => {
     it.each(NEW_ICONS)('draws "%s" as %s "%s"', (item, kind, slug) => {
       const icon = getTechIcon(item);
 
@@ -57,8 +61,8 @@ describe('tech icons', () => {
     });
   });
 
-  it('reads the 29 items of the icon categories', () => {
-    expect(iconItems).toHaveLength(29);
+  it('reads the 45 items of the icon categories', () => {
+    expect(iconItems).toHaveLength(45);
   });
 
   it.each(iconItems)('has an icon for "%s"', (item) => {
@@ -69,11 +73,11 @@ describe('tech icons', () => {
     expect(getTechIcon(item).kind).toBe(LINE_ICONS.includes(item) ? 'line' : 'logo');
   });
 
-  it('uses 23 logos and 6 line icons', () => {
+  it('uses 35 logos and 10 line icons', () => {
     const kinds = iconItems.map((item) => getTechIcon(item).kind);
 
-    expect(kinds.filter((kind) => kind === 'logo')).toHaveLength(23);
-    expect(kinds.filter((kind) => kind === 'line')).toHaveLength(6);
+    expect(kinds.filter((kind) => kind === 'logo')).toHaveLength(35);
+    expect(kinds.filter((kind) => kind === 'line')).toHaveLength(10);
   });
 
   it('gives "Android nativo (Java, Kotlin)" the Android logo', () => {
@@ -105,8 +109,8 @@ describe('tech icons', () => {
       .filter(([, { presentation }]) => presentation === 'icons')
       .flatMap(([file, { items }]) => items.map((item, index) => [item, spanish[file]?.items[index] ?? ''] as const));
 
-    it('pairs the 29 English items with their Spanish names', () => {
-      expect(pairs).toHaveLength(29);
+    it('pairs the 45 English items with their Spanish names', () => {
+      expect(pairs).toHaveLength(45);
     });
 
     it.each(pairs)('draws "%s" with the icon of "%s"', (item, spanishItem) => {

@@ -97,7 +97,7 @@ describe('English home (dist/en/index.html)', () => {
   it('shows the interface texts in English', () => {
     const text = textOf(html);
 
-    for (const label of [en.about.practicalExperience, en.about.focus, en.status.completed, en.status['in-progress']]) {
+    for (const label of [en.about.practicalExperience, en.about.focus, en.status.completed, en.status['in-production'], en.status['degree-pending']]) {
       expect(text).toContain(label);
     }
     expect(html).toContain(`aria-label="${en.contact.label}"`);
@@ -107,7 +107,7 @@ describe('English home (dist/en/index.html)', () => {
 
   it('shows none of the Spanish interface texts', () => {
     const text = textOf(html);
-    const spanish = [UI.es.about.practicalExperience, UI.es.about.focus, UI.es.status.completed, UI.es.status['in-progress'], UI.es.nav.menu];
+    const spanish = [UI.es.about.practicalExperience, UI.es.about.focus, ...Object.values(UI.es.status), UI.es.nav.menu];
 
     expect(spanish.filter((label) => text.includes(label))).toEqual([]);
     expect(html).not.toMatch(/aria-label="(Principal|Contacto|Correo)/);

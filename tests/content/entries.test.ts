@@ -45,13 +45,13 @@ const collections = {
   },
   projects: {
     schema: projectSchema,
-    count: 5,
+    count: 4,
     es: entriesOf(import.meta.glob('/src/content/projects/*.md', { eager: true })),
     en: entriesOf(import.meta.glob('/src/content/projects/en/*.md', { eager: true })),
   },
   experience: {
     schema: experienceSchema,
-    count: 1,
+    count: 2,
     es: entriesOf(import.meta.glob('/src/content/experience/*.md', { eager: true })),
     en: entriesOf(import.meta.glob('/src/content/experience/en/*.md', { eager: true })),
   },
@@ -78,8 +78,8 @@ const CV = {
       education: 'Formación',
       languages: 'Idiomas',
     },
-    status: { completed: 'Finalizado', 'in-progress': 'En curso' },
-    inProgressMark: '*(en curso)*',
+    status: { completed: 'Finalizado', 'in-progress': 'En curso', 'degree-pending': 'Título en trámite' },
+    projectMarks: { 'in-progress': '*(en curso)*', 'in-production': '*(en producción)*' },
   },
   en: {
     source: cvEnSource,
@@ -92,8 +92,8 @@ const CV = {
       education: 'Education',
       languages: 'Languages',
     },
-    status: { completed: 'Completed', 'in-progress': 'In progress' },
-    inProgressMark: '*(in progress)*',
+    status: { completed: 'Completed', 'in-progress': 'In progress', 'degree-pending': 'Degree pending' },
+    projectMarks: { 'in-progress': '*(in progress)*', 'in-production': '*(in production)*' },
   },
 } as const;
 
@@ -161,9 +161,11 @@ describe('content entries', () => {
       }
     });
 
-    it('keeps the company of every experience', () => {
+    it('keeps the company and the order of every experience, and whether it shows a duration', () => {
       for (const [es, en] of pairs('experience')) {
         expect(en?.data.company).toBe(es.data.company);
+        expect(en?.data.order, es.file).toBe(es.data.order);
+        expect('duration' in (en?.data ?? {}), es.file).toBe('duration' in es.data);
       }
     });
 
@@ -178,7 +180,7 @@ describe('content entries', () => {
 
   describe.each(['es', 'en'] as const)('entries in %s match their CV', (locale) => {
     const cv = cvOf(locale);
-    const { labels, status: statusText, inProgressMark } = CV[locale];
+    const { labels, status: statusText, projectMarks } = CV[locale];
     const profile = collections.profile[locale][0]?.data ?? {};
 
     it('matches the header and summary', () => {
@@ -242,21 +244,27 @@ describe('content entries', () => {
       expect(positions).toEqual([...positions].sort((a, b) => a - b));
     });
 
-    it('marks as in progress exactly the projects marked in progress in the CV', () => {
+    it('gives every project the status marked in the CV, completed if it has no mark', () => {
       const section = cvSection(locale, 'projects');
       for (const { data } of collections.projects[locale]) {
-        const inProgress = section.includes(`### ${data.name} ${inProgressMark}\n`);
-        expect(data.status, data.name).toBe(inProgress ? 'in-progress' : 'completed');
+        const marked = Object.entries(projectMarks).find(([, mark]) => section.includes(`### ${data.name} ${mark}\n`));
+        expect(data.status, data.name).toBe(marked?.[0] ?? 'completed');
+        if (!marked) expect(section).toContain(`### ${data.name}\n`);
       }
     });
 
-    it('matches company, position, period, duration and achievements of the experience', () => {
+    it('matches company, position, period, duration and achievements of every experience, in order', () => {
       const section = cvSection(locale, 'experience');
-      for (const { data, body } of collections.experience[locale]) {
-        expect(section).toContain(`### ${data.company} — ${data.position}\n`);
-        expect(section).toContain(`**${labels.period}:** ${data.period}\n**${labels.duration}:** ${data.duration}\n`);
-        bodyLinesAppearIn(body, section);
+      const experiences = [...collections.experience[locale]].sort(byOrder);
+
+      for (const { data, body } of experiences) {
+        const duration = data.duration ? `**${labels.duration}:** ${data.duration}\n` : '';
+        expect(section).toContain(
+          `### ${data.company} — ${data.position}\n**${labels.period}:** ${data.period}\n${duration}\n${body}\n`,
+        );
       }
+      const positions = experiences.map(({ data }) => section.indexOf(`### ${data.company} — `));
+      expect(positions).toEqual([...positions].sort((a, b) => a - b));
     });
 
     it('matches degree, specialization, institution, abbreviation, years and status of the education', () => {
@@ -270,7 +278,7 @@ describe('content entries', () => {
     });
   });
 
-  describe('Spanish content fixed by earlier specs', () => {
+  describe('Spanish content fixed by the specs', () => {
     const profile = collections.profile.es[0]?.data ?? {};
     const skills = [...collections.skills.es].sort(byOrder);
     const projects = [...collections.projects.es].sort(byOrder);
@@ -287,9 +295,9 @@ describe('content entries', () => {
       expect(profile.featuredStack).toEqual(['TypeScript', 'Node.js', 'Laravel 12', 'Spring Boot']);
     });
 
-    it('has the professional summary aligned with the official degree', () => {
+    it('has the professional summary of the current job and degree (docs/specs/016-cv-update.md, CA-3)', () => {
       expect(profile.summary).toBe(
-        'Estudiante de Ingeniería en Tecnologías de la Información, especializado en Desarrollo de Software Multiplataforma, con experiencia práctica en el diseño de APIs REST modulares, arquitecturas en tiempo real orientadas a eventos y sistemas de bases de datos relacionales. Dominio de TypeScript, Node.js, PHP (Laravel 12) y Java / Spring Boot, con un fuerte enfoque en Clean Architecture, microservicios, escalabilidad de sistemas y trabajo en equipo ágil.',
+        'Ingeniero de Software en Digie e Ingeniero en Tecnologías de la Información (título en trámite), con experiencia práctica en el diseño de APIs REST modulares, arquitecturas en tiempo real orientadas a eventos y sistemas de bases de datos relacionales. Dominio de TypeScript, Node.js, PHP (Laravel 12) y Java / Spring Boot, con un fuerte enfoque en Clean Architecture, microservicios, desarrollo asistido por IA guiado por specs y trabajo en equipo ágil.',
       );
     });
 
@@ -299,7 +307,12 @@ describe('content entries', () => {
         'Arquitecturas en tiempo real orientadas a eventos',
         'Sistemas de bases de datos relacionales',
       ]);
-      expect(profile.focusAreas).toEqual(['Clean Architecture', 'Microservicios', 'Escalabilidad de sistemas', 'Trabajo en equipo ágil']);
+      expect(profile.focusAreas).toEqual([
+        'Clean Architecture',
+        'Microservicios',
+        'Desarrollo asistido por IA guiado por specs',
+        'Trabajo en equipo ágil',
+      ]);
     });
 
     it('adds "Desarrollo móvil" right after "Backend y web"', () => {
@@ -318,7 +331,7 @@ describe('content entries', () => {
         ['Backend y web', 'icons'],
         ['Desarrollo móvil', 'icons'],
         ['Bases de datos y caché', 'icons'],
-        ['DevOps y herramientas', 'icons'],
+        ['Cloud y DevOps', 'icons'],
         ['Seguridad y pruebas', 'icons'],
         ['Desarrollo asistido por IA', 'text'],
         ['Arquitectura y prácticas', 'tags'],
@@ -327,24 +340,21 @@ describe('content entries', () => {
       ]);
     });
 
-    it('marks only the two DentissaApp projects as featured', () => {
-      const featured = projects.filter(({ data }) => data.featured).map(({ data }) => data.name);
-      expect(featured).toEqual(['DentissaApp — Dental Practice Management Platform', 'DentissaApp — Auth Microservice']);
+    it('lists the four projects with their status, and only DentissaApp as featured (016, CA-5)', () => {
+      expect(projects.map(({ data }) => [data.name, data.status, data.featured])).toEqual([
+        ['DentissaApp — Dental Practice Management Platform', 'completed', true],
+        ['Refacciones Tortilleras — AI Function-Calling Parts Catalog', 'in-production', false],
+        ['AI-Driven Development Plugins for Claude Code (ai-dd, odd)', 'in-production', false],
+        ['Hardware Store Inventory Management API', 'completed', false],
+      ]);
     });
 
-    it('marks only the Auth Microservice as in progress', () => {
-      const inProgress = projects.filter(({ data }) => data.status === 'in-progress').map(({ data }) => data.name);
-      expect(inProgress).toEqual(['DentissaApp — Auth Microservice']);
-    });
+    it('lists Digie before Syspyra Solutions, with two achievements each (016, CA-6)', () => {
+      const experiences = [...collections.experience.es].sort(byOrder);
 
-    it('lists the three achievements of Syspyra Solutions in order', () => {
-      const [entry] = collections.experience.es;
-      const achievements = (entry?.body ?? '').split('\n').filter((line) => line.startsWith('- '));
-
-      expect(achievements).toEqual([
-        '- Contribuí a la construcción de una sección de la página principal corporativa para presentar un producto que aún no estaba en el catálogo, y desarrollé una sección específica dedicada a ese producto.',
-        '- Mantuve y optimicé plataformas web corporativas, desplegando funcionalidades a medida que mejoraron la estructura del sitio y la navegación de los usuarios.',
-        '- Redacté documentación técnica y guías de uso de APIs para equipos internos, agilizando la incorporación de personal y el mantenimiento de las plataformas.',
+      expect(experiences.map(({ data, body }) => [data.company, data.duration, body.split('\n').length])).toEqual([
+        ['Digie', undefined, 2],
+        ['Syspyra Solutions', '4 meses', 2],
       ]);
     });
 
@@ -353,7 +363,7 @@ describe('content entries', () => {
         order: 1,
         startYear: 2025,
         endYear: 2026,
-        status: 'in-progress',
+        status: 'degree-pending',
         institutionShort: 'UTCGG',
       });
       expect(byDegree('TSU en Tecnologías de la Información')).toMatchObject({

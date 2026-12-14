@@ -102,12 +102,12 @@ describe('docs/cv.en.md', () => {
   });
 
   it('keeps project names and stacks, with the same number of achievements', () => {
-    expect(es.projects).toHaveLength(5);
+    expect(es.projects).toHaveLength(4);
     expect(en.projects).toEqual(es.projects);
   });
 
   it('keeps the company and the years of the experience, with the same number of achievements', () => {
-    expect(es.experience).toHaveLength(1);
+    expect(es.experience).toHaveLength(2);
     expect(en.experience).toEqual(es.experience);
   });
 

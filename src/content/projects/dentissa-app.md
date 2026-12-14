@@ -6,21 +6,18 @@ featured: true
 stack:
   - "Laravel 12"
   - "PostgreSQL"
-  - "Vite"
   - "Redis"
   - "Laravel Queues"
-  - "Cloudflare R2"
+  - "Laravel Sanctum"
+  - "Brevo"
   - "DigitalOcean"
   - "Cloudflare"
-  - "Let's Encrypt"
-  - "UFW"
+  - "Cloudflare R2"
   - "PHPUnit"
   - "Pest"
-  - "Mockery"
+  - "GitHub Actions"
 ---
 
-- Diseñé y desarrollé un backend modular con Laravel 12 y PostgreSQL siguiendo los principios de Clean Architecture para desacoplar la lógica de negocio de los frameworks externos.
-- Integré Vite y Redis para optimizar la entrega de recursos y el almacenamiento en caché de sesiones, garantizando baja latencia en la programación de citas y la actualización de expedientes de pacientes.
-- Desplegué la plataforma en producción en DigitalOcean con HTTPS (Let's Encrypt), Cloudflare y firewall UFW, y almacené en Cloudflare R2 el contenido gestionado de la galería y las certificaciones.
-- Implementé colas de Laravel para enviar en segundo plano mensajes automáticos de WhatsApp con plantillas y correos de restablecimiento de contraseña.
-- Escribí pruebas unitarias y de integración con PHPUnit, Pest y Mockery.
+- Diseñé un monolito modular con Laravel 12 y PostgreSQL, con capas Domain, Application e Infrastructure por módulo y autenticación SPA con Sanctum.
+- Implementé notificaciones asíncronas con Laravel Queues sobre Redis: correos con Brevo y mensajes automáticos de WhatsApp con Twilio (retirados después para cumplir los requisitos de privacidad de Meta).
+- Desplegué la plataforma en producción en DigitalOcean detrás de Cloudflare, con HTTPS (Let's Encrypt), firewall UFW y almacenamiento en Cloudflare R2; más de 200 archivos de pruebas con PHPUnit y Pest se ejecutan en GitHub Actions.

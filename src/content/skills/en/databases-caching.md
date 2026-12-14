@@ -6,4 +6,7 @@ items:
   - "PostgreSQL"
   - "MySQL"
   - "Redis"
+  - "Cloudflare D1 (SQLite)"
+  - "Drizzle ORM"
+  - "Flyway"
 ---
