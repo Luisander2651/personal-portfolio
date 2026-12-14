@@ -19,7 +19,44 @@ const LINE_ICONS = [
   'OAuth 2.0 (GitHub, Google)',
 ];
 
+const NEW_ICONS = [
+  ['Hono', 'logo', 'hono'],
+  ['React', 'logo', 'react'],
+  ['Astro', 'logo', 'astro'],
+  ['Tailwind CSS', 'logo', 'tailwindcss'],
+  ['Cloudflare D1 (SQLite)', 'logo', 'sqlite'],
+  ['Drizzle ORM', 'logo', 'drizzle'],
+  ['Flyway', 'logo', 'flyway'],
+  ['DigitalOcean', 'logo', 'digitalocean'],
+  ['Cloudflare (Workers, D1, R2)', 'logo', 'cloudflare'],
+  ['Vercel', 'logo', 'vercel'],
+  ['Laravel Sanctum', 'logo', 'laravel'],
+  ['Vitest', 'logo', 'vitest'],
+  ["Linux (UFW, Let's Encrypt)", 'logo', 'linux'],
+  ['OAuth 2.0', 'line', 'key'],
+  ['JWT', 'logo', 'jsonwebtokens'],
+  ['JUnit', 'logo', 'junit5'],
+  ['Azure App Service', 'line', 'cloud'],
+  ['rate limiting', 'line', 'gauge'],
+  ['PHPUnit', 'line', 'check'],
+  ['Pest', 'line', 'check'],
+] as const;
+
 describe('tech icons', () => {
+  describe('icons of the CV update (specs/016-cv-update)', () => {
+    it.each(NEW_ICONS)('draws "%s" as %s "%s"', (item, kind, slug) => {
+      const icon = getTechIcon(item);
+
+      expect(icon.kind).toBe(kind);
+      expect(icon.slug).toBe(slug);
+      expect(icon.paths.length).toBeGreaterThan(0);
+      for (const path of icon.paths) {
+        expect(path.trim()).not.toBe('');
+        expect(path).toMatch(/^[Mm]/);
+      }
+    });
+  });
+
   it('reads the 29 items of the icon categories', () => {
     expect(iconItems).toHaveLength(29);
   });
