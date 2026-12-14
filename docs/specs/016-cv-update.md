@@ -106,8 +106,8 @@ Quedan 4. Salen "Real-Time Movement & Telemetry Tracking System", "Automated Eve
 
 **3 · Plugins para Claude Code**
 
-- ES: Creé dos plugins de Claude Code que llevan a los agentes de IA de un spec aprobado al plan, la revisión y una publicación aprobada por una persona, con registro del costo en tokens; se usan a diario en Digie.
-- EN: Created two Claude Code plugins that take AI agents from an approved spec to plan, review and human-approved release, tracking token cost; used daily at Digie.
+- ES: Creé dos plugins de Claude Code que llevan a los agentes de IA de un spec aprobado al plan, la revisión y una publicación aprobada por una persona, con registro del costo en tokens; odd se usa a diario en Digie.
+- EN: Created two Claude Code plugins that take AI agents from an approved spec to plan, review and human-approved release, tracking token cost; odd is used daily at Digie.
 
 **4 · Hardware Store Inventory Management API**
 
@@ -134,7 +134,7 @@ Quedan 4. Salen "Real-Time Movement & Telemetry Tracking System", "Automated Eve
 
 ### Formación
 
-La ingeniería pasa de "En curso" a **"Título en trámite"** / **"Degree pending"**; conserva 2025 – 2026 y su especialidad. Su nombre correcto es "Ingeniería en Desarrollo y Gestión de Software" / "Software Development and Management Engineering" (decisión 004). El TSU no cambia.
+La ingeniería pasa de "En curso" a **"Título en trámite"** / **"Degree pending"**; conserva 2025 – 2026 y ya no lleva especialidad aparte. Su nombre correcto es "Ingeniería en Desarrollo y Gestión de Software" / "Software Development and Management Engineering" (decisión 004). La especialidad del TSU es "Desarrollo de Software Multiplataforma" / "Multiplatform Software Development".
 
 ## Datos
 
@@ -142,6 +142,7 @@ Sin base de datos. Cambios en `src/content/schemas.ts`:
 
 - `projects`: estados `completed`, `in-progress` e `in-production`.
 - `education`: estados `completed`, `in-progress` y `degree-pending`.
+- `education`: `specialization` pasa a ser opcional.
 - `experience`: `order` (entero positivo, obligatorio) y `duration` opcional.
 
 En los CV, `*(en producción)*` / `*(in production)*` marca el estado, igual que hoy `*(en curso)*`.
@@ -182,7 +183,7 @@ No aplica: no hay servidor. Los esquemas y las pruebas detienen el build o la CI
 - **CA-5:** Dada la sección "Proyectos", cuando se genera el sitio, entonces muestra los 4 proyectos en el orden y con el estado de la tabla; DentissaApp va sola en el bloque destacado, a todo el ancho y sin conector, y ya no aparecen los tres retirados.
 - **CA-6:** Dada la sección "Experiencia", cuando se genera el sitio, entonces Digie va antes que Syspyra por su campo `order`, sin duración ni separador suelto, y Syspyra conserva su duración y muestra dos logros. Dos experiencias con el mismo `order` detienen el build.
 - **CA-7:** Dada la sección "Formación", cuando se genera el sitio, entonces la ingeniería muestra "Título en trámite" / "Degree pending" y el TSU "Finalizado" / "Completed".
-- **CA-8:** Dados los esquemas, cuando una entrada trae un estado desconocido o propio de otra colección, o una experiencia sin `order`, entonces la validación falla; una experiencia sin `duration` es válida.
+- **CA-8:** Dados los esquemas, cuando una entrada trae un estado desconocido o propio de otra colección, o una experiencia sin `order`, entonces la validación falla; una experiencia sin `duration` y una titulación sin `specialization` son válidas.
 - **CA-9:** Dados los estados nuevos, cuando se muestra su badge, entonces lleva texto visible en el idioma de la página, usa solo tokens existentes y ninguno de los dos tiene halo.
 - **CA-10:** Dado el sitio generado, cuando una prueba recorre `/` y `/en/`, entonces en cada una encuentra hero, seis secciones enlazadas desde la navegación, Digie en la experiencia y el contacto en el footer, en su idioma.
 - **CA-11:** Dado el repositorio y el sitio generado, cuando se buscan el nombre del cliente de Digie y archivos `.docx`, entonces no aparece ninguno fuera de los documentos internos del spec, y `profile` no tiene datos de contacto nuevos.
@@ -227,7 +228,7 @@ Visto bueno de Luisander, 2026-12-14. Cada tarea empieza por su prueba en rojo y
 
 ## Notas de implementación
 
-- **Pruebas:** 1202 pasan; tipos y build en verde. Todos los criterios tienen prueba, salvo CA-11 (búsqueda en la revisión de seguridad) y CA-12 (a mano).
+- **Pruebas:** 1204 pasan; tipos y build en verde. Todos los criterios tienen prueba, salvo CA-11 (búsqueda en la revisión de seguridad) y CA-12 (a mano).
 - **CA-12:** sin desbordes a 390, 768, 1024 y 1440 px en ambos idiomas. Lighthouse móvil en local: `/` 99 / 100 / 100 / 100 y `/en/` 100 / 100 / 100 / 100. **Falta** que Luisander confirme la revisión visual.
 - **Arquitectura:** respeta A-1 a A-5; sin cambios a `arquitectura.md`.
 - **Diseño:** respeta el sistema, con los cambios de la decisión 003.
@@ -242,13 +243,13 @@ Rama `spec/016-cv-update` en este equipo (carril L, plugin odd 0.4.0). Lo actual
 
 | Quién | Modelo | Respuestas | Entrada (sin caché + escritura) | Lectura de caché | Salida | Minutos activos | Costo estimado (USD) |
 | ----- | ------ | ---------- | ------------------------------- | ---------------- | ------ | --------------- | -------------------- |
-| Sesión principal | claude-opus-5-5 | 17 | 438,404 | 5,536,206 | 34,145 | 16 | $5.30 |
+| Sesión principal | claude-opus-5-5 | 19 | 443,463 | 6,345,607 | 37,344 | 19 | $5.56 |
 | odd:implementador: T4 tech stack icons | claude-sonnet-5-5 | 6 | 22,932 | 92,249 | 3,792 | 3 | $0.14 |
-| **Total** | claude-opus-5-5 | 17 | 438,404 | 5,536,206 | 34,145 |  | $5.30 |
+| **Total** | claude-opus-5-5 | 19 | 443,463 | 6,345,607 | 37,344 |  | $5.56 |
 | **Total** | claude-sonnet-5-5 | 6 | 22,932 | 92,249 | 3,792 |  | $0.14 |
 
-**Costo estimado total:** $5.44 (precios del 2026-12-14 de `.claude/odd-precios.json`).
-<!-- odd-datos:{"tipo":"rama","rama":"spec/016-cv-update","carril":"L","version":"0.4.0","desde":"2026-12-14T16:24:50.849Z","respuestas":23,"entrada":50,"escrituraCache":461286,"lecturaCache":5628455,"salida":37937,"minutos":16,"costo":5.4360701,"porModelo":{"claude-opus-5-5":{"respuestas":17,"entrada":38,"escrituraCache":438366,"lecturaCache":5536206,"salida":34145},"claude-sonnet-5-5":{"respuestas":6,"entrada":12,"escrituraCache":22920,"lecturaCache":92249,"salida":3792}}} -->
+**Costo estimado total:** $5.70 (precios del 2026-12-14 de `.claude/odd-precios.json`).
+<!-- odd-datos:{"tipo":"rama","rama":"spec/016-cv-update","carril":"L","version":"0.4.0","desde":"2026-12-14T16:24:50.849Z","respuestas":25,"entrada":56,"escrituraCache":466339,"lecturaCache":6437856,"salida":41136,"minutos":19,"costo":5.7023783,"porModelo":{"claude-opus-5-5":{"respuestas":19,"entrada":44,"escrituraCache":443419,"lecturaCache":6345607,"salida":37344},"claude-sonnet-5-5":{"respuestas":6,"entrada":12,"escrituraCache":22920,"lecturaCache":92249,"salida":3792}}} -->
 <!-- /odd-consumo:rama:spec/016-cv-update -->
 
 - **Tareas en paralelo:** T4 (subagente, 3.5 min) a la vez que T1 a T3.

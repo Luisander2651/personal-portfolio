@@ -47,12 +47,12 @@ Decidió: Luisander.
 - **Qué cambia:** el spec 016 sustituye las reglas de las specs 004 a 008 que cita. Los documentos de diseño se actualizan al implementarlo.
 - **Para quien no programa:** el sitio muestra el trabajo, los proyectos y las tecnologías actuales.
 
-## 004 — Nombre correcto de la ingeniería (2026-12-14)
+## 004 — Nombre correcto de las titulaciones (2026-12-14)
 
 Decidió: Luisander.
 
-- **Qué se decidió:** el título es Ingeniero en Desarrollo y Gestión de Software. En inglés, "Software Development and Management Engineering".
-- **Por qué:** el CV entregado y el sitio decían "Tecnologías de la Información".
+- **Qué se decidió:** el título es Ingeniero en Desarrollo y Gestión de Software. En inglés, "Software Development and Management Engineering". La especialidad "Desarrollo de Software Multiplataforma" es del TSU, no de la ingeniería, que queda sin especialidad aparte. Además, de los dos plugins solo odd se usa a diario en Digie.
+- **Por qué:** el CV entregado y el sitio decían "Tecnologías de la Información", con las especialidades cruzadas, y que los dos plugins se usaban en Digie.
 - **Alternativas descartadas:** ninguna; es una corrección de un dato.
-- **Qué cambia:** sustituye el nombre que fijaba la spec 008 (CA-1.3). Cambian el resumen y la sección "Formación" en ambos idiomas.
-- **Para quien no programa:** el sitio muestra el nombre correcto del título.
+- **Qué cambia:** sustituye los nombres que fijaba la spec 008 (CA-1.3) y hace opcional la especialidad. Cambian el resumen y la sección "Formación" en ambos idiomas.
+- **Para quien no programa:** el sitio muestra los nombres correctos de los títulos.

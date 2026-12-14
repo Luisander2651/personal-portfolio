@@ -68,7 +68,7 @@ Multi-stage Dockerfiles and multi-container Docker Compose setups for developmen
 ---
 
 ### AI-Driven Development Plugins for Claude Code (ai-dd, odd) *(in production)*
-- Created two Claude Code plugins that take AI agents from an approved spec to plan, review and human-approved release, tracking token cost; used daily at Digie.
+- Created two Claude Code plugins that take AI agents from an approved spec to plan, review and human-approved release, tracking token cost; odd is used daily at Digie.
 
 **Stack:** Claude Code
 
@@ -103,10 +103,10 @@ Multi-stage Dockerfiles and multi-container Docker Compose setups for developmen
 
 ## Education
 
-- **Software Development and Management Engineering** (Multiplatform Software Development)
+- **Software Development and Management Engineering**
   Universidad Tecnológica de la Costa Grande de Guerrero (UTCGG) — *2025 – 2026 · Degree pending*
 
-- **Associate Degree (TSU) in Information Technology** (Software Development)
+- **Associate Degree (TSU) in Information Technology** (Multiplatform Software Development)
   Universidad Tecnológica de la Costa Grande de Guerrero (UTCGG) — *2023 – 2025 · Completed*
 
 ---

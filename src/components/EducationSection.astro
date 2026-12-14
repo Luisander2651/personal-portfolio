@@ -10,7 +10,7 @@ type Education = {
   id: string;
   data: {
     degree: string;
-    specialization: string;
+    specialization?: string;
     institution: string;
     institutionShort: string;
     status: EntryStatus;
@@ -45,7 +45,7 @@ const headingId = `${anchor}-title`;
             </div>
             <div class="education-heading">
               <h3>{data.degree}</h3>
-              <p class="education-specialization">{data.specialization}</p>
+              {data.specialization && <p class="education-specialization">{data.specialization}</p>}
             </div>
             <p class="education-institution">
               <span class="education-short">{data.institutionShort}</span>

@@ -19,7 +19,7 @@ Formato:
 ## 2026-12-14 — Spec 016 implementado (rama `spec/016-cv-update`)
 
 - **Hecho:** CV y contenido nuevos en ambos idiomas, estados, orden de las experiencias, 16 tecnologías con icono y prueba del flujo principal en `/` y `/en/`.
-- **Pruebas:** 1202 pasan; tipos y build en verde. Lighthouse 99–100.
+- **Pruebas:** 1204 pasan; tipos y build en verde. Lighthouse 99–100.
 - **Seguridad:** sin hallazgos en el código del cambio; siguen abiertos los avisos previos de dependencias.
 
 **Sin probar:** vista previa y producción de Vercel.

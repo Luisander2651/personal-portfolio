@@ -1,6 +1,5 @@
 ---
 degree: "Software Development and Management Engineering"
-specialization: "Multiplatform Software Development"
 institution: "Universidad Tecnológica de la Costa Grande de Guerrero"
 institutionShort: "UTCGG"
 status: "degree-pending"

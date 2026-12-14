@@ -36,7 +36,7 @@ Solo hay visitantes anónimos. El sitio no tiene cuentas, formularios, cookies n
 | Tecnologías | `#tecnologias` / `#tech-stack` | Categorías con iconos, después las de etiquetas y al final las de texto, cada grupo en el orden del CV | 005 |
 | Proyectos | `#proyectos` / `#projects` | Bloque destacado y resto, en orden, con número, estado ("Finalizado", "En curso" o "En producción"), logros y stack | 006, 016 |
 | Experiencia | `#experiencia` / `#experience` | Periodo, duración (si ya terminó), empresa, puesto y logros, en el orden indicado | 007, 016 |
-| Formación | `#formacion` / `#education` | Años, estado ("Finalizado", "En curso" o "Título en trámite"), titulación, especialidad e institución | 008, 016 |
+| Formación | `#formacion` / `#education` | Años, estado ("Finalizado", "En curso" o "Título en trámite"), titulación, especialidad (si la hay) e institución | 008, 016 |
 | Idiomas | `#idiomas` / `#languages` | Idioma, nivel y etiqueta (MCER o lengua materna) | 009 |
 
 - Un ítem de una categoría con iconos sin icono asignado detiene el build.

@@ -60,6 +60,16 @@ describe('EducationSection', () => {
     expect(second).toContain('Finalizado');
   });
 
+  it('leaves out the specialization line of a degree without it', async () => {
+    const { data, ...rest } = entry('a', 1, 'completed', 2025, 2026);
+    const { specialization: _omitted, ...plain } = data;
+    const container = await AstroContainer.create();
+    const single = await container.renderToString(EducationSection, { props: { entries: [{ ...rest, data: plain }] } });
+
+    expect(textOf(single)).toContain('Titulación a');
+    expect(single).not.toMatch(/education-specialization/);
+  });
+
   it('shows the abbreviation before the full institution name', () => {
     const [first = ''] = cardsOf(html);
 

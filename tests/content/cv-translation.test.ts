@@ -72,7 +72,7 @@ function parseCv(source: string, labels: CvLabels) {
       years: years(body),
       achievements: bullets(body).length,
     })),
-    education: [...education.matchAll(/- \*\*.+\*\* \(.+\)\n {2}(.+) \((.+)\) — \*(\d{4}) – (\d{4}) · .+\*\n/g)].map(
+    education: [...education.matchAll(/- \*\*.+\*\*(?: \(.+\))?\n {2}(.+) \((.+)\) — \*(\d{4}) – (\d{4}) · .+\*\n/g)].map(
       ([, institution, short, start, end]) => ({ institution, short, start, end }),
     ),
     languages: bullets(languages).map((line) => line.match(/\(([^)]+)\)$/)?.[1]),

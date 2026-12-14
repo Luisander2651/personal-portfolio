@@ -68,7 +68,7 @@ Dockerfiles multi-stage y entornos multicontenedor con Docker Compose para desar
 ---
 
 ### AI-Driven Development Plugins for Claude Code (ai-dd, odd) *(en producción)*
-- Creé dos plugins de Claude Code que llevan a los agentes de IA de un spec aprobado al plan, la revisión y una publicación aprobada por una persona, con registro del costo en tokens; se usan a diario en Digie.
+- Creé dos plugins de Claude Code que llevan a los agentes de IA de un spec aprobado al plan, la revisión y una publicación aprobada por una persona, con registro del costo en tokens; odd se usa a diario en Digie.
 
 **Stack:** Claude Code
 
@@ -103,10 +103,10 @@ Dockerfiles multi-stage y entornos multicontenedor con Docker Compose para desar
 
 ## Formación
 
-- **Ingeniería en Desarrollo y Gestión de Software** (Desarrollo de Software Multiplataforma)
+- **Ingeniería en Desarrollo y Gestión de Software**
   Universidad Tecnológica de la Costa Grande de Guerrero (UTCGG) — *2025 – 2026 · Título en trámite*
 
-- **TSU en Tecnologías de la Información** (Desarrollo de Software)
+- **TSU en Tecnologías de la Información** (Desarrollo de Software Multiplataforma)
   Universidad Tecnológica de la Costa Grande de Guerrero (UTCGG) — *2023 – 2025 · Finalizado*
 
 ---

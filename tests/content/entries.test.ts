@@ -169,8 +169,9 @@ describe('content entries', () => {
       }
     });
 
-    it('keeps institution, abbreviation, status, order and years of every education entry', () => {
+    it('keeps institution, abbreviation, status, order and years of every education entry, and whether it has a specialization', () => {
       for (const [es, en] of pairs('education')) {
+        expect('specialization' in (en?.data ?? {}), es.file).toBe('specialization' in es.data);
         for (const field of ['institution', 'institutionShort', 'status', 'order', 'startYear', 'endYear']) {
           expect(en?.data[field], `${es.file} ${field}`).toEqual(es.data[field]);
         }
@@ -272,7 +273,7 @@ describe('content entries', () => {
       for (const { data } of collections.education[locale]) {
         const status = statusText[data.status as keyof typeof statusText];
         expect(section).toContain(
-          `- **${data.degree}** (${data.specialization})\n  ${data.institution} (${data.institutionShort}) — *${data.startYear} – ${data.endYear} · ${status}*\n`,
+          `- **${data.degree}**${data.specialization ? ` (${data.specialization})` : ''}\n  ${data.institution} (${data.institutionShort}) — *${data.startYear} – ${data.endYear} · ${status}*\n`,
         );
       }
     });
@@ -366,7 +367,9 @@ describe('content entries', () => {
         status: 'degree-pending',
         institutionShort: 'UTCGG',
       });
+      expect(byDegree('Ingeniería en Desarrollo y Gestión de Software')).not.toHaveProperty('specialization');
       expect(byDegree('TSU en Tecnologías de la Información')).toMatchObject({
+        specialization: 'Desarrollo de Software Multiplataforma',
         order: 2,
         startYear: 2023,
         endYear: 2025,

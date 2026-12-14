@@ -53,7 +53,8 @@ export const experienceSchema = z.object({
 
 export const educationSchema = z.object({
   degree: text,
-  specialization: text,
+  /** Omitted when the degree name already says it. */
+  specialization: text.optional(),
   institution: text,
   /** Short name of the institution, shown next to the full one. */
   institutionShort: text,

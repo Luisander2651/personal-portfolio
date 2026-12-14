@@ -7,4 +7,4 @@ stack:
   - "Claude Code"
 ---
 
-- Created two Claude Code plugins that take AI agents from an approved spec to plan, review and human-approved release, tracking token cost; used daily at Digie.
+- Created two Claude Code plugins that take AI agents from an approved spec to plan, review and human-approved release, tracking token cost; odd is used daily at Digie.

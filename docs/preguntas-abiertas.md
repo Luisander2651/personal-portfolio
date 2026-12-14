@@ -15,4 +15,4 @@ Una pregunta que no bloquea ni afecta a ningún spec dice "—" y por qué sigue
 
 | #    | Pregunta | Respuesta | Decisión | Specs que se desbloquearon |
 | ---- | -------- | --------- | -------- | -------------------------- |
-| P-02 | ¿Qué estado llevan los plugins ai-dd y odd? | "En producción": se usan a diario en Digie | 003 | Ninguno bloqueado (afectaba a 016) |
+| P-02 | ¿Qué estado llevan los plugins ai-dd y odd? | "En producción": odd se usa a diario en Digie | 003 | Ninguno bloqueado (afectaba a 016) |

@@ -74,7 +74,7 @@ const requiredFields: Record<string, string[]> = {
   skills: ['category', 'order', 'presentation', 'items'],
   projects: ['name', 'order', 'status', 'featured', 'stack'],
   experience: ['company', 'position', 'order', 'period'],
-  education: ['degree', 'specialization', 'institution', 'institutionShort', 'status', 'order', 'startYear', 'endYear'],
+  education: ['degree', 'institution', 'institutionShort', 'status', 'order', 'startYear', 'endYear'],
 };
 
 describe('content schemas', () => {
@@ -207,6 +207,14 @@ describe('content schemas', () => {
 
     it('rejects an empty institutionShort', () => {
       expect(failingPaths(educationSchema, { ...validEducation, institutionShort: '' })).toContain('institutionShort');
+    });
+
+    it('accepts a degree without specialization', () => {
+      expect(failingPaths(educationSchema, without(validEducation, 'specialization'))).toEqual([]);
+    });
+
+    it('rejects an empty specialization', () => {
+      expect(failingPaths(educationSchema, { ...validEducation, specialization: '' })).toContain('specialization');
     });
 
     it('no longer has an expectedYear field', () => {
