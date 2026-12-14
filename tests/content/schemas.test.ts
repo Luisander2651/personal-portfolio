@@ -143,12 +143,12 @@ describe('content schemas', () => {
   });
 
   describe('projects', () => {
-    it('accepts the in-progress status', () => {
-      expect(failingPaths(projectSchema, { ...validProject, status: 'in-progress' })).toEqual([]);
+    it.each(['in-progress', 'in-production'])('accepts the %s status', (status) => {
+      expect(failingPaths(projectSchema, { ...validProject, status })).toEqual([]);
     });
 
-    it('rejects an unknown status', () => {
-      expect(failingPaths(projectSchema, { ...validProject, status: 'paused' })).toContain('status');
+    it.each(['paused', 'degree-pending'])('rejects the %s status', (status) => {
+      expect(failingPaths(projectSchema, { ...validProject, status })).toContain('status');
     });
 
     it('rejects an empty stack', () => {
@@ -169,12 +169,12 @@ describe('content schemas', () => {
   });
 
   describe('education', () => {
-    it('accepts the completed status', () => {
-      expect(failingPaths(educationSchema, { ...validEducation, status: 'completed' })).toEqual([]);
+    it.each(['completed', 'degree-pending'])('accepts the %s status', (status) => {
+      expect(failingPaths(educationSchema, { ...validEducation, status })).toEqual([]);
     });
 
-    it('rejects an unknown status', () => {
-      expect(failingPaths(educationSchema, { ...validEducation, status: 'dropped' })).toContain('status');
+    it.each(['dropped', 'in-production'])('rejects the %s status', (status) => {
+      expect(failingPaths(educationSchema, { ...validEducation, status })).toContain('status');
     });
 
     it.each([0, -1, 1.5])('rejects order %s', (order) => {
