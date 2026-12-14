@@ -61,6 +61,17 @@ describe('ProjectsSection', () => {
     expect(panel.indexOf('projects-connector')).toBeLessThan(panel.indexOf('Proyecto b'));
   });
 
+  it('shows a single featured project alone in the panel, without connector', async () => {
+    const container = await AstroContainer.create();
+    const single = await container.renderToString(ProjectsSection, { props: { ...props, featured: props.featured.slice(0, 1) } });
+    const panel = blockOf(single, 'projects-featured', ['projects-rest']);
+
+    expect(cardNames(panel)).toEqual(['Proyecto a']);
+    expect(panel).toMatch(/^<div[^>]*class="[^"]*projects-featured--single/);
+    expect(single).not.toMatch(/projects-connector/);
+    expect(html).not.toMatch(/projects-featured--single/);
+  });
+
   it('shows the other projects after the panel, in order', () => {
     const rest = blockOf(html, 'projects-rest', []);
 
