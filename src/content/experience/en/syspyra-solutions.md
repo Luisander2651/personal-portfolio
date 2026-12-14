@@ -1,6 +1,7 @@
 ---
 company: "Syspyra Solutions"
 position: "Webmaster (intern)"
+order: 1
 period: "May – August 2025"
 duration: "4 months"
 ---

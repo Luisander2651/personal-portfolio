@@ -44,9 +44,11 @@ export const projectSchema = z.object({
 export const experienceSchema = z.object({
   company: text,
   position: text,
+  order: position,
   /** Months and year of the role, as written in the CV. */
   period: text,
-  duration: text,
+  /** Omitted in an ongoing role. */
+  duration: text.optional(),
 });
 
 export const educationSchema = z.object({

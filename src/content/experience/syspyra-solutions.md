@@ -1,6 +1,7 @@
 ---
 company: "Syspyra Solutions"
 position: "Webmaster (practicante)"
+order: 1
 period: "mayo – agosto de 2025"
 duration: "4 meses"
 ---
