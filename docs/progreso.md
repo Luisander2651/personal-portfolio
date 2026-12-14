@@ -22,9 +22,9 @@ Formato:
 - **Pruebas:** 1204 pasan; tipos y build en verde. Lighthouse 100 en las cuatro categorías.
 - **Seguridad:** sin hallazgos en el código del cambio. Corregidos 33 de los 38 avisos de dependencias, incluidos los 12 altos; quedan 5 medios.
 
-**Sin probar:** vista previa y producción de Vercel.
+**Publicado:** PR #1 fusionado el 2026-12-14 y comprobado en producción.
 
-**Sigue:** push y PR, con permiso de Luisander.
+**Sigue:** spec 017 (URL oficial del sitio).
 
 ## 2026-12-14 — Adopción de odd y borrador del spec 016 (rama `chore/adopt-odd`)
 
