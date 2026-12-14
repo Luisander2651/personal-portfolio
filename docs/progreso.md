@@ -18,10 +18,10 @@ Formato:
 
 ## 2026-12-14 — Adopción de odd y borrador del spec 016 (rama `chore/adopt-odd`)
 
-- **Hecho:** perfil production, documentos base armados desde el código y las specs 001–015, decisiones 001 y 002, y borrador de `docs/specs/016-cv-update.md`.
+- **Hecho:** perfil production, documentos base armados desde el código y las specs 001–015, decisiones 001 y 002, y spec 016 aprobado con cambios (decisión 003).
 - **Pruebas:** 1082 pasan; tipos y build en verde. No se tocó código.
 - **Seguridad:** no se corrió la revisión completa (no hay código nuevo). `bun audit` da 38 avisos en dependencias que ya estaban; ver "Pendientes" en `docs/seguridad.md`.
 
 **Sin probar:** el flujo de odd en un cambio real; lo estrena el spec 016.
 
-**Sigue:** aprobar el spec 016 y atender los avisos de `bun audit`.
+**Sigue:** implementar el spec 016 (`spec/016-cv-update`) y atender los avisos de `bun audit`.

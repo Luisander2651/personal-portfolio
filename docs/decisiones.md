@@ -35,3 +35,14 @@ Decidió: Luisander.
 - **Alternativas descartadas:** publicar solo al subir una tag (exige cambiar Vercel y la CI).
 - **Qué cambia:** las revisiones previas a publicar se hacen antes de fusionar el PR (`docs/deploy.md`).
 - **Para quien no programa:** nada visible.
+
+## 003 — Contenido y cambios al diseño del spec 016 (2026-12-14)
+
+Decidió: Luisander.
+
+- **Qué se decidió:** el sitio se actualiza con el CV nuevo. DentissaApp se muestra como "Finalizado" y el Auth Microservice se retira por ahora; también salen telemetría y la API de eventos. Se conserva Desarrollo móvil. Los plugins ai-dd y odd van "En producción". El cliente de Digie no se nombra mientras P-01 siga abierta.
+- **Cambio al diseño:** badges "En producción" (tokens de "Finalizado") y "Título en trámite" (tokens de "En curso", sin halo); iconos de línea nuevos (nube, medidor y marca de verificación) para tecnologías sin logo en Simple Icons; bloque destacado de un solo proyecto a todo el ancho y sin conector.
+- **Por qué:** el sitio todavía presenta al autor como estudiante y no menciona su trabajo actual.
+- **Alternativas descartadas:** conservar los proyectos que el CV nuevo no trae; mostrar DentissaApp "En producción", como dice el documento.
+- **Qué cambia:** el spec 016 sustituye las reglas de las specs 004 a 008 que cita. Los documentos de diseño se actualizan al implementarlo.
+- **Para quien no programa:** el sitio muestra el trabajo, los proyectos y las tecnologías actuales.

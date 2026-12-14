@@ -1,10 +1,10 @@
 # Spec 016 — Actualización del CV
 
-- **Estado:** Borrador
+- **Estado:** Aprobado
 - **Tamaño:** L
 - **Rama:** `spec/016-cv-update`
 - **Depende de:** ninguno pendiente (parte de las specs 004 a 008 y 015, terminadas)
-- **Aprobado por:** —
+- **Aprobado por:** Luisander, 2026-12-14, con dos cambios: DentissaApp queda como Finalizado y el Auth Microservice se retira por ahora
 
 ## Objetivo
 
@@ -17,7 +17,7 @@ Que quien visite el sitio vea el perfil actual del autor: su trabajo en Digie, s
 - Constitución §4 (contenido en colecciones), §8 (datos veraces) y §9 (idioma).
 - Diseño: `designs/004` a `designs/008`. Sistema de diseño (2026-10-18): "Estados (semánticos)", "Badge de estado" e "Iconografía".
 
-**Reglas de specs terminadas que este spec sustituye:** 004 CA-1.2 y CA-2.1; 005 CA-1.2 a CA-1.5 (nombres, ítems y textos); 006 CA-1.3 y CA-2.1 (proyectos y estados); 007 CA-1.2 y CA-1.3 (duración y logros); 008 CA-1.2 y CA-1.3 (estado de la ingeniería). Lo demás de esas specs sigue igual.
+**Reglas de specs terminadas que este spec sustituye:** 004 CA-1.2 y CA-2.1; 005 CA-1.2 a CA-1.5 (nombres, ítems y textos); 006 CA-1.2, CA-1.3, CA-2.1 y CA-2.2 (proyectos, estados y bloque destacado); 007 CA-1.2 y CA-1.3 (duración y logros); 008 CA-1.2 y CA-1.3 (estado de la ingeniería). Lo demás de esas specs sigue igual.
 
 ## Arquitectura
 
@@ -31,6 +31,7 @@ Toca CV, Contenido, Lógica e Interfaz. Respeta A-1 a A-5; sin cambios a `arquit
 - Iconos de las tecnologías nuevas.
 - Dos estados nuevos: "En producción" y "Título en trámite".
 - Orden de las experiencias y duración opcional.
+- Bloque destacado de "Proyectos" con un solo proyecto.
 
 ## Fuera de alcance
 
@@ -78,15 +79,14 @@ Las categorías 7, 9 y 10 son texto:
 
 ### Proyectos
 
-Quedan 5. Salen "Real-Time Movement & Telemetry Tracking System" y "Automated Event-Driven Integration API". El documento pone Refacciones Tortilleras en segundo lugar; aquí va tercero porque los dos proyectos de DentissaApp forman el bloque destacado. El documento no trae una línea de stack: la de esta tabla sale de sus textos, más Java y Node.js, que ya estaban en el CV del sitio.
+Quedan 4. Salen "Real-Time Movement & Telemetry Tracking System", "Automated Event-Driven Integration API" y, por ahora, "DentissaApp — Auth Microservice", aunque el documento lo trae (decisión de Luisander al aprobar). DentissaApp queda sola en el bloque destacado y se muestra como "Finalizado", aunque el documento dice "in production". El documento no trae una línea de stack: la de esta tabla sale de sus textos, más Node.js, que ya estaba en el CV del sitio.
 
 | # | Proyecto | Estado | Destacado | Stack |
 | - | -------- | ------ | --------- | ----- |
-| 1 | DentissaApp — Dental Practice Management Platform | En producción | Sí | Laravel 12, PostgreSQL, Redis, Laravel Queues, Laravel Sanctum, Brevo, DigitalOcean, Cloudflare, Cloudflare R2, PHPUnit, Pest, GitHub Actions |
-| 2 | DentissaApp — Auth Microservice | En curso | Sí | Java, Spring Boot, PostgreSQL, Flyway, Docker, JUnit, GitHub Actions, Azure App Service |
-| 3 | Refacciones Tortilleras — AI Function-Calling Parts Catalog | En producción | No | Cloudflare Workers, Hono, React, Cloudflare D1, Drizzle ORM, zod, MCP, OAuth |
-| 4 | AI-Driven Development Plugins for Claude Code (ai-dd, odd) | En producción (P-02) | No | Claude Code |
-| 5 | Hardware Store Inventory Management API | Finalizado | No | Node.js, Express 5, PostgreSQL, JWT |
+| 1 | DentissaApp — Dental Practice Management Platform | Finalizado | Sí | Laravel 12, PostgreSQL, Redis, Laravel Queues, Laravel Sanctum, Brevo, DigitalOcean, Cloudflare, Cloudflare R2, PHPUnit, Pest, GitHub Actions |
+| 2 | Refacciones Tortilleras — AI Function-Calling Parts Catalog | En producción | No | Cloudflare Workers, Hono, React, Cloudflare D1, Drizzle ORM, zod, MCP, OAuth |
+| 3 | AI-Driven Development Plugins for Claude Code (ai-dd, odd) | En producción | No | Claude Code |
+| 4 | Hardware Store Inventory Management API | Finalizado | No | Node.js, Express 5, PostgreSQL, JWT |
 
 **1 · DentissaApp — Platform**
 
@@ -97,26 +97,19 @@ Quedan 5. Salen "Real-Time Movement & Telemetry Tracking System" y "Automated Ev
 - EN: Built async notifications with Redis-backed Laravel Queues: Brevo emails and automated WhatsApp messages via Twilio (later retired to comply with Meta's privacy requirements).
 - EN: Deployed the platform to production on DigitalOcean behind Cloudflare with HTTPS (Let's Encrypt), a UFW firewall and Cloudflare R2 storage; 200+ PHPUnit and Pest test files run in GitHub Actions.
 
-**2 · DentissaApp — Auth Microservice**
-
-- ES: Desacoplé del monolito un microservicio de autenticación, usuarios y roles con Spring Boot, PostgreSQL y Flyway, con módulos DDD y roles y permisos normalizados.
-- ES: Escribí pruebas con JUnit; GitHub Actions despliega su imagen Docker en Azure App Service.
-- EN: Decoupled an authentication, users and roles microservice from the monolith with Spring Boot, PostgreSQL and Flyway, using DDD modules and normalized roles and permissions.
-- EN: Wrote JUnit tests; GitHub Actions deploys its Docker image to Azure App Service.
-
-**3 · Refacciones Tortilleras**
+**2 · Refacciones Tortilleras**
 
 - ES: Desarrollé, para un negocio familiar de refacciones con precios desactualizados, un catálogo y un panel de administración en Cloudflare Workers (Hono, React, D1, Drizzle, zod) sin costo de infraestructura; 74 archivos de pruebas.
 - ES: Construí un servidor MCP remoto con OAuth: Claude busca refacciones aunque haya erratas y propone cambios de precio por lote, altas y bajas; el servidor hace los cálculos y nada cambia hasta que el administrador lo aprueba.
 - EN: Developed, for a family parts business with outdated prices, a catalog and admin panel on Cloudflare Workers (Hono, React, D1, Drizzle, zod) at zero infrastructure cost; 74 test files.
 - EN: Built a remote MCP server with OAuth: Claude searches parts despite typos and proposes batch price changes, new products and removals; the server does the math and nothing changes until the admin approves.
 
-**4 · Plugins para Claude Code**
+**3 · Plugins para Claude Code**
 
 - ES: Creé dos plugins de Claude Code que llevan a los agentes de IA de un spec aprobado al plan, la revisión y una publicación aprobada por una persona, con registro del costo en tokens; se usan a diario en Digie.
 - EN: Created two Claude Code plugins that take AI agents from an approved spec to plan, review and human-approved release, tracking token cost; used daily at Digie.
 
-**5 · Hardware Store Inventory Management API**
+**4 · Hardware Store Inventory Management API**
 
 - ES: Lideré un equipo de 3 desarrolladores con metodología XP/Ágil que entregó una API REST completamente funcional en 2 semanas.
 - ES: Diseñé el esquema de PostgreSQL y las capas en Express 5, con validación, rate limiting, roles y cookies JWT.
@@ -159,8 +152,9 @@ No aplica: el sitio no tiene API.
 
 ## Pantallas
 
-Sin composiciones, componentes ni animaciones nuevas, así que no hace falta `/design-spec`. Al aprobar se registra un **cambio al diseño** en `docs/decisiones.md`:
+Sin componentes ni animaciones nuevas, así que no hace falta `/design-spec`. Los **cambios al diseño** están en la decisión 003:
 
+- **Bloque destacado:** con un solo proyecto, su card ocupa todo el ancho del panel y no hay conector. Con dos, se ve como hasta ahora.
 - **Badge "En producción":** mismos tokens que "Finalizado". **Badge "Título en trámite":** mismos tokens que "En curso", sin halo.
 - **Iconos:** logo de Simple Icons para Hono, React, Astro, Tailwind CSS, Cloudflare D1 (SQLite), Drizzle ORM, Flyway, DigitalOcean, Cloudflare, Vercel, Laravel Sanctum (Laravel) y Vitest. Simple Icons 16.31.0 no incluye Azure, PHPUnit ni Pest: Azure App Service lleva una nube de línea, `rate limiting` un medidor, y PHPUnit y Pest una marca de verificación.
 
@@ -182,10 +176,10 @@ No aplica: no hay servidor. Los esquemas y las pruebas detienen el build o la CI
 ## Criterios de aceptación
 
 - **CA-1:** Dado `docs/cv.md` y `docs/cv.en.md`, cuando se ejecutan las pruebas, entonces tienen las mismas categorías, proyectos, experiencias, titulaciones e idiomas, con el mismo número de ítems y logros, y los textos de "Contenido".
-- **CA-2:** Dado `src/content/`, cuando se ejecutan las pruebas, entonces hay 10 categorías, 5 proyectos, 2 experiencias y 2 titulaciones por idioma, y cada entrada coincide con su CV.
+- **CA-2:** Dado `src/content/`, cuando se ejecutan las pruebas, entonces hay 10 categorías, 4 proyectos, 2 experiencias y 2 titulaciones por idioma, y cada entrada coincide con su CV.
 - **CA-3:** Dada la sección "Sobre mí", cuando se genera el sitio, entonces muestra el resumen y las dos listas nuevas, cada punto aparece en el resumen y la descripción de la página es ese resumen.
 - **CA-4:** Dada la sección "Tecnologías", cuando se genera el sitio en cada idioma, entonces sus 45 ítems con icono muestran un único SVG en línea con colores del sistema, y la categoría 5 se llama "Cloud y DevOps" / "Cloud and DevOps".
-- **CA-5:** Dada la sección "Proyectos", cuando se genera el sitio, entonces muestra los 5 proyectos en el orden y con el estado de la tabla, los dos de DentissaApp en el bloque destacado, y ya no aparecen los dos retirados.
+- **CA-5:** Dada la sección "Proyectos", cuando se genera el sitio, entonces muestra los 4 proyectos en el orden y con el estado de la tabla; DentissaApp va sola en el bloque destacado, a todo el ancho y sin conector, y ya no aparecen los tres retirados.
 - **CA-6:** Dada la sección "Experiencia", cuando se genera el sitio, entonces Digie va antes que Syspyra por su campo `order`, sin duración ni separador suelto, y Syspyra conserva su duración y muestra dos logros. Dos experiencias con el mismo `order` detienen el build.
 - **CA-7:** Dada la sección "Formación", cuando se genera el sitio, entonces la ingeniería muestra "Título en trámite" / "Degree pending" y el TSU "Finalizado" / "Completed".
 - **CA-8:** Dados los esquemas, cuando una entrada trae un estado desconocido o propio de otra colección, o una experiencia sin `order`, entonces la validación falla; una experiencia sin `duration` es válida.
@@ -202,7 +196,7 @@ No aplica: no hay servidor. Los esquemas y las pruebas detienen el build o la CI
 | CA-2 | `tests/content/entries.test.ts` |
 | CA-3 | `tests/content/entries.test.ts`, `tests/pages/` |
 | CA-4 | `tests/lib/tech-icons.test.ts`, `tests/components/tech-stack-section.test.ts` |
-| CA-5 | `tests/content/entries.test.ts`, `tests/components/projects-section.test.ts`, `tests/pages/` |
+| CA-5 | `tests/content/entries.test.ts`, `tests/components/projects-section.test.ts` y sus estilos, `tests/pages/` |
 | CA-6 | `tests/components/experience-section.test.ts` y una prueba nueva de orden en `tests/lib/` |
 | CA-7 | `tests/components/education-section.test.ts`, `tests/pages/` |
 | CA-8 | `tests/content/schemas.test.ts` |
@@ -217,8 +211,8 @@ Se llena al empezar a implementar, con el visto bueno de Luisander. Por riesgo a
 
 ## Preguntas abiertas que lo afectan
 
-- **P-01:** ¿se puede nombrar al cliente de Digie? Supuesto: no; se publica "el sistema POS de un cliente" y "el ERP de la empresa".
-- **P-02:** ¿qué estado llevan los plugins? Supuesto: "En producción", porque el documento dice que se usan a diario.
+- **P-01:** ¿se puede nombrar al cliente de Digie? Sigue abierta. Supuesto aprobado: no; se publica "el sistema POS de un cliente" y "el ERP de la empresa".
+- **P-02:** respondida en la decisión 003: los plugins van "En producción".
 
 ## Notas de implementación
 

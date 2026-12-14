@@ -10,9 +10,9 @@ Una pregunta que no bloquea ni afecta a ningún spec dice "—" y por qué sigue
 | #    | Pregunta | A quién | Bloquea | Afecta con supuesto | Supuesto mientras tanto |
 | ---- | -------- | ------- | ------- | ------------------- | ----------------------- |
 | P-01 | ¿Se puede publicar el nombre del cliente de Digie y el detalle de su ERP interno? | Luisander (y Digie) | — | 016 | No: "el sistema POS de un cliente" y "el ERP de la empresa" |
-| P-02 | ¿Qué estado llevan los plugins ai-dd y odd? El CV no lo dice | Luisander | — | 016 | "En producción": se usan a diario en Digie |
 
 ## Respondidas
 
 | #    | Pregunta | Respuesta | Decisión | Specs que se desbloquearon |
 | ---- | -------- | --------- | -------- | -------------------------- |
+| P-02 | ¿Qué estado llevan los plugins ai-dd y odd? | "En producción": se usan a diario en Digie | 003 | Ninguno bloqueado (afectaba a 016) |
