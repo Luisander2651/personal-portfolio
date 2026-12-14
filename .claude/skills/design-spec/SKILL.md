@@ -22,16 +22,18 @@ Lee completos:
 - [creative-direction.md](creative-direction.md) — dirección creativa fijada del proyecto.
 - [anti-cliches.md](anti-cliches.md) — lista de clichés prohibidos.
 - `designs/000-design-system/design.md` si existe.
-- La spec objetivo `specs/NNN-slug/spec.md` y su `designs/NNN-slug/design.md` si existe.
+- La spec objetivo `docs/specs/NNN-slug.md` (016 en adelante) o `specs/NNN-slug/spec.md`
+  (001–015, historial) y su `designs/NNN-slug/design.md` si existe.
 
 ## 2. Determinar el modo
 
 1. **Sistema** — si `$ARGUMENTS` es `system` **o** no existe
    `designs/000-design-system/design.md`. Si el usuario pidió una spec pero no hay sistema,
    explícalo y diseña primero el sistema: ninguna spec se diseña sin sistema aprobado.
-2. **Spec** — si `$ARGUMENTS` es un id o carpeta de `specs/`.
-   - La spec debe estar en `active` o `draft`. Si está en `done`, pide confirmación.
-   - Si no existe la spec, detente y sugiere ejecutar `/spec`.
+2. **Spec** — si `$ARGUMENTS` es el id de una spec de `docs/specs/` o de `specs/`.
+   - La spec debe estar en Borrador, Aprobado o En progreso. Si está en Terminado (o `done`),
+     pide confirmación.
+   - Si no existe la spec, detente y sugiere ejecutar `/odd:cambio`.
 3. **Refinar** — si ya existe `designs/NNN-slug/design.md`: pregunta si se regenera el
    canvas desde cero (nuevo `/design`) o solo se actualiza la documentación. Los ajustes
    finos del canvas se hacen en el propio Artifact publicado, no relanzando `/design`.
@@ -90,9 +92,11 @@ duración y easing (usando tokens del sistema), estados inicial y final, impleme
 (`CSS` | `View Transitions` | `Motion`), justificación si usa Motion, y **versión
 `prefers-reduced-motion`** equivalente y cuidada.
 
-En modo spec, actualiza la sección **Diseño** de `specs/NNN-slug/spec.md` con el enlace
+En modo spec, actualiza las secciones **Referencias** y **Pantallas** (en un mini-spec, la línea
+**Diseño**) de `docs/specs/NNN-slug.md` con el enlace
 al canvas y a `designs/NNN-slug/design.md` (invocar `/design-spec` sobre la spec cuenta
-como petición explícita para esta modificación) y añade la entrada en su registro de decisiones.
+como petición explícita para esta modificación). Lo que se aparte del diseño aprobado se registra
+en `docs/decisiones.md` como "cambio al diseño".
 
 ## 7. Checklist de calidad
 
@@ -114,4 +118,4 @@ como petición explícita para esta modificación) y añade la entrada en su reg
 Muestra un resumen (dirección elegida, enlace al canvas, pantallas, animaciones y su
 coste, resultado del checklist) y pide aprobación explícita con `AskUserQuestion`
 antes de escribir `design.md` y modificar la spec. Tras aprobar, sugiere el siguiente
-paso: `/plan-spec NNN`.
+paso: `/odd:spec NNN`.

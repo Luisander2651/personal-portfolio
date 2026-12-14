@@ -1,0 +1,27 @@
+# Progreso
+
+Al terminar cada sesión de trabajo se anota aquí qué se hizo y qué sigue. Lo más reciente va arriba. Los cambios XS van en una sola línea. Lo anterior a odd está en `docs/workflow.md` y en `plans/`.
+
+Formato:
+
+```markdown
+## AAAA-MM-DD — Qué se hizo (rama `…`)
+
+- **Hecho:** …
+- **Pruebas:** cuántas pasan; tipos y build.
+- **Seguridad:** resultado de `/odd:seguridad`, o por qué no se corrió.
+
+**Sin probar:** …
+
+**Sigue:** …
+```
+
+## 2026-12-14 — Adopción de odd y borrador del spec 016 (rama `chore/adopt-odd`)
+
+- **Hecho:** perfil production, documentos base armados desde el código y las specs 001–015, decisiones 001 y 002, y borrador de `docs/specs/016-cv-update.md`.
+- **Pruebas:** 1082 pasan; tipos y build en verde. No se tocó código.
+- **Seguridad:** no se corrió la revisión completa (no hay código nuevo). `bun audit` da 38 avisos en dependencias que ya estaban; ver "Pendientes" en `docs/seguridad.md`.
+
+**Sin probar:** el flujo de odd en un cambio real; lo estrena el spec 016.
+
+**Sigue:** aprobar el spec 016 y atender los avisos de `bun audit`.

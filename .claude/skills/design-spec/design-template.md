@@ -1,7 +1,7 @@
 ---
 id: NNN
 title: <Título de la spec>
-spec: specs/NNN-slug/spec.md
+spec: docs/specs/NNN-slug.md
 status: approved
 canvas: <URL del Artifact de /design>
 created: YYYY-MM-DD

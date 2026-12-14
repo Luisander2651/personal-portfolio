@@ -1,5 +1,11 @@
 # Flujo de trabajo — personal-website
 
+> **Historial.** Este documento describe cómo se construyeron las specs 001–015. Desde el
+> 2026-12-14 se trabaja con el plugin odd (decisión 001): el flujo está en `AGENTS.md` y
+> `.claude/odd.md`, y las specs pendientes, en `docs/specs/LEEME.md`. Las skills `/spec`,
+> `/plan-spec` e `/implement` ya no existen. Siguen vigentes las "Reglas del roadmap", salvo la
+> de una sola spec `active` a la vez.
+
 Cómo se construye el portafolio con las skills del proyecto: de una idea a una
 especificación cerrada, un diseño aprobado, un plan de tareas pequeñas y el código.
 

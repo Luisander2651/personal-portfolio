@@ -6,9 +6,10 @@ Principios innegociables. Toda spec, plan y tarea debe cumplirlos.
    gestor de paquetes y runtime (prohibido npm, yarn o pnpm). Cada dependencia
    nueva debe estar justificada en la spec activa. Dependencias de desarrollo
    base: Vitest. Única librería de animación permitida: Motion (`motion`).
-2. **La spec manda**: todas las especificaciones se crean y viven dentro de
-   `specs/`; no se admiten specs en otra ubicación. Ningún comportamiento,
-   sección o contenido se implementa si no está en la spec activa de `specs/`.
+2. **La spec manda**: las especificaciones nuevas se crean y viven dentro de
+   `docs/specs/`; no se admiten en otra ubicación. Las specs 001–015 se conservan
+   en `specs/` como historial. Ningún comportamiento, sección o contenido se
+   implementa si no está en una spec aprobada.
    Si falta una decisión, se detiene el trabajo y se pregunta.
 3. **Estático y cero JS por defecto**: el sitio se genera como estático
    (`output: 'static'`). Los componentes son `.astro`. Solo se permiten islas
