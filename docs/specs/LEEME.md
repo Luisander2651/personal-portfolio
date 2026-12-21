@@ -63,7 +63,7 @@ Viven en `specs/`, con su plan en `plans/`. No se editan.
 | Spec | Nombre | Tamaño | Estado | Depende de | Preguntas | Notas |
 | ---- | ------ | ------ | ------ | ---------- | --------- | ----- |
 | [016](016-cv-update.md) | Actualización del CV | L | Terminado | — | P-01 | Absorbe el pendiente `skills-update`. Completa la prueba del flujo principal en español |
-| 017 | URL oficial del sitio | M | Por redactar | — | — | Unificar la URL oficial con la del CV (`personal-portfolio-sander18.vercel.app`). Toca riesgo alto (SEO): `site`, pruebas, `deployment.md` y specs 012 y 014 como referencia |
+| [017](017-official-url.md) | URL oficial del sitio | M | En progreso | — | — | Unificar la URL oficial con la del CV (`personal-portfolio-sander18.vercel.app`). Toca riesgo alto (SEO): `site`, pruebas, `deployment.md` y specs 012 y 014 como referencia |
 
 ### Fase 3 — Rediseño "Backend en vivo" (decisión 005)
 

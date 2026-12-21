@@ -96,3 +96,13 @@ Decidió: Luisander.
 - **Alternativas descartadas:** solo la foto; ni foto ni videos.
 - **Qué cambia:** amplía los datos personales publicados (S-04) y lo que se muestra de terceros (S-06); los specs 019 y 020 lo citan en su sección "Seguridad". La foto se sirve con `astro:assets`.
 - **Para quien no programa:** el sitio mostrará la foto del autor y videos de dos proyectos.
+
+## 009 — URL oficial del sitio (2026-12-21)
+
+Decidió: Luisander.
+
+- **Qué se decidió:** la URL oficial es `https://personal-portfolio-sander18.vercel.app`, la que trae el CV. La anterior, `https://personal-portfolio-lemon-three-51.vercel.app`, redirige con 308 a la misma ruta en la nueva (`vercel.json`).
+- **Por qué:** el CV y el sitio daban URLs distintas, y la canónica apuntaba a la que no está en el CV.
+- **Alternativas descartadas:** dejar las dos URLs sirviendo el sitio y cambiar solo la canónica (los enlaces viejos no se consolidan); un dominio propio (fuera de alcance por ahora).
+- **Qué cambia:** sustituye la URL que fijaban las specs 012, 014 y 015 (spec 017), y la regla de "`vercel.json` sin redirecciones" de la spec 014 (CA-2.3) y la 015 (CA-6.2): se permite solo la redirección del host anterior; las reescrituras y las redirecciones por idioma siguen prohibidas. Cambian `astro.config.mjs`, `vercel.json`, `docs/deployment.md` y el perfil. Rompe la compatibilidad: sube la versión MENOR en `0.x`.
+- **Para quien no programa:** el sitio vive en la dirección del CV; los enlaces viejos siguen llevando a él.

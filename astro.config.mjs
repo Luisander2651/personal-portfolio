@@ -2,8 +2,8 @@
 import { defineConfig, fontProviders } from 'astro/config';
 
 export default defineConfig({
-  // Public URL (specs/012-seo-metadata): canonical, sitemap, robots.txt and Open Graph derive from it.
-  site: 'https://personal-portfolio-lemon-three-51.vercel.app',
+  // Public URL (docs/specs/017-official-url.md, replaces specs/012-seo-metadata): canonical, sitemap, robots.txt and Open Graph derive from it.
+  site: 'https://personal-portfolio-sander18.vercel.app',
   output: 'static',
   // Self-hosted design system fonts (designs/000-design-system/design.md, "Carga de fuentes").
   fonts: [

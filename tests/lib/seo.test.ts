@@ -21,7 +21,7 @@ const [enProfileModule] = Object.values(
 );
 const enProfile = enProfileModule!.frontmatter;
 
-const SITE = 'https://personal-portfolio-lemon-three-51.vercel.app';
+const SITE = 'https://personal-portfolio-sander18.vercel.app';
 const HOME = `${SITE}/`;
 const HOME_EN = `${SITE}/en/`;
 

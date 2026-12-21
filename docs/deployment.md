@@ -10,7 +10,8 @@ Dónde vive el sitio, cómo se publica y qué comprobar después. Referencia:
 | Hosting | Vercel (despliegue automático desde GitHub) |
 | Repositorio | `github.com/Luisander2651/personal-portfolio` |
 | Rama de producción | `main` |
-| URL de producción | https://personal-portfolio-lemon-three-51.vercel.app |
+| URL de producción | https://personal-portfolio-sander18.vercel.app (spec 017) |
+| URL anterior | https://personal-portfolio-lemon-three-51.vercel.app: redirige con 308 a la misma ruta en la de producción (`vercel.json`, decisión 009) |
 | Comando de build | `bun run build` (`astro check && astro build`) |
 | Salida | `dist/` |
 | Cabeceras | `vercel.json` |
@@ -73,10 +74,12 @@ Después de cada despliegue a producción, sobre la URL de producción:
 ## Si algún día cambia la URL
 
 La URL de producción está incrustada en los metadatos del sitio. Cambiarla (dominio propio
-o proyecto nuevo en Vercel) exige refinar la **spec 012** (`specs/012-seo-metadata`) y
-actualizar con ella:
+o proyecto nuevo en Vercel) exige un spec nuevo, como el **spec 017**
+(`docs/specs/017-official-url.md`), que la cambió por última vez sobre lo que fijaba la spec 012, y actualizar con él:
 
 - `site` en `astro.config.mjs`, de donde salen la canónica, el sitemap, `robots.txt` y
   `og:url`;
 - la URL de producción de esta guía y de `specs/014-deployment`;
-- los tests que la comprueban (`tests/project/deployment-docs.test.ts`, `tests/lib/seo.test.ts`).
+- los tests que la comprueban (`tests/project/deployment-docs.test.ts`, `tests/lib/seo.test.ts`,
+  `tests/pages/official-url.test.ts`, `tests/project/vercel-redirect.test.ts`);
+- la redirección de la URL anterior en `vercel.json`.

@@ -119,4 +119,5 @@ Lista de lo que hay que cuidar en personal-website y cómo se revisa. La usan:
 | Hallazgo | Gravedad | Amenaza | Dónde se corrige |
 | -------- | -------- | ------- | ---------------- |
 | `bun audit` (2026-12-14): 5 avisos medios en herramientas de desarrollo y build: `@vitest/mocker` 5.0.0 (2) y `css-what` 7.0.0 (3). Los otros 33, incluidos los 12 altos, se corrigieron en `spec/016-cv-update` | Media | S-08 | `@vitest/mocker`: al actualizar Vitest a 5.0.3 o posterior. `css-what`: cuando `svgo` y `css-select` admitan la 8.1.0 |
+| `bun audit` (2026-12-21): aviso medio nuevo en `semver` 7.8.5 (ReDoS al leer rangos), dependencia del build; no llega al visitante | Media | S-08 | Al actualizar las dependencias que lo traen a `semver` 7.8.6 o posterior |
 | La CI no corre un escáner de dependencias ni hay actualizaciones automáticas (E-01) | Media | S-08 | Propuesta: spec de CI de seguridad |

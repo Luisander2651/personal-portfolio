@@ -34,6 +34,7 @@ describe('hosting configuration', () => {
   });
 
   it('changes none of the routes verified by the specs 012 and 013', () => {
-    expect(Object.keys(config)).toEqual(['headers']);
+    // Only the redirect of the old production host is allowed (docs/specs/017-official-url.md, CA-4).
+    expect(Object.keys(config).sort()).toEqual(['headers', 'redirects']);
   });
 });

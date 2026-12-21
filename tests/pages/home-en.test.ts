@@ -205,7 +205,9 @@ describe('without new packages or routing rules (CA-6.2)', () => {
     expect(Object.keys(packageJson.devDependencies).sort()).toEqual(['@astrojs/check', 'typescript', 'vitest']);
   });
 
-  it('keeps vercel.json without redirects or rewrites', () => {
-    expect(Object.keys(vercelJson)).toEqual(['headers']);
+  it('keeps vercel.json without rewrites or language redirects', () => {
+    // The only redirect is the old production host (docs/specs/017-official-url.md, CA-4).
+    expect(Object.keys(vercelJson).sort()).toEqual(['headers', 'redirects']);
+    expect(vercelJson.redirects.map((redirect) => redirect.has.map((condition) => condition.type))).toEqual([['host']]);
   });
 });
