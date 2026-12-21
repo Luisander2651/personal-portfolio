@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Base title="404 · Ruta no encontrada" description="La ruta que buscas no existe.">
+  <main class="wrap nf">
+    <p class="code" aria-hidden="true">404</p>
+    <div class="req">
+      <p class="line"><b>GET</b> <span data-path>/ruta</span> <em>404 Not Found</em></p>
+      <pre>{`{
+  "error": "Not Found",
+  "mensaje": "La ruta que buscas no existe o se ha movido.",
+  "prueba": ["/", "/#proyectos", "/cv"]
+}`}</pre>
+    </div>
+    <h1>Página no encontrada</h1>
+    <div class="actions">
+      <a class="btn btn-primary" href="/"><Icon name="home" />Volver al inicio</a>
+      <button class="btn" type="button" data-open-palette><Icon name="search" />Buscar una sección</button>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .nf {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    min-height: calc(100vh - 160px);
+    padding-block: 64px;
+    text-align: center;
+  }
+
+  .code {
+    font-size: clamp(120px, 20vw, 220px);
+    line-height: 0.9;
+    font-weight: 800;
+    letter-spacing: -0.06em;
+    color: var(--paper);
+    text-shadow: 0 0 80px rgb(255 181 71 / 0.35);
+  }
+
+  .req {
+    width: min(520px, 100%);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--panel);
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 13px;
+  }
+
+  .line {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+    color: var(--paper);
+    overflow-wrap: anywhere;
+  }
+
+  .line b {
+    color: var(--live);
+    font-weight: 500;
+  }
+
+  .line em {
+    float: right;
+    font-style: normal;
+    color: #ff8a7a;
+  }
+
+  pre {
+    margin: 0;
+    padding: 14px 16px 18px;
+    color: var(--fog);
+    font: inherit;
+    line-height: 1.7;
+    white-space: pre-wrap;
+  }
+
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+</style>
+
+<script>
+  const el = document.querySelector('[data-path]');
+  if (el) el.textContent = decodeURIComponent(location.pathname);
+</script>

@@ -1,0 +1,270 @@
+---
+import { profile, sections } from '../data/profile';
+
+type Item = { label: string; hint: string; group: string; href?: string; action?: string; external?: boolean };
+
+const items: Item[] = [
+  { label: 'Inicio', hint: '/', group: 'Ir a', href: '/' },
+  ...sections.map((s) => ({ label: s.label, hint: `/#${s.id}`, group: 'Ir a', href: `/#${s.id}` })),
+  { label: 'Caso de estudio: DentissaApp', hint: '/proyectos/dentissaapp', group: 'Proyectos', href: '/proyectos/dentissaapp/' },
+  { label: 'Caso de estudio: Refacciones Tortilleras', hint: '/proyectos/refacciones', group: 'Proyectos', href: '/proyectos/refacciones/' },
+  { label: 'Ver CV', hint: '/cv', group: 'Acciones', href: '/cv/' },
+  { label: 'Copiar correo', hint: profile.email, group: 'Acciones', action: 'copy-email' },
+  { label: 'Abrir GitHub', hint: 'github.com/Luisander2651', group: 'Acciones', href: profile.github, external: true },
+  { label: 'Abrir LinkedIn', hint: 'linkedin.com', group: 'Acciones', href: profile.linkedin, external: true },
+];
+---
+
+<dialog class="palette" aria-label="Buscar y navegar" data-palette>
+  <form method="dialog" class="box">
+    <label class="visually-hidden" for="palette-input">Buscar una sección o acción</label>
+    <div class="field">
+      <span aria-hidden="true">›</span>
+      <input id="palette-input" type="text" autocomplete="off" placeholder="Busca una sección o acción" data-palette-input />
+      <kbd>Esc</kbd>
+    </div>
+    <ul role="listbox" aria-label="Resultados" data-palette-list>
+      {
+        items.map((item, i) => (
+          <li role="option" aria-selected={i === 0 ? 'true' : 'false'} data-label={item.label.toLowerCase()} data-hint={item.hint.toLowerCase()}>
+            {item.href ? (
+              <a href={item.href} rel={item.external ? 'noopener' : undefined} target={item.external ? '_blank' : undefined} tabindex="-1">
+                <span class="group">{item.group}</span>
+                <span class="label">{item.label}</span>
+                <span class="hint">{item.hint}</span>
+              </a>
+            ) : (
+              <button type="button" data-action={item.action} data-email={profile.email} tabindex="-1">
+                <span class="group">{item.group}</span>
+                <span class="label">{item.label}</span>
+                <span class="hint">{item.hint}</span>
+              </button>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+    <p class="empty" hidden data-palette-empty>Sin resultados. Prueba con “proyectos” o “correo”.</p>
+  </form>
+</dialog>
+
+<style>
+  .palette {
+    width: min(640px, calc(100vw - 32px));
+    max-height: min(560px, calc(100vh - 120px));
+    margin: 12vh auto auto;
+    padding: 0;
+    border: 1px solid var(--line-2);
+    border-radius: 18px;
+    background: var(--panel);
+    color: var(--paper);
+    box-shadow: 0 40px 120px -30px rgb(0 0 0 / 0.9), 0 0 0 1px rgb(255 181 71 / 0.06);
+  }
+
+  .palette::backdrop {
+    background: rgb(5 8 15 / 0.65);
+    backdrop-filter: blur(3px);
+  }
+
+  .palette[open] {
+    animation: pop 0.22s var(--ease);
+  }
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+  }
+
+  .field {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 18px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .field span {
+    color: var(--lamp);
+    font-size: 22px;
+  }
+
+  input {
+    flex: 1;
+    min-height: 60px;
+    border: 0;
+    background: transparent;
+    color: var(--paper);
+    font: inherit;
+    font-size: 18px;
+    outline: none;
+  }
+
+  input::placeholder {
+    color: var(--dim);
+  }
+
+  .field kbd {
+    font-size: 12px;
+    color: var(--dim);
+  }
+
+  ul {
+    max-height: 420px;
+    margin: 0;
+    padding: 8px;
+    overflow-y: auto;
+    list-style: none;
+  }
+
+  li a,
+  li button {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--paper);
+    font-size: 16px;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  li[aria-selected='true'] a,
+  li[aria-selected='true'] button {
+    background: var(--panel-2);
+    box-shadow: inset 2px 0 0 var(--lamp);
+  }
+
+  .group {
+    font-size: 13px;
+    color: var(--dim);
+  }
+
+  .hint {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--dim);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 220px;
+  }
+
+  .empty {
+    padding: 24px;
+    color: var(--fog);
+  }
+
+  @media (max-width: 560px) {
+    li a,
+    li button {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      padding: 8px 12px;
+    }
+
+    .group,
+    .hint {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { copyEmail } from '../scripts/toast';
+
+  const dialog = document.querySelector<HTMLDialogElement>('[data-palette]');
+  const input = document.querySelector<HTMLInputElement>('[data-palette-input]');
+  const list = document.querySelector<HTMLUListElement>('[data-palette-list]');
+  const empty = document.querySelector<HTMLElement>('[data-palette-empty]');
+
+  if (dialog && input && list && empty) {
+    const options = [...list.querySelectorAll<HTMLLIElement>('li')];
+    const visibleOptions = () => options.filter((o) => !o.hidden);
+
+    const select = (target: HTMLLIElement | undefined) => {
+      for (const o of options) o.setAttribute('aria-selected', String(o === target));
+      target?.scrollIntoView({ block: 'nearest' });
+    };
+
+    const open = () => {
+      if (dialog.open) return;
+      input.value = '';
+      filter();
+      dialog.showModal();
+      input.focus();
+    };
+
+    const filter = () => {
+      const q = input.value.trim().toLowerCase();
+      for (const o of options) o.hidden = q !== '' && !`${o.dataset.label} ${o.dataset.hint}`.includes(q);
+      const shown = visibleOptions();
+      empty.hidden = shown.length > 0;
+      select(shown[0]);
+    };
+
+    const run = (option: HTMLLIElement | undefined) => {
+      if (!option) return;
+      const action = option.querySelector<HTMLButtonElement>('button[data-action]');
+      dialog.close();
+      if (action?.dataset.action === 'copy-email') {
+        void copyEmail(action.dataset.email ?? '');
+        return;
+      }
+      option.querySelector('a')?.click();
+    };
+
+    input.addEventListener('input', filter);
+    input.addEventListener('keydown', (event) => {
+      const shown = visibleOptions();
+      const current = shown.findIndex((o) => o.getAttribute('aria-selected') === 'true');
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        const step = event.key === 'ArrowDown' ? 1 : -1;
+        select(shown[(current + step + shown.length) % shown.length]);
+      } else if (event.key === 'Enter') {
+        event.preventDefault();
+        run(shown[current]);
+      }
+    });
+
+    list.addEventListener('click', (event) => {
+      const option = (event.target as HTMLElement).closest('li');
+      if (!option) return;
+      const isButton = option.querySelector('button[data-action]');
+      if (isButton) {
+        event.preventDefault();
+        run(option);
+      } else {
+        dialog.close();
+      }
+    });
+
+    list.addEventListener('pointermove', (event) => {
+      const option = (event.target as HTMLElement).closest('li');
+      if (option && option.getAttribute('aria-selected') !== 'true') select(option);
+    });
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        if (dialog.open) dialog.close();
+        else open();
+      }
+    });
+
+    for (const trigger of document.querySelectorAll('[data-open-palette]')) trigger.addEventListener('click', open);
+  }
+</script>

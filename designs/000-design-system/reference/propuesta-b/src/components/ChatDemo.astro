@@ -1,0 +1,389 @@
+---
+/*
+ * Demo de Refacciones Tortilleras: el administrador pide un cambio, Claude usa las
+ * herramientas del servidor MCP y propone precios; nada cambia hasta que se aprueba.
+ * Se reproduce al entrar en pantalla. Productos y precios son de ejemplo.
+ */
+import Icon from './Icon.astro';
+
+const rows = [
+  { name: 'Cuchilla de molino 20 cm', before: 480, after: 518 },
+  { name: 'Cuchilla de molino 25 cm', before: 560, after: 605 },
+  { name: 'Juego de cuchillas, molino doble', before: 1250, after: 1350 },
+];
+const money = (n: number) => `$${n.toLocaleString('es-MX')}`;
+---
+
+<div class="chat" data-chat>
+  <div class="head">
+    <span class="title">Panel de administración</span>
+    <span class="note">Productos y precios de ejemplo</span>
+  </div>
+
+  <div class="log" aria-live="polite">
+    <div class="msg me" data-step="1">
+      <span class="who">Administrador</span>
+      <p class="bubble" data-type="Sube 8% las cuchiyas de molino"></p>
+    </div>
+
+    <div class="msg" data-step="2">
+      <span class="who">Claude, vía MCP</span>
+      <div class="tools">
+        <p class="tool" data-step="2"><span>buscar_refaccion</span>("cuchiyas molino") <em>3 coincidencias</em></p>
+        <p class="tool" data-step="3"><span>proponer_cambio_precio</span>(+8%, 3 refacciones) <em>propuesta creada</em></p>
+      </div>
+      <div class="bubble answer" data-step="4">
+        <p>Encontré 3 refacciones para “cuchillas de molino”. Propongo estos precios; nada cambia hasta que los apruebes.</p>
+        <table>
+          <caption class="visually-hidden">Cambios de precio propuestos</caption>
+          <thead>
+            <tr><th scope="col">Refacción</th><th scope="col">Actual</th><th scope="col">Propuesto</th></tr>
+          </thead>
+          <tbody>
+            {
+              rows.map((r) => (
+                <tr>
+                  <th scope="row">{r.name}</th>
+                  <td class="old">{money(r.before)}</td>
+                  <td class="new">{money(r.after)}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="result" data-result hidden></p>
+  </div>
+
+  <div class="actions" data-step="4">
+    <button type="button" class="btn-sm" data-replay><Icon name="replay" size={16} />Repetir</button>
+    <span class="spacer"></span>
+    <button type="button" class="btn-sm" data-reject><Icon name="x" size={16} />Rechazar</button>
+    <button type="button" class="btn-sm approve" data-approve><Icon name="check" size={16} />Aprobar 3 cambios</button>
+  </div>
+</div>
+
+<style>
+  .chat {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+    box-shadow: 0 40px 100px -50px rgb(0 0 0 / 0.9);
+  }
+
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .title {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .note {
+    font-size: 13px;
+    color: var(--dim);
+  }
+
+  .log {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-height: 420px;
+  }
+
+  .msg {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .msg.me {
+    align-items: flex-end;
+  }
+
+  .who {
+    font-size: 13px;
+    color: var(--dim);
+  }
+
+  .bubble {
+    max-width: 92%;
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .me .bubble {
+    min-height: 46px;
+    border-color: transparent;
+    background: var(--panel-2);
+  }
+
+  .tools {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .tool {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--fog);
+  }
+
+  .tool span {
+    color: var(--key);
+  }
+
+  .tool em {
+    margin-left: 8px;
+    font-style: normal;
+    color: var(--live);
+  }
+
+  table {
+    width: 100%;
+    margin-top: 12px;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  th,
+  td {
+    padding: 8px 0;
+    border-top: 1px solid var(--line);
+    text-align: left;
+    font-weight: 400;
+  }
+
+  thead th {
+    border-top: 0;
+    font-size: 12px;
+    color: var(--dim);
+  }
+
+  td {
+    font-family: var(--mono);
+    text-align: right;
+    padding-left: 16px;
+    white-space: nowrap;
+  }
+
+  thead th:not(:first-child) {
+    text-align: right;
+  }
+
+  .old {
+    color: var(--dim);
+    text-decoration: line-through;
+  }
+
+  .new {
+    color: var(--lamp);
+    transition: color 0.4s;
+  }
+
+  .chat[data-done='approved'] .new {
+    color: var(--live);
+  }
+
+  .chat[data-done='approved'] .old {
+    text-decoration: none;
+    opacity: 0.4;
+  }
+
+  .chat[data-done='rejected'] .new {
+    color: var(--dim);
+    text-decoration: line-through;
+  }
+
+  .result {
+    align-self: center;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 14px;
+    color: var(--fog);
+  }
+
+  .chat[data-done='approved'] .result {
+    border-color: rgb(61 220 151 / 0.4);
+    color: var(--live);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .spacer {
+    flex: 1;
+  }
+
+  .btn-sm {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--fog);
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  .btn-sm:hover:not(:disabled) {
+    color: var(--paper);
+    border-color: var(--line-2);
+  }
+
+  .btn-sm:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  .approve {
+    border-color: var(--live);
+    background: var(--live);
+    color: #04140c;
+    font-weight: 600;
+  }
+
+  .approve:hover:not(:disabled) {
+    color: #04140c;
+    background: #6be8b2;
+  }
+
+  /* Pasos: ocultos hasta que la demo los muestra. */
+  .chat [data-step] {
+    transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
+  }
+
+  .chat:not([data-shown]) [data-step],
+  .chat [data-step][data-hidden] {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  .typing::after {
+    content: '';
+    display: inline-block;
+    width: 7px;
+    height: 15px;
+    margin-left: 2px;
+    vertical-align: -2px;
+    background: var(--lamp);
+    animation: blink 1s steps(2) infinite;
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  import { prefersReducedMotion, toast } from '../scripts/toast';
+
+  for (const chat of document.querySelectorAll<HTMLElement>('[data-chat]')) {
+    const steps = [...chat.querySelectorAll<HTMLElement>('[data-step]')];
+    const typed = chat.querySelector<HTMLElement>('[data-type]');
+    const result = chat.querySelector<HTMLElement>('[data-result]');
+    const approve = chat.querySelector<HTMLButtonElement>('[data-approve]');
+    const reject = chat.querySelector<HTMLButtonElement>('[data-reject]');
+    const replay = chat.querySelector<HTMLButtonElement>('[data-replay]');
+    const text = typed?.dataset.type ?? '';
+    let run = 0;
+    const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+    const setStep = (n: number) => {
+      for (const s of steps) {
+        if (Number(s.dataset.step) <= n) s.removeAttribute('data-hidden');
+        else s.setAttribute('data-hidden', '');
+      }
+    };
+
+    const reset = () => {
+      chat.removeAttribute('data-done');
+      if (result) result.hidden = true;
+      if (approve) approve.disabled = false;
+      if (reject) reject.disabled = false;
+    };
+
+    async function play() {
+      const id = ++run;
+      reset();
+      chat.setAttribute('data-shown', '');
+      if (prefersReducedMotion()) {
+        if (typed) typed.textContent = text;
+        setStep(4);
+        return;
+      }
+      setStep(1);
+      if (typed) {
+        typed.textContent = '';
+        typed.classList.add('typing');
+        for (let i = 1; i <= text.length; i++) {
+          if (id !== run) return;
+          typed.textContent = text.slice(0, i);
+          await sleep(38);
+        }
+        typed.classList.remove('typing');
+      }
+      for (const [n, wait] of [
+        [2, 600],
+        [3, 900],
+        [4, 900],
+      ] as const) {
+        await sleep(wait);
+        if (id !== run) return;
+        setStep(n);
+      }
+    }
+
+    const finish = (kind: 'approved' | 'rejected') => {
+      chat.setAttribute('data-done', kind);
+      if (approve) approve.disabled = true;
+      if (reject) reject.disabled = true;
+      if (result) {
+        result.hidden = false;
+        result.textContent = kind === 'approved' ? 'Aprobado: 3 precios actualizados' : 'Propuesta descartada: ningún precio cambió';
+      }
+      toast(kind === 'approved' ? 'Cambios aprobados' : 'Propuesta descartada');
+    };
+
+    approve?.addEventListener('click', () => finish('approved'));
+    reject?.addEventListener('click', () => finish('rejected'));
+    replay?.addEventListener('click', () => void play());
+
+    const chatObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        chatObserver.disconnect();
+        void play();
+      },
+      { threshold: 0.4 },
+    );
+    chatObserver.observe(chat);
+  }
+</script>

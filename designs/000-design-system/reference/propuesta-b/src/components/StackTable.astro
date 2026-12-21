@@ -1,0 +1,208 @@
+---
+import { alsoWith, usage, usageColumns, usageSlugs } from '../data/profile';
+---
+
+<div class="stack-grid">
+  <div class="table-box">
+    <table class="usage" data-usage>
+      <caption class="visually-hidden">Tecnologías y los proyectos donde las usé</caption>
+      <thead>
+        <tr>
+          <th scope="col">Tecnología</th>
+          {usageColumns.map((c, i) => <th scope="col" data-col={i}><a href={`#p-${usageSlugs[i]}`}>{c}</a></th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          usage.map(([tech, used]) => (
+            <tr tabindex="0">
+              <th scope="row">{tech}</th>
+              {used.map((u, i) => (
+                <td data-col={i}>
+                  {u ? <span class="yes" role="img" aria-label="Sí" /> : <span class="no" role="img" aria-label="No" />}
+                </td>
+              ))}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <div class="also">
+    <h3>También trabajo con</h3>
+    {
+      alsoWith.map(([k, v]) => (
+        <p>
+          <b>{k}.</b> {v}
+        </p>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .stack-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px 64px;
+  }
+
+  .table-box {
+    flex: 7 1 560px;
+    min-width: 0;
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 16px;
+  }
+
+  th,
+  td {
+    padding: 13px 12px;
+    border-bottom: 1px solid var(--line);
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  thead th {
+    padding-top: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--dim);
+    text-align: center;
+  }
+
+  thead th:first-child,
+  tbody th {
+    text-align: left;
+  }
+
+  thead a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  thead a:hover {
+    color: var(--paper);
+  }
+
+  tbody th {
+    font-weight: 500;
+  }
+
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  td {
+    text-align: center;
+  }
+
+  tbody tr {
+    outline: none;
+  }
+
+  .yes {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    background: var(--lamp);
+    box-shadow: 0 0 12px rgb(255 181 71 / 0.5);
+    transition: transform 0.25s var(--ease);
+  }
+
+  .no {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--line);
+  }
+
+  /* Resaltado de fila y columna (lo aplica el script). */
+  table :global(.hl) {
+    background: rgb(255 181 71 / 0.06);
+  }
+
+  tbody tr:hover > *,
+  tbody tr:focus-visible > * {
+    background: rgb(255 181 71 / 0.06);
+  }
+
+  tbody tr:hover .yes,
+  tbody tr:focus-visible .yes,
+  table :global(td.hl .yes) {
+    transform: scale(1.35);
+  }
+
+  tbody tr:focus-visible th {
+    box-shadow: inset 2px 0 0 var(--lamp);
+  }
+
+  table :global(th.hl-head) {
+    color: var(--lamp);
+  }
+
+  .also {
+    flex: 4 1 300px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .also h3 {
+    font-size: 22px;
+    line-height: 1.2;
+    font-weight: 650;
+  }
+
+  .also p {
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--fog);
+  }
+
+  .also b {
+    color: var(--paper);
+    font-weight: 600;
+  }
+</style>
+
+<script>
+  const table = document.querySelector<HTMLTableElement>('[data-usage]');
+  if (table) {
+    const clear = () => table.querySelectorAll('.hl, .hl-head').forEach((el) => el.classList.remove('hl', 'hl-head'));
+    // Al pasar por un proyecto, se iluminan las tecnologías que usó.
+    for (const head of table.querySelectorAll<HTMLElement>('thead th[data-col]')) {
+      const col = head.dataset.col;
+      const on = () => {
+        clear();
+        head.classList.add('hl-head');
+        table.querySelectorAll(`td[data-col="${col}"]`).forEach((td) => td.classList.add('hl'));
+      };
+      head.addEventListener('mouseenter', on);
+      head.addEventListener('focusin', on);
+      head.addEventListener('mouseleave', clear);
+      head.addEventListener('focusout', clear);
+    }
+    // Al pasar por una tecnología, se iluminan los proyectos donde aparece.
+    for (const row of table.querySelectorAll<HTMLTableRowElement>('tbody tr')) {
+      const on = () => {
+        clear();
+        row.querySelectorAll<HTMLElement>('td').forEach((td) => {
+          if (td.querySelector('.yes')) table.querySelector(`thead th[data-col="${td.dataset.col}"]`)?.classList.add('hl-head');
+        });
+      };
+      row.addEventListener('mouseenter', on);
+      row.addEventListener('focus', on);
+      row.addEventListener('mouseleave', clear);
+      row.addEventListener('blur', clear);
+    }
+  }
+</script>

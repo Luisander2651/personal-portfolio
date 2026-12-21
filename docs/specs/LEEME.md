@@ -64,3 +64,17 @@ Viven en `specs/`, con su plan en `plans/`. No se editan.
 | ---- | ------ | ------ | ------ | ---------- | --------- | ----- |
 | [016](016-cv-update.md) | Actualización del CV | L | Terminado | — | P-01 | Absorbe el pendiente `skills-update`. Completa la prueba del flujo principal en español |
 | 017 | URL oficial del sitio | M | Por redactar | — | — | Unificar la URL oficial con la del CV (`personal-portfolio-sander18.vercel.app`). Toca riesgo alto (SEO): `site`, pruebas, `deployment.md` y specs 012 y 014 como referencia |
+
+### Fase 3 — Rediseño "Backend en vivo" (decisión 005)
+
+Cada spec con pantalla nueva pasa por `/design-spec NNN` antes de aprobarse. Referencia: `designs/000-design-system/design-v2.md` y la propuesta B.
+
+| Spec | Nombre | Tamaño | Estado | Depende de | Preguntas | Notas |
+| ---- | ------ | ------ | ------ | ---------- | --------- | ----- |
+| 018 | Sistema de diseño v2 | L | Por redactar | — | — | `design-v2.md` pasa a `design.md`, `tokens.css` y su prueba, fuentes Bricolage Grotesque y JetBrains Mono; componentes base, footer y 404 con el estilo nuevo. No cambia contenido |
+| 019 | Hero con consola de API | L | Por redactar | 018 | — | Nombre animado, foto (decisión 008), consola con rutas y "Disponible para nuevos proyectos" en el CV y el contenido (decisión 007). Cambia la spec 003 |
+| 020 | Proyectos destacados | L | Por redactar | 018 | — | Arquitectura 3D con Three.js (decisión 006), demo de chat MCP, videos (decisión 008) y lista del resto. Cambia la spec 006 |
+| 021 | Stack, experiencia y formación | L | Por redactar | 018 | — | Tabla de uso, línea de tiempo, banda de formación e idiomas. Cambia las specs 004, 005, 007, 008 y 009 |
+| 022 | Navegación v2 | L | Por redactar | 019, 020, 021 | — | Cuatro anclas, paleta de comandos, barra de estado, copiar correo y contacto. Cambia el flujo principal (M-3) y las specs 010 y 011 |
+| 023 | Casos de estudio | L | Por redactar | 017, 020 | — | `/proyectos/<slug>/` y `/en/projects/<slug>/` con View Transition del título. Riesgo alto: SEO, sitemap y `hreflang` |
+| 024 | CV imprimible | M | Por redactar | 022 | — | `/cv/` y `/en/cv/` desde las colecciones. Cambia `funcionamiento.md` §11 |

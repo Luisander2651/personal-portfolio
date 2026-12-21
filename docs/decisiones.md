@@ -56,3 +56,43 @@ Decidió: Luisander.
 - **Alternativas descartadas:** ninguna; es una corrección de un dato.
 - **Qué cambia:** sustituye los nombres que fijaba la spec 008 (CA-1.3) y hace opcional la especialidad. Cambian el resumen y la sección "Formación" en ambos idiomas.
 - **Para quien no programa:** el sitio muestra los nombres correctos de los títulos.
+
+## 005 — Dirección de diseño "Backend en vivo" con acento ámbar (2026-12-21)
+
+Decidió: Luisander.
+
+- **Qué se decidió:** el sitio adopta la propuesta B (`designs/000-design-system/reference/propuesta-b/`) como dirección visual: fondo azul tinta, acento ámbar `#FFB547`, verde solo para estados, Bricolage Grotesque y JetBrains Mono, hero con nombre, foto y consola de API. Es la versión 2 del sistema de diseño (`designs/000-design-system/design-v2.md`), que entra en vigor con el spec 018. Sin canvas de `/design`: la referencia es la propuesta navegable.
+- **Por qué:** la propuesta muestra el trabajo de backend como un sistema funcionando, en lugar de describirlo.
+- **Alternativas descartadas:** conservar la base de B con el azul `#8FB8FF` como acento (sin cambiar la constitución); esperar a tener `/design` para generar un canvas.
+- **Qué cambia:** sustituye la dirección A · "Luz en la oscuridad" del sistema de diseño 000. Cambian la constitución §6 (la paleta ya no es solo azul y negro), `AGENTS.md`, `creative-direction.md` y `anti-cliches.md`. Cambio al diseño respecto a la versión 1.
+- **Para quien no programa:** el sitio cambiará de colores, letra y forma cuando se implementen las specs 018 a 024.
+
+## 006 — Three.js solo en la isla de arquitectura (2026-12-21)
+
+Decidió: Luisander.
+
+- **Qué se decidió:** se permite `three` como dependencia únicamente para la escena 3D de la arquitectura de DentissaApp. Se descarga al acercarse a Proyectos, se pausa fuera de pantalla y, sin WebGL, sin JavaScript o con movimiento reducido, se muestra un diagrama plano con los mismos datos.
+- **Por qué:** es la pieza que mejor explica la arquitectura y no pesa en la carga inicial.
+- **Alternativas descartadas:** un diagrama plano en SVG y CSS sin dependencias.
+- **Qué cambia:** constitución §1 y §3 (Motion deja de ser la única librería de animación permitida). La dependencia se agrega y se justifica en el spec 020.
+- **Para quien no programa:** en Proyectos se verá la arquitectura en 3D; en equipos sin soporte, un diagrama.
+
+## 007 — "Disponible para nuevos proyectos" (2026-12-21)
+
+Decidió: Luisander.
+
+- **Qué se decidió:** la disponibilidad para nuevos proyectos se agrega a `docs/cv.md` y `docs/cv.en.md` y se muestra en el hero, la consola y la barra de estado.
+- **Por qué:** es un dato que el autor quiere comunicar; la constitución §8 exige que esté en el CV antes de mostrarse.
+- **Alternativas descartadas:** quitarlo de la propuesta.
+- **Qué cambia:** el CV y las entradas de contenido se cambian en el spec que lo muestra primero (019), en los dos idiomas.
+- **Para quien no programa:** el sitio dirá que el autor está disponible para nuevos proyectos.
+
+## 008 — Foto y videos de proyectos (2026-12-21)
+
+Decidió: Luisander.
+
+- **Qué se decidió:** se publican la foto del autor (hero y contacto, en 4:5, no circular) y los videos de DentissaApp (en Docker) y de Refacciones Tortilleras (en producción) tal como están en la propuesta. El autor confirma que el video de DentissaApp no muestra pacientes reales y que el negocio de Refacciones acepta aparecer con su nombre y sus precios.
+- **Por qué:** muestran el trabajo real en lugar de describirlo.
+- **Alternativas descartadas:** solo la foto; ni foto ni videos.
+- **Qué cambia:** amplía los datos personales publicados (S-04) y lo que se muestra de terceros (S-06); los specs 019 y 020 lo citan en su sección "Seguridad". La foto se sirve con `astro:assets`.
+- **Para quien no programa:** el sitio mostrará la foto del autor y videos de dos proyectos.

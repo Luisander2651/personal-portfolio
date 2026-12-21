@@ -38,9 +38,9 @@ La referencia de pantallas y flujos. Se importa y actualiza con `/odd:diseno`. S
 - **Archivo principal:** `designs/NNN-slug/design.md` de la pantalla; cada uno enlaza a su canvas <!-- p. ej. diseno/prototipo.html -->
 - **Lógica legible:** — <!-- copia legible de la lógica embebida, p. ej. diseno/referencia/logica.js; "—" si no trae -->
 - **Fuente original:** canvas de `/design`, enlazados en el campo `canvas` de cada `design.md` <!-- enlace de Claude Design u otra herramienta -->
-- **Copia del:** 2026-10-18 (última versión del sistema de diseño)
+- **Copia del:** 2026-12-21: propuesta B copiada en `designs/000-design-system/reference/propuesta-b/` (decisión 005)
 - **Cómo verlo:** abrir el enlace `canvas` de cada `design.md` <!-- p. ej. configuración "diseno" de .claude/launch.json -->
-- **Sistema de diseño:** `designs/000-design-system/design.md`; sus tokens se declaran en `src/styles/tokens.css` y un test los mantiene iguales <!-- reglas y tokens que salen del diseño; por defecto diseno/sistema-de-diseno.md, lo genera /odd:diseno sistema -->
+- **Sistema de diseño:** `designs/000-design-system/design.md` (versión 1, vigente); la versión 2 está aprobada en `design-v2.md` y entra con el spec 018. Sus tokens se declaran en `src/styles/tokens.css` y un test los mantiene iguales <!-- reglas y tokens que salen del diseño; por defecto diseno/sistema-de-diseno.md, lo genera /odd:diseno sistema -->
 - **Colores y fuente:** en el sistema de diseño.
 - **Qué manda:** si el diseño y `docs/decisiones.md` no coinciden, manda la decisión. Apartarse del diseño se registra como "cambio al diseño" en `docs/decisiones.md`.
 - **Lo que el diseño simplifica y no se copia:** el canvas es estático; el movimiento se especifica en el texto de cada `design.md` <!-- datos de ejemplo, folios al azar, todo en el navegador… -->

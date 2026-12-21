@@ -1,39 +1,45 @@
 # Dirección creativa — personal-website
 
-Decisiones fijadas con el usuario. Cambiarlas requiere petición explícita.
+Decisiones fijadas con el usuario. Cambiarlas requiere petición explícita. Versión 2
+(decisión 005, 2026-12-21): dirección "Backend en vivo", propuesta B.
 
 ## Estética
-- **Tech premium** (referencias de sensación: Linear, Vercel, Raycast).
-- Fondo negro profundo, azules como color de marca y de luz.
-- Grids finos, gradientes sutiles, **bordes luminosos** y glow azul.
-- Tipografía moderna y legible: una sans para contenido y una monospace para detalles
-  técnicos (código, etiquetas, metadatos).
+- **El portafolio se comporta como un sistema backend funcionando**: rutas `GET /seccion`,
+  respuestas tipo API, consola, barra de estado, paleta de comandos.
+- Fondo azul tinta, **ámbar** como luz y acento (lámpara de escritorio), verde solo para
+  "vivo o correcto" (en producción, 200 OK, disponible), azul claro para lo técnico.
+- Tipografía: una sans expresiva para contenido y titulares (Bricolage Grotesque) y una
+  monospace para todo lo técnico (JetBrains Mono).
+- Sistema de diseño: `designs/000-design-system/design-v2.md` (vigente desde el spec 018).
 
 ## Intensidad de movimiento
-- **Protagonista pero controlada**: el hero tiene una animación de impacto; el resto
-  usa reveals y microinteracciones. El contenido siempre es lo principal.
+- **Protagonista pero controlada**: un momento protagonista por página (en la home, la
+  entrada del hero); el resto usa reveals y microinteracciones. El contenido siempre es lo
+  principal.
 
 ## Hero
-- **Código que se convierte en UI**: un bloque de código se escribe solo y se "compila",
-  transformándose en la tarjeta de presentación con los datos reales de `docs/cv.md`.
+- **Nombre, foto y consola de API**: el nombre sube palabra por palabra, la foto (4:5) se
+  revela y se inclina con el cursor, y una consola permite pedir `GET /perfil`, `/stack`,
+  `/proyectos` o escribir una ruta; la respuesta sale de los datos reales de `docs/cv.md`.
 
 ## Recursos firma
-- **Efectos de texto**: scramble/decode de caracteres, typing, revelado letra a letra.
-- **Spotlight y bordes luminosos**: luz que sigue al cursor sobre cards, bordes con
-  gradiente animado, tilt 3D sutil.
+- **Consola y rutas**: respuestas JSON con los datos reales, 404 con estilo de API.
+- **Arquitectura 3D** de un proyecto (Three.js, decisión 006), con alternativa plana.
+- **Demos que se reproducen al verse** (chat MCP de Refacciones) y **videos reales** de los
+  proyectos (decisión 008).
+- **Tabla de uso** tecnología ↔ proyecto que se iluminan entre sí.
+- **Paleta de comandos** (`Ctrl K` / `⌘K`) y **barra de estado** con hora local.
 - **Easter egg**: mensaje ASCII en la consola del navegador para quien abra DevTools.
 
 ## Navegación y scroll
-- **Reveals al hacer scroll** (fade / slide / blur al entrar en viewport).
-- **View Transitions entre páginas** (p. ej. la card de un proyecto se transforma en la
-  cabecera de su página de detalle).
+- **Reveals al hacer scroll** (fade / slide / zoom al entrar en viewport).
+- **View Transitions entre páginas**: el título del proyecto en la home se transforma en el
+  título de su caso de estudio.
 
 ## Tecnología de animación
-- Prioridad: CSS (incl. scroll-driven animations) → View Transitions de Astro → Web
-  Animations API → **Motion** (`motion`, motion.dev) solo si una spec demuestra que lo
-  anterior no basta (constitución §3).
-- El sistema de diseño resuelve el hero código → UI con Web Animations API y el scramble,
-  el spotlight y el tilt con scripts nativos mínimos (ver `designs/000-design-system/design.md`).
+- Prioridad: CSS → View Transitions de Astro → Web Animations API → **Motion** solo si una
+  spec demuestra que lo anterior no basta (constitución §3). Three.js solo en la isla de
+  arquitectura.
 
 ## Prioridades ante conflicto
 - **Rendimiento y accesibilidad ganan** sobre cualquier efecto. Lighthouse ≥ 90 se

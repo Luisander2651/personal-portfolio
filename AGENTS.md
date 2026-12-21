@@ -11,8 +11,8 @@ Pagina web sobre mi portafolio profesional y proyectos personales. Se habalara s
 - Se plnateara un diseño dirigido ahcia el mundo del desarrollo de software, con un enfoque en la presentación de proyectos y habilidades técnicas, ademas de una estructura clara y fácil de navegar.
 - Se pretende que la pagina web sea responsiva y se adapte a diferentes dispositivos y tamaños de pantalla, garantizando una experiencia de usuario óptima en todo momento.
 - Se buscara optimizar el rendimiento de la pagina web, minimizando el tiempo de carga y mejorando la velocidad de navegación, para ofrecer una experiencia fluida y agradable a los visitantes.
-- Se pretende que predominen las tonalidades de azul y negro, transmitiendo una sensación de profesionalismo y confianza, ademas de utilizar tipografías modernas y legibles para mejorar la experiencia de lectura.
-- Estética tech premium con animaciones creativas (hero código → UI, efectos de texto, bordes luminosos, View Transitions), evitando portafolios genéricos. Detalle en `.claude/skills/design-spec/creative-direction.md`.
+- Predominan el azul tinta y el negro, con el ámbar como acento (decisión 005), transmitiendo una sensación de profesionalismo y confianza, además de utilizar tipografías modernas y legibles para mejorar la experiencia de lectura.
+- Estética "Backend en vivo": el portafolio se comporta como un sistema funcionando (consola de API, rutas, barra de estado, arquitectura 3D, View Transitions), evitando portafolios genéricos. Detalle en `.claude/skills/design-spec/creative-direction.md`.
 
 ## Reglas
 - Lee `docs/constitution.md` y el spec en el que trabajas (`docs/specs/`) antes de tocar código.
