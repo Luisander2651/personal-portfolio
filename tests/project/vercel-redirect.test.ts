@@ -24,9 +24,10 @@ describe('redirect from the old production URL', () => {
   it('sends every path of the old host to the same path on the official URL, permanently (308)', () => {
     const [redirect] = redirects;
     expect(redirect).toEqual({
-      source: '/:path*',
+      // `/(.*)` also matches `/` and paths that end in `/` (`/:path*` left `/` and `/en/` unredirected).
+      source: '/(.*)',
       has: [{ type: 'host', value: 'personal-portfolio-lemon-three-51.vercel.app' }],
-      destination: 'https://personal-portfolio-sander18.vercel.app/:path*',
+      destination: 'https://personal-portfolio-sander18.vercel.app/$1',
       permanent: true,
     });
   });
