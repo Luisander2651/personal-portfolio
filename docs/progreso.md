@@ -22,9 +22,9 @@ Formato:
 - **Pruebas:** 1216 pasan; tipos y build en verde.
 - **Seguridad:** sin hallazgos en el cambio; `bun audit` con 6 avisos medios de build (uno nuevo, `semver`, en Pendientes).
 
-**Sin probar:** la redirección en producción (`curl -I` después de fusionar).
+**Publicado:** PR #4 y corrección PR #5 (patrón `/(.*)`). En producción la URL anterior redirige con 307 desde el panel de Vercel; aceptado. La URL nueva ya no lleva `noindex`. Spec Terminado.
 
-**Sigue:** fusionar, comprobar la redirección, `/odd:publicar` (sube la MENOR) y redactar el spec 018.
+**Sigue:** `/odd:publicar` (sube la MENOR) y redactar el spec 018.
 
 ## 2026-12-21 — Diseño v2 "Backend en vivo" aprobado (rama `docs/diseno-2026-12-21`)
 

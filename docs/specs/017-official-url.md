@@ -1,6 +1,6 @@
 # Spec 017 — URL oficial del sitio
 
-- **Estado:** En progreso
+- **Estado:** Terminado
 - **Tamaño:** M
 - **Rama:** `spec/017-official-url`
 - **Aprobado por:** Luisander, 2026-12-21
@@ -58,7 +58,7 @@ La URL oficial del sitio pasa a ser la del CV, `https://personal-portfolio-sande
 - **Verificación en producción (PR #4), dos problemas:**
   1. La URL nueva respondía con `X-Robots-Tag: noindex`: Vercel la tenía como alias y no como dominio de producción. El autor la agregó como dominio de producción en Vercel el 2026-12-21; la cabecera ya no sale.
   2. `/:path*` no cubría `/` ni las rutas con `/` final: `/` y `/en/` de la URL anterior respondían 200. Se cambió a `/(.*)` → `/$1` (rama `spec/017-redirect-root`).
-- **Pendiente:** repetir `curl -I` sobre `/`, `/en/` y `/sitemap.xml` de la URL anterior después de fusionar la corrección.
+- **Verificación final (2026-12-21, tras el PR #5):** `/`, `/en/`, `/sitemap.xml`, `/robots.txt` y una ruta inexistente de la URL anterior redirigen a la misma ruta en la nueva, pero con **307**: responde la redirección del dominio configurada en el panel de Vercel, que tiene prioridad sobre `vercel.json`. Luisander aceptó la 307 (riesgo aceptado en `docs/seguridad.md`); CA-4 se da por comprobado con esa diferencia. La URL nueva responde 200 sin `noindex` y con las cabeceras de seguridad; una ruta inexistente, 404.
 
 ### Consumo
 
