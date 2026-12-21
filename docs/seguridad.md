@@ -113,6 +113,7 @@ Lista de lo que hay que cuidar en personal-website y cómo se revisa. La usan:
 
 | Hallazgo | Gravedad | Por qué se acepta | Aceptó | Fecha |
 | -------- | -------- | ----------------- | ------ | ----- |
+| La URL anterior redirige con 307 (temporal) desde el panel de Vercel, no con la 308 de `vercel.json`; los buscadores pueden tardar más en pasar la URL vieja a la nueva (S-10) | Baja | Los enlaces viejos llegan a la URL oficial, y la canónica y el sitemap ya apuntan a ella | Luisander | 2026-12-21 |
 
 ## Pendientes
 

@@ -105,4 +105,5 @@ Decidió: Luisander.
 - **Por qué:** el CV y el sitio daban URLs distintas, y la canónica apuntaba a la que no está en el CV.
 - **Alternativas descartadas:** dejar las dos URLs sirviendo el sitio y cambiar solo la canónica (los enlaces viejos no se consolidan); un dominio propio (fuera de alcance por ahora).
 - **Qué cambia:** sustituye la URL que fijaban las specs 012, 014 y 015 (spec 017), y la regla de "`vercel.json` sin redirecciones" de la spec 014 (CA-2.3) y la 015 (CA-6.2): se permite solo la redirección del host anterior; las reescrituras y las redirecciones por idioma siguen prohibidas. Cambian `astro.config.mjs`, `vercel.json`, `docs/deployment.md` y el perfil. Rompe la compatibilidad: sube la versión MENOR en `0.x`.
+- **Ajuste en producción:** la URL nueva se agregó como dominio de producción en Vercel (antes respondía con `noindex`), y la anterior redirige desde el panel de Vercel con 307 en lugar de la 308 de `vercel.json`; Luisander lo aceptó así.
 - **Para quien no programa:** el sitio vive en la dirección del CV; los enlaces viejos siguen llevando a él.
