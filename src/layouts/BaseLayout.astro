@@ -18,7 +18,7 @@ interface Props {
 }
 
 /** Same value as `--color-bg` (a meta tag cannot read CSS variables; a test keeps them equal). */
-const THEME_COLOR = '#05070D';
+const THEME_COLOR = '#0C1220';
 
 const { title, description, seo, noindex = false, lang = DEFAULT_LOCALE } = Astro.props;
 ---
@@ -36,8 +36,8 @@ const { title, description, seo, noindex = false, lang = DEFAULT_LOCALE } = Astr
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {seo && <SeoHead title={title} description={description} profile={seo.profile} site={seo.site} locale={lang} />}
-    <Font cssVariable="--font-geist" preload={[{ weight: 400 }]} />
-    <Font cssVariable="--font-geist-mono" />
+    <Font cssVariable="--font-bricolage" preload={[{ weight: '400 800' }]} />
+    <Font cssVariable="--font-jetbrains-mono" />
   </head>
   <body>
     <slot />

@@ -48,7 +48,8 @@ describe('StatusBadge', () => {
       expect(values.filter((value) => LITERAL.test(value))).toEqual([]);
     });
 
-    it.each(['--tag-height', '--tag-padding-x', '--tag-font-size', '--radius-full', '--status-dot-size', '--font-mono'])(
+    // docs/specs/018-design-system-v2.md, CA-6.
+    it.each(['--badge-height', '--badge-padding-x', '--badge-font-size', '--radius-full', '--status-dot-size', '--font-mono'])(
       'uses the %s token',
       (token) => {
         expect(styles).toContain(`var(${token})`);
@@ -66,17 +67,44 @@ describe('StatusBadge', () => {
         .map(({ body }) => body)
         .join(';');
 
-      expect(body).toContain(`var(--color-${tone})`);
-      expect(body).toContain(`var(--color-${tone}-bg)`);
-      expect(body).toContain(`var(--color-${tone}-border)`);
+      expect(body).toMatch(new RegExp(`--status-color:\\s*var\\(--color-${tone}\\)`));
     });
 
-    it('adds the halo only to the in-progress dot', () => {
-      const halos = rules.filter(({ body }) => /box-shadow/.test(body));
+    it('tints the background and the border from the state color with color-mix', () => {
+      const base = rules.find(({ selector }) => selector === '.status-badge')?.body ?? '';
 
-      expect(halos).toHaveLength(1);
-      expect(halos[0]?.selector).toMatch(/status-badge--in-progress[\s\S]*status-badge-dot/);
-      expect(halos[0]?.body).toMatch(/box-shadow:\s*0 0 var\(--space-2\) var\(--color-warning\)/);
+      expect(base).toMatch(/color:\s*var\(--status-color\)/);
+      expect(base).toMatch(
+        /background-color:\s*color-mix\(in srgb, var\(--status-color\) var\(--status-bg-mix\), transparent\)/,
+      );
+      expect(base).toMatch(
+        /border:\s*var\(--border-width\) solid color-mix\(in srgb, var\(--status-color\) var\(--status-border-mix\), transparent\)/,
+      );
+    });
+  });
+
+  // docs/specs/018-design-system-v2.md, CA-7.
+  describe('pulse', () => {
+    const raw = statusBadgeSource.replace(/\/\*[\s\S]*?\*\//g, '');
+    const motionBlock = raw.match(/@media\s*\(prefers-reduced-motion:\s*no-preference\)\s*\{([\s\S]*?\})\s*\}/)?.[1] ?? '';
+
+    it('animates only the in-production dot, with the pulse duration, inside no-preference', () => {
+      const animated = [...motionBlock.matchAll(/([^{}]+)\{([^{}]*animation[^{}]*)\}/g)];
+
+      expect(animated).toHaveLength(1);
+      expect(animated[0]?.[1]?.trim()).toMatch(/^\.status-badge--in-production \.status-badge-dot$/);
+      expect(animated[0]?.[2]).toMatch(/animation:\s*status-badge-pulse var\(--duration-pulse\) var\(--ease-out\) infinite/);
+    });
+
+    it('declares no animation outside the no-preference block', () => {
+      expect(raw.replace(motionBlock, '')).not.toMatch(/animation\s*:/);
+    });
+
+    it('grows the halo with box-shadow from the state color to transparent', () => {
+      const keyframes = raw.match(/@keyframes status-badge-pulse\s*\{([\s\S]*?\})\s*\}/)?.[1] ?? '';
+
+      expect(keyframes).toMatch(/box-shadow:\s*0 0 0 0 var\(--status-color\)/);
+      expect(keyframes).toMatch(/box-shadow:\s*0 0 0 var\(--status-dot-size\) transparent/);
     });
   });
 });

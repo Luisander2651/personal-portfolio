@@ -1,78 +1,76 @@
 /*
- * Design tokens. Every value must match designs/000-design-system/design.md.
+ * Design tokens. Every value must match designs/000-design-system/design.md (version 2).
  * Fixed and fluid tokens live on :root; fluid values interpolate linearly between
- * 390px and 1440px viewports. Breakpoint tokens switch at 768px.
+ * 390px and 1440px viewports. Breakpoint tokens switch at 768px. The "Tokens de transición"
+ * block is temporary (docs/specs/018-design-system-v2.md).
  */
 
 :root {
-  /* Base colors */
-  --color-bg: #05070D;
-  --color-surface: #0B0F1A;
-  --color-surface-raised: #121826;
-  --color-surface-sunken: #080B14;
-  --color-border: #1E2636;
-  --color-border-strong: #263047;
-  --color-text: #E6EDF7;
-  --color-text-secondary: #C9D4E5;
-  --color-text-muted: #8B97AD;
-  --color-text-disabled: #5B6578;
+  /* Base */
+  --color-bg: #0C1220;
+  --color-surface: #131B2C;
+  --color-surface-raised: #18223A;
+  --color-border: #24304A;
+  --color-border-strong: #33425F;
+  --color-text: #EEF1F6;
+  --color-text-secondary: #A3AEC4;
+  --color-text-muted: #8592AB;
 
-  /* Brand and light */
-  --color-accent: #3B82F6;
-  --color-accent-hover: #5B97F8;
-  --color-accent-active: #2F6FDB;
-  --color-accent-subtle: rgba(59, 130, 246, 0.1);
-  --color-on-accent: #030712;
-  --color-link: #7DB0FF;
-  --color-link-hover: #A9CBFF;
-  --color-glow: #22D3EE;
-  --color-spotlight: rgba(59, 130, 246, 0.18);
-  --color-selection-bg: rgba(59, 130, 246, 0.35);
+  /* Marca y luz */
+  --color-accent: #FFB547;
+  --color-accent-hover: #FFD08A;
+  --color-on-accent: #1A1203;
+  --color-link: var(--color-accent);
+  --color-link-hover: var(--color-accent-hover);
+  --color-info: #8FB8FF;
+  --color-selection-bg: rgba(255, 181, 71, 0.35);
   --color-selection-text: var(--color-text);
 
-  /* Status colors */
-  --color-warning: #F5B84A;
-  --color-warning-bg: rgba(245, 184, 74, 0.1);
-  --color-warning-border: rgba(245, 184, 74, 0.3);
-  --color-success: #4ADE80;
-  --color-success-bg: rgba(74, 222, 128, 0.1);
-  --color-success-border: rgba(74, 222, 128, 0.3);
+  /* Estados (semánticos) */
+  --color-success: #3DDC97;
+  --color-warning: var(--color-accent);
+  --color-error: #FF8A7A;
+  --status-bg-mix: 8%;
+  --status-border-mix: 35%;
 
-  /* Component and code colors */
-  --color-secondary-bg: rgba(230, 237, 247, 0.03);
-  --color-disabled-bg: #111726;
-  --color-disabled-border: #1B2231;
-  --color-tag-bg: #0F1524;
-  --color-tag-text: #B7C3D6;
-  --color-code-keyword: #7DB0FF;
-  --color-code-string: #8BE3F2;
-  --color-code-function: var(--color-glow);
-  --color-grid-line: rgba(148, 163, 184, 0.055);
+  /* Sombras y halos */
+  --shadow-float: 0 30px 80px -20px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 181, 71, 0.08);
+  --shadow-panel: 0 40px 100px -50px rgba(0, 0, 0, 0.9);
+  --halo-lamp: radial-gradient(closest-side, rgba(255, 181, 71, 0.38), transparent);
+  --text-glow: 0 0 80px rgba(255, 181, 71, 0.35);
+  --page-halo: radial-gradient(1000px 600px at 80% -10%, rgba(143, 184, 255, 0.1), transparent 70%);
 
-  /* Font families */
-  --font-sans: var(--font-geist);
-  --font-mono: var(--font-geist-mono);
+  /* Tipografía */
+  --font-sans: var(--font-bricolage);
+  --font-mono: var(--font-jetbrains-mono);
 
-  /* Type scale */
-  --text-display-weight: 600;
-  --text-display-tracking: -0.03em;
-  --text-h1-weight: 600;
-  --text-h1-tracking: -0.02em;
-  --text-h2-line-height: 1.2;
-  --text-h2-weight: 600;
-  --text-h2-tracking: -0.01em;
-  --text-h3-line-height: 1.3;
-  --text-h3-weight: 600;
+  /* Escala */
+  --text-display-line-height: 0.95;
+  --text-display-weight: 750;
+  --text-display-tracking: -0.045em;
+  --text-h1-line-height: 0.98;
+  --text-h1-weight: 750;
+  --text-h1-tracking: -0.04em;
+  --text-h2-line-height: 1.05;
+  --text-h2-weight: 700;
+  --text-h2-tracking: -0.025em;
+  --text-h3-line-height: 1.1;
+  --text-h3-weight: 700;
+  --text-h3-tracking: -0.02em;
+  --text-h4-size: 22px;
+  --text-h4-line-height: 1.25;
+  --text-h4-weight: 650;
+  --text-lead-line-height: 1.55;
+  --text-body-size: 18px;
+  --text-body-line-height: 1.6;
   --text-body-weight: 400;
-  --text-small-size: 14px;
+  --text-small-size: 15px;
   --text-small-line-height: 1.5;
-  --text-mono-label-line-height: 1.4;
-  --text-mono-label-weight: 500;
-  --text-mono-label-tracking: 0.08em;
-  --text-mono-label-transform: uppercase;
-  --text-code-line-height: 1.75;
+  --text-mono-size: 13px;
+  --text-mono-line-height: 1.7;
+  --text-mono-label-size: 12px;
 
-  /* Spacing */
+  /* Espaciado */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -80,98 +78,116 @@
   --space-5: 24px;
   --space-6: 32px;
   --space-7: 48px;
-  --space-8: 88px;
+  --space-8: 72px;
 
-  /* Radii */
-  --radius-sm: 6px;
-  --radius-md: 10px;
+  /* Radios */
+  --radius-sm: 8px;
+  --radius-md: 12px;
   --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-photo: 24px;
   --radius-full: 999px;
 
-  /* Borders, glow and focus */
+  /* Bordes y foco */
   --border-width: 1px;
-  --border-glow: linear-gradient(135deg, var(--color-glow) 0%, var(--color-accent) 40%, var(--color-border) 75%);
-  --shadow-glow-accent: 0 0 0 1px rgba(125, 176, 255, 0.45), 0 10px 30px -8px rgba(59, 130, 246, 0.6);
-  --shadow-glow-secondary: 0 0 24px -6px rgba(59, 130, 246, 0.55);
-  --shadow-glow-soft: 0 0 48px -12px rgba(34, 211, 238, 0.35);
-  --shadow-glow-hero: 0 0 70px -18px rgba(34, 211, 238, 0.45);
-  --focus-ring: 2px solid var(--color-glow);
+  --focus-ring: 2px solid var(--color-accent);
   --focus-ring-offset: 3px;
 
-  /* Controls and components */
-  --control-padding-x: 18px;
-  --control-font-weight: 500;
+  /* Controles */
+  --control-height: 48px;
+  --control-height-sm: 44px;
+  --control-padding-x: 22px;
+  --control-font-size: 16px;
+  --control-font-weight: 600;
+  --badge-height: 30px;
+  --badge-padding-x: 12px;
+  --badge-font-size: 14px;
+  --status-dot-size: 8px;
+  --icon-size: 18px;
+  --icon-stroke: 1.8;
+
+  /* Composición */
+  --wrap: 1200px;
+  --nav-height: 72px;
+  --color-nav-bg: rgba(12, 18, 32, 0.82);
+  --status-height: 44px;
+  --color-status-bg: rgba(12, 18, 32, 0.9);
+  --facts-key-width: 120px;
+
+  /* Tokens de transición */
+  --color-surface-sunken: var(--color-bg);
+  --color-glow: var(--color-accent);
+  --color-spotlight: rgba(255, 181, 71, 0.08);
+  --color-secondary-bg: transparent;
+  --color-tag-bg: var(--color-surface);
+  --color-tag-text: var(--color-text-secondary);
+  --color-code-keyword: var(--color-info);
+  --color-code-string: var(--color-text);
+  --color-code-function: var(--color-accent);
+  --text-mono-label-line-height: 1.4;
+  --text-mono-label-weight: 500;
+  --text-mono-label-tracking: 0.08em;
+  --text-mono-label-transform: uppercase;
+  --text-code-line-height: 1.75;
+  --border-glow: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-hover) 40%, var(--color-border) 75%);
+  --shadow-glow-secondary: 0 0 24px -6px rgba(255, 181, 71, 0.35);
+  --shadow-glow-soft: 0 0 48px -12px rgba(255, 181, 71, 0.25);
+  --shadow-glow-hero: 0 0 70px -18px rgba(255, 181, 71, 0.3);
+  --shadow-glow-text: var(--text-glow);
   --tag-height: 26px;
   --tag-padding-x: 10px;
   --tag-font-size: 12px;
-  --status-dot-size: 6px;
   --icon-size-sm: 18px;
   --icon-size-md: 22px;
-  --icon-stroke: 1.75;
-
-  /* Motion */
-  --duration-fast: 150ms;
-  --duration-base: 300ms;
-  --duration-reveal: 500ms;
-  --duration-hero-type: 1200ms;
-  --duration-hero-compile: 400ms;
-  --duration-scramble: 600ms;
-  --stagger: 60ms;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --reveal-distance: 16px;
-  --hero-card-distance: 12px;
-  --hero-compile-blur: 3px;
-  --hero-compile-brightness: 1.25;
-  --spotlight-size: 360px;
-  --tilt-max: 4deg;
-
-  /* Hero */
   --hero-min-height: 100svh;
   --hero-card-max-width: 560px;
   --hero-caret-width: 8px;
   --hero-caret-height: 16px;
-
-  /* Sections */
   --section-max-width: 1120px;
-
-  /* About */
   --about-text-max-width: 72ch;
-
-  /* Tech stack */
   --tech-card-min-width: 240px;
   --tech-item-min-width: 160px;
   --experience-meta-width: 220px;
-
-  /* Navigation */
-  --color-nav-bg: rgba(5, 7, 13, 0.92);
   --nav-row-height: 56px;
   --nav-marker-size: 6px;
-  --shadow-nav-marker: 0 0 10px rgba(34, 211, 238, 0.8);
+  --shadow-nav-marker: 0 0 10px rgba(255, 181, 71, 0.8);
+  --duration-hero-type: 1200ms;
+  --duration-hero-compile: 400ms;
+  --duration-scramble: 600ms;
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --hero-card-distance: 12px;
+  --hero-compile-blur: 3px;
+  --hero-compile-brightness: 1.25;
+  --spotlight-size: 360px;
 
-  /* 404 page */
-  --shadow-glow-text: 0 0 60px rgba(34, 211, 238, 0.45), 0 0 18px rgba(34, 211, 238, 0.25);
+  /* Tokens de movimiento */
+  --duration-fast: 200ms;
+  --duration-base: 300ms;
+  --duration-reveal: 800ms;
+  --duration-hero-word: 900ms;
+  --duration-photo: 1100ms;
+  --duration-pulse: 2400ms;
+  --stagger: 90ms;
+  --stagger-reveal: 100ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --reveal-distance: 32px;
+  --reveal-side-distance: 40px;
+  --reveal-blur: 6px;
+  --tilt-max: 6deg;
 
   /* Fluid (390px to 1440px) */
-  --text-display-size: clamp(40px, calc(40px + (72 - 40) * ((100vw - 390px) / 1050)), 72px);
-  --text-h1-size: clamp(30px, calc(30px + (48 - 30) * ((100vw - 390px) / 1050)), 48px);
-  --text-h2-size: clamp(24px, calc(24px + (32 - 24) * ((100vw - 390px) / 1050)), 32px);
-  --text-h3-size: clamp(19px, calc(19px + (22 - 19) * ((100vw - 390px) / 1050)), 22px);
-  --text-body-size: clamp(16px, calc(16px + (17 - 16) * ((100vw - 390px) / 1050)), 17px);
-  --text-mono-label-size: clamp(11px, calc(11px + (12 - 11) * ((100vw - 390px) / 1050)), 12px);
+  --text-display-size: clamp(56px, calc(56px + (96 - 56) * ((100vw - 390px) / 1050)), 96px);
+  --text-h1-size: clamp(48px, calc(48px + (88 - 48) * ((100vw - 390px) / 1050)), 88px);
+  --text-h2-size: clamp(36px, calc(36px + (56 - 36) * ((100vw - 390px) / 1050)), 56px);
+  --text-h3-size: clamp(30px, calc(30px + (40 - 30) * ((100vw - 390px) / 1050)), 40px);
+  --text-lead-size: clamp(18px, calc(18px + (21 - 18) * ((100vw - 390px) / 1050)), 21px);
+  --space-section: clamp(96px, calc(96px + (120 - 96) * ((100vw - 390px) / 1050)), 120px);
+  --space-gutter: clamp(20px, calc(20px + (64 - 20) * ((100vw - 390px) / 1050)), 64px);
+  --not-found-code-size: clamp(120px, calc(120px + (220 - 120) * ((100vw - 390px) / 1050)), 220px);
   --text-code-size: clamp(12px, calc(12px + (14 - 12) * ((100vw - 390px) / 1050)), 14px);
-  --space-section: clamp(56px, calc(56px + (88 - 56) * ((100vw - 390px) / 1050)), 88px);
-  --space-gutter: clamp(24px, calc(24px + (72 - 24) * ((100vw - 390px) / 1050)), 72px);
-  --not-found-code-size: clamp(112px, calc(112px + (208 - 112) * ((100vw - 390px) / 1050)), 208px);
 
   /* Breakpoint tokens: mobile values */
-  --text-display-line-height: 1.05;
-  --text-h1-line-height: 1.15;
-  --text-body-line-height: 1.6;
   --grid-size: 32px;
-  --page-halo: radial-gradient(420px 260px at 20% -6%, rgba(59, 130, 246, 0.22), transparent 70%);
-  --control-height: 48px;
-  --control-font-size: 16px;
   --card-padding: 20px;
   --card-gap: 14px;
   --code-padding: 14px 16px;
@@ -183,18 +199,11 @@
   --about-panel-gap: 32px;
   --about-groups-gap: 32px;
   --reveal-start-distance: 80px;
-  --nav-height: 60px;
 }
 
 @media (min-width: 768px) {
   :root {
-    --text-display-line-height: 1.02;
-    --text-h1-line-height: 1.1;
-    --text-body-line-height: 1.65;
     --grid-size: 48px;
-    --page-halo: radial-gradient(900px 420px at 18% -4%, rgba(59, 130, 246, 0.2), transparent 70%);
-    --control-height: 44px;
-    --control-font-size: 15px;
     --card-padding: 28px;
     --card-gap: 18px;
     --code-padding: 18px 22px;
@@ -206,18 +215,21 @@
     --about-panel-gap: 40px;
     --about-groups-gap: 48px;
     --reveal-start-distance: 120px;
-    --nav-height: 64px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --duration-fast: 0ms;
-    --duration-base: 0ms;
-    --duration-reveal: 0ms;
     --duration-hero-type: 0ms;
     --duration-hero-compile: 0ms;
     --duration-scramble: 0ms;
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-reveal: 0ms;
+    --duration-hero-word: 0ms;
+    --duration-photo: 0ms;
+    --duration-pulse: 0ms;
     --stagger: 0ms;
+    --stagger-reveal: 0ms;
   }
 }

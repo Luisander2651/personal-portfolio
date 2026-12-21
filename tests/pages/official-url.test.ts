@@ -74,3 +74,21 @@ describe('official URL in the Person JSON-LD (CA-3)', () => {
     expect(JSON.parse(json!).url).toBe(HOMES[locale as keyof typeof HOMES]);
   });
 });
+
+describe('self-hosted fonts in the generated pages (docs/specs/018-design-system-v2.md, CA-4)', () => {
+  it.each(Object.values(PAGES))('loads every @font-face of %s from the site itself', (page) => {
+    const faces = [...files[page]!.matchAll(/@font-face\{[^}]*\}/g)].map(([face]) => face);
+    expect(faces.some((face) => face.includes('Bricolage Grotesque'))).toBe(true);
+    expect(faces.some((face) => face.includes('JetBrains Mono'))).toBe(true);
+    for (const face of faces) {
+      for (const [, url] of face.matchAll(/url\("?([^")]+)"?\)/g)) expect(url).toMatch(/^\/_astro\/fonts\//);
+    }
+  });
+
+  it.each(Object.values(PAGES))('links no stylesheet or font of another domain in %s', (page) => {
+    const external = tagsOf(files[page]!, /<link\b[^>]*>/g).filter(
+      (tag) => /rel="(stylesheet|preload|preconnect)"/.test(tag) && /href="https?:\/\//.test(tag),
+    );
+    expect(external).toEqual([]);
+  });
+});

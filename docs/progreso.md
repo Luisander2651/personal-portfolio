@@ -16,6 +16,16 @@ Formato:
 **Sigue:** …
 ```
 
+## 2026-12-21 — Spec 018 implementado (rama `spec/018-design-system-v2`, hacia `redesign`)
+
+- **Hecho:** el sistema de diseño v2 queda vigente en `design.md`, con la escala de espacios estable y 57 tokens de transición, y `design-v2.md` desaparece. `tokens.css` se generó desde el documento. Fuentes Bricolage Grotesque y JetBrains Mono alojadas en el sitio; estilos base sin grid; badge con `color-mix` y latido; encabezado de sección con `GET /<ancla>`. Se agregaron dos pruebas: `design-system.test.ts` y `token-usage.test.ts`.
+- **Pruebas:** 1264 pasan, `astro check` sin errores y el build pasa. Capturas a 390 y 1440 px sin desbordamiento. Lighthouse: `/` 97/100/100/100; `/en/` 100 en accesibilidad, buenas prácticas y SEO, y en rendimiento 84, 98 y 93 en tres corridas (variaba el TBT).
+- **Seguridad:** `/odd:seguridad` completa, sin hallazgos nuevos: S-07 fuentes propias, S-08 sin dependencias nuevas, `bun audit` con los mismos 6 avisos moderados.
+
+**Sin probar:** nada pendiente; el CA-10 se revisó a mano (capturas y Lighthouse).
+
+**Sigue:** PR hacia `redesign`; después, el spec 019 (Hero).
+
 ## 2026-12-21 — Spec 017 implementado (rama `spec/017-official-url`)
 
 - **Hecho:** URL oficial `personal-portfolio-sander18.vercel.app` en `site`, redirección 308 desde la anterior en `vercel.json`, `deployment.md`, perfil y decisión 009.

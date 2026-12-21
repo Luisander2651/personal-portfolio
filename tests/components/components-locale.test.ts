@@ -43,16 +43,16 @@ async function expectEnglishSection(component: Parameters<AstroContainer['render
 
   expect(attribute(section, 'id')).toBe(anchor);
   expect(headingOf(html)).toEqual({ id: attribute(section, 'aria-labelledby'), text: title });
-  expect(html).toMatch(new RegExp(`portfolio\\s*</span>[\\s\\S]*?>${anchor}</span>`));
+  expect(html).toMatch(new RegExp(`>GET</span> /${anchor}</p>`));
   return html;
 }
 
 describe('components in English', () => {
-  it('SectionHeader shows the decorative path root of the language', async () => {
+  it('SectionHeader shows the same decorative route in English', async () => {
     const html = await container.renderToString(SectionHeader, {
       props: { anchor: 'about', title: 'About me', headingId: 'about-title', locale: 'en' },
     });
-    expect(textOf(html)).toMatch(/^portfolio\s*\/\s*about\s*About me$/);
+    expect(textOf(html)).toBe('About meGET /about');
   });
 
   it('AboutSection', async () => {

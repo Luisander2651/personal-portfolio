@@ -1,56 +1,57 @@
 ---
-import { UI } from '../lib/i18n';
-import { DEFAULT_LOCALE, type Locale } from '../lib/locale';
+import type { Locale } from '../lib/locale';
 
 interface Props {
-  /** Section anchor without `#`, shown in the decorative path. */
+  /** Section anchor without `#`, shown in the decorative route. */
   anchor: string;
   title: string;
   headingId: string;
+  /** Kept so every section passes its language; the route is the same in both. */
   locale?: Locale;
 }
 
-const { anchor, title, headingId, locale = DEFAULT_LOCALE } = Astro.props;
+const { anchor, title, headingId } = Astro.props;
 ---
 
 <header class="section-header" data-reveal>
-  <p class="section-header-path" aria-hidden="true">
-    <span>{UI[locale].decorative.pathRoot}</span><span class="section-header-separator">/</span><span class="section-header-anchor">{anchor}</span>
-  </p>
   <h2 id={headingId}>{title}</h2>
+  <p class="section-header-path" aria-hidden="true"><span class="section-header-method">GET</span> /{anchor}</p>
 </header>
 
 <style>
-  /* "Encabezado de sección" (designs/000-design-system/design.md). Tokens only. */
+  /* "Encabezado de sección", version 2 (designs/000-design-system/design.md): the title and, as a
+     decorative route, `GET /anchor`; below the title on mobile, to its right from 768px. Tokens only. */
   .section-header {
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
-  }
-
-  .section-header-path {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: var(--text-mono-label-size);
-    line-height: var(--text-mono-label-line-height);
-    font-weight: var(--text-mono-label-weight);
-    letter-spacing: var(--text-mono-label-tracking);
-    text-transform: var(--text-mono-label-transform);
-    color: var(--color-text-muted);
-  }
-
-  .section-header-separator {
-    color: var(--color-border-strong);
-  }
-
-  .section-header-anchor {
-    color: var(--color-text-secondary);
+    padding-bottom: var(--space-5);
+    border-bottom: var(--border-width) solid var(--color-border);
   }
 
   .section-header h2 {
     margin: 0;
+  }
+
+  .section-header-path {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-mono-size);
+    line-height: var(--text-mono-line-height);
+    color: var(--color-text-muted);
+    white-space: nowrap;
+  }
+
+  .section-header-method {
+    color: var(--color-success);
+  }
+
+  @media (min-width: 768px) {
+    .section-header {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-6);
+    }
   }
 </style>
