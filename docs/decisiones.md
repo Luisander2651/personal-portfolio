@@ -107,3 +107,13 @@ Decidió: Luisander.
 - **Qué cambia:** sustituye la URL que fijaban las specs 012, 014 y 015 (spec 017), y la regla de "`vercel.json` sin redirecciones" de la spec 014 (CA-2.3) y la 015 (CA-6.2): se permite solo la redirección del host anterior; las reescrituras y las redirecciones por idioma siguen prohibidas. Cambian `astro.config.mjs`, `vercel.json`, `docs/deployment.md` y el perfil. Rompe la compatibilidad: sube la versión MENOR en `0.x`.
 - **Ajuste en producción:** la URL nueva se agregó como dominio de producción en Vercel (antes respondía con `noindex`), y la anterior redirige desde el panel de Vercel con 307 en lugar de la 308 de `vercel.json`; Luisander lo aceptó así.
 - **Para quien no programa:** el sitio vive en la dirección del CV; los enlaces viejos siguen llevando a él.
+
+## 010 — Rama de integración `redesign` para las specs 018 a 024 (2026-12-21)
+
+Decidió: Luisander.
+
+- **Qué se decidió:** las specs del rediseño (018 a 024) se fusionan en la rama `redesign`, no en `main`. Cuando estén todas terminadas, `redesign` llega a `main` con un solo PR, se verifica en producción y se registra la versión con `/odd:publicar`.
+- **Por qué:** fusionar a `main` publica (decisión 002); entre el 018 y el 022 el sitio mezclaría el estilo nuevo con secciones a medio cambiar.
+- **Alternativas descartadas:** fusionar cada spec a `main` y aceptar un sitio a medias durante el rediseño.
+- **Qué cambia:** para estas specs, la rama principal de trabajo es `redesign` (las ramas `spec/NNN-…` salen de ella y su PR va hacia ella); su vista previa de Vercel hace de staging. Un fix urgente del sitio publicado sale de `main` y se lleva después a `redesign`. La versión pendiente de registrar (0.1.0) se publica al terminar el rediseño.
+- **Para quien no programa:** el sitio publicado no cambia hasta que el rediseño completo esté listo.

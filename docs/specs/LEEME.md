@@ -67,7 +67,7 @@ Viven en `specs/`, con su plan en `plans/`. No se editan.
 
 ### Fase 3 — Rediseño "Backend en vivo" (decisión 005)
 
-Cada spec con pantalla nueva pasa por `/design-spec NNN` antes de aprobarse. Referencia: `designs/000-design-system/design-v2.md` y la propuesta B.
+Cada spec con pantalla nueva pasa por `/design-spec NNN` antes de aprobarse. Referencia: `designs/000-design-system/design-v2.md` y la propuesta B. **Rama de integración `redesign`** (decisión 010): cada spec sale de ella y se fusiona en ella; al final, un PR de `redesign` a `main`.
 
 | Spec | Nombre | Tamaño | Estado | Depende de | Preguntas | Notas |
 | ---- | ------ | ------ | ------ | ---------- | --------- | ----- |
