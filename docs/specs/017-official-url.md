@@ -55,7 +55,10 @@ La URL oficial del sitio pasa a ser la del CV, `https://personal-portfolio-sande
 - **Pruebas:** 1216 pasan (12 nuevas en `official-url.test.ts` y `vercel-redirect.test.ts`); se vio que las nuevas fallaban antes del cambio por la URL vieja. Tipos y build en verde.
 - **Arquitectura:** sin cambios en los componentes.
 - **Seguridad** (`/odd:seguridad`, revisión completa del diff contra `main`): sin hallazgos críticos, altos ni medios en el cambio. S-10: toda URL absoluta del sitio sale de `site`; la única URL fija nueva es el destino de la redirección, que no es abierta (el host es fijo y solo pasa la ruta). S-09: las cabeceras no cambian. `bun audit`: 6 avisos medios en herramientas de build y pruebas; uno nuevo (`semver`), anotado en "Pendientes".
-- **Sin probar:** la redirección en producción. Al publicar, `curl -I` sobre `/` y `/en/` de la URL anterior debe responder 308 con `Location` en la nueva; hasta entonces CA-4 queda a medias y el spec sigue En progreso.
+- **Verificación en producción (PR #4), dos problemas:**
+  1. La URL nueva respondía con `X-Robots-Tag: noindex`: Vercel la tenía como alias y no como dominio de producción. El autor la agregó como dominio de producción en Vercel el 2026-12-21; la cabecera ya no sale.
+  2. `/:path*` no cubría `/` ni las rutas con `/` final: `/` y `/en/` de la URL anterior respondían 200. Se cambió a `/(.*)` → `/$1` (rama `spec/017-redirect-root`).
+- **Pendiente:** repetir `curl -I` sobre `/`, `/en/` y `/sitemap.xml` de la URL anterior después de fusionar la corrección.
 
 ### Consumo
 
@@ -66,9 +69,9 @@ Rama `spec/017-official-url` en este equipo (carril M, plugin odd 0.5.0). Lo act
 
 | Quién | Modelo | Respuestas | Entrada (sin caché + escritura) | Lectura de caché | Salida | Minutos activos | Costo estimado (USD) |
 | ----- | ------ | ---------- | ------------------------------- | ---------------- | ------ | --------------- | -------------------- |
-| Sesión principal | claude-opus-5-5 | 14 | 23,397 | 3,932,492 | 10,277 | 3 | $1.18 |
-| **Total** | claude-opus-5-5 | 14 | 23,397 | 3,932,492 | 10,277 |  | $1.18 |
+| Sesión principal | claude-opus-5-5 | 17 | 24,929 | 4,814,101 | 11,435 | 8 | $1.39 |
+| **Total** | claude-opus-5-5 | 17 | 24,929 | 4,814,101 | 11,435 |  | $1.39 |
 
-**Costo estimado total:** $1.18 (precios del 2026-12-14 de `.claude/odd-precios.json`).
-<!-- odd-datos:{"tipo":"rama","rama":"spec/017-official-url","carril":"M","version":"0.5.0","desde":"2026-12-21T18:30:54.891Z","respuestas":14,"entrada":30,"escrituraCache":23367,"lecturaCache":3932492,"salida":10277,"minutos":3,"costo":1.1790944,"porModelo":{"claude-opus-5-5":{"respuestas":14,"entrada":30,"escrituraCache":23367,"lecturaCache":3932492,"salida":10277}}} -->
+**Costo estimado total:** $1.39 (precios del 2026-12-14 de `.claude/odd-precios.json`).
+<!-- odd-datos:{"tipo":"rama","rama":"spec/017-official-url","carril":"M","version":"0.5.0","desde":"2026-12-21T18:30:54.891Z","respuestas":17,"entrada":38,"escrituraCache":24891,"lecturaCache":4814101,"salida":11435,"minutos":8,"costo":1.3908002,"porModelo":{"claude-opus-5-5":{"respuestas":17,"entrada":38,"escrituraCache":24891,"lecturaCache":4814101,"salida":11435}}} -->
 <!-- /odd-consumo:rama:spec/017-official-url -->

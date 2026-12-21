@@ -1,14 +1,14 @@
 {
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "personal-portfolio-lemon-three-51.vercel.app"
         }
       ],
-      "destination": "https://personal-portfolio-sander18.vercel.app/:path*",
+      "destination": "https://personal-portfolio-sander18.vercel.app/$1",
       "permanent": true
     }
   ],
