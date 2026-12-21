@@ -1,6 +1,6 @@
 # Spec 018 — Sistema de diseño v2
 
-- **Estado:** En progreso
+- **Estado:** Terminado
 - **Tamaño:** L
 - **Rama:** `spec/018-design-system-v2` (sale de `redesign` y se fusiona en `redesign`, decisión 010)
 - **Depende de:** ninguno
@@ -152,6 +152,7 @@ Ninguna. La P-01 (cliente de Digie) no toca el diseño.
   - S-01: sin secretos en el diff.
   - `bun audit`: los mismos 6 avisos moderados que ya estaban en Pendientes.
   - Sin hallazgos nuevos.
+- **Cierre:** PR #7 fusionado en `redesign` el 2026-12-21, con CI y vista previa de Vercel en verde.
 - **Sin evidencia en video (M-4):** el spec no tiene "Casos a demostrar", porque no cambia comportamiento. Las capturas quedaron fuera del repo.
 
 ### Consumo
@@ -163,9 +164,9 @@ Rama `spec/018-design-system-v2` en este equipo (carril L, plugin odd 0.5.0). Lo
 
 | Quién | Modelo | Respuestas | Entrada (sin caché + escritura) | Lectura de caché | Salida | Minutos activos | Costo estimado (USD) |
 | ----- | ------ | ---------- | ------------------------------- | ---------------- | ------ | --------------- | -------------------- |
-| Sesión principal | claude-opus-5-5 | 63 | 236,242 | 15,652,261 | 52,954 | 38 | $6.08 |
-| **Total** | claude-opus-5-5 | 63 | 236,242 | 15,652,261 | 52,954 |  | $6.08 |
+| Sesión principal | claude-opus-5-5 | 70 | 241,096 | 17,240,672 | 55,936 | 43 | $6.50 |
+| **Total** | claude-opus-5-5 | 70 | 241,096 | 17,240,672 | 55,936 |  | $6.50 |
 
-**Costo estimado total:** $6.08 (precios del 2026-12-14 de `.claude/odd-precios.json`).
-<!-- odd-datos:{"tipo":"rama","rama":"spec/018-design-system-v2","carril":"L","version":"0.5.0","desde":"2026-12-21T19:23:17.456Z","respuestas":63,"entrada":134,"escrituraCache":236108,"lecturaCache":15652261,"salida":52954,"minutos":38,"costo":6.078932200000001,"porModelo":{"claude-opus-5-5":{"respuestas":63,"entrada":134,"escrituraCache":236108,"lecturaCache":15652261,"salida":52954}}} -->
+**Costo estimado total:** $6.50 (precios del 2026-12-14 de `.claude/odd-precios.json`).
+<!-- odd-datos:{"tipo":"rama","rama":"spec/018-design-system-v2","carril":"L","version":"0.5.0","desde":"2026-12-21T19:23:17.456Z","respuestas":70,"entrada":152,"escrituraCache":240944,"lecturaCache":17240672,"salida":55936,"minutos":43,"costo":6.4950144,"porModelo":{"claude-opus-5-5":{"respuestas":70,"entrada":152,"escrituraCache":240944,"lecturaCache":17240672,"salida":55936}}} -->
 <!-- /odd-consumo:rama:spec/018-design-system-v2 -->
