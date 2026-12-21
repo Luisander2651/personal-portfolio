@@ -14,12 +14,19 @@ const fluidTokens = designTokens.filter(({ mode }) => mode === 'fluido');
 const breakpointTokens = designTokens.filter(({ mode }) => mode === '768');
 const motionTimingTokens = designTokens
   .map(({ token }) => token)
-  .filter((token) => token.startsWith('--duration-') || token === '--stagger');
+  .filter((token) => token.startsWith('--duration-') || token.startsWith('--stagger'));
 
 const cssValue = (token: string) => {
   const value = css.root[token];
   if (value === undefined) throw new Error(`${token} is not declared in tokens.css`);
   return value;
+};
+
+/** Follows `var(--token)` references down to a literal value, for the contrast checks. */
+const resolvedValue = (token: string): string => {
+  const value = cssValue(token);
+  const reference = value.match(/^var\((--[a-z0-9-]+)\)$/)?.[1];
+  return reference ? resolvedValue(reference) : value;
 };
 
 describe('design tokens', () => {
@@ -87,8 +94,8 @@ describe('design tokens', () => {
   });
 
   it('points the font family tokens to the self-hosted font variables', () => {
-    expect(cssValue('--font-sans')).toBe('var(--font-geist)');
-    expect(cssValue('--font-mono')).toBe('var(--font-geist-mono)');
+    expect(cssValue('--font-sans')).toBe('var(--font-bricolage)');
+    expect(cssValue('--font-mono')).toBe('var(--font-jetbrains-mono)');
   });
 });
 
@@ -101,17 +108,18 @@ describe('color contrast', () => {
     '--color-warning',
     '--color-success',
   ].flatMap((foreground) =>
-    ['--color-bg', '--color-surface'].map((background) => [foreground, background, 4.5] as const),
+    ['--color-bg', '--color-surface', '--color-surface-raised'].map((background) => [foreground, background, 4.5] as const),
   );
 
+  // docs/specs/018-design-system-v2.md, CA-3.
   const pairs = [
     ...textOnBackgrounds,
     ['--color-on-accent', '--color-accent', 4.5],
-    ['--color-tag-text', '--color-tag-bg', 4.5],
-    ['--color-glow', '--color-bg', 3],
+    ['--color-error', '--color-surface', 4.5],
+    ['--color-accent', '--color-bg', 3],
   ] as const;
 
   it.each(pairs)('%s over %s is at least %s:1', (foreground, background, minimum) => {
-    expect(contrastRatio(cssValue(foreground), cssValue(background))).toBeGreaterThanOrEqual(minimum);
+    expect(contrastRatio(resolvedValue(foreground), resolvedValue(background))).toBeGreaterThanOrEqual(minimum);
   });
 });

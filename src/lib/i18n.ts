@@ -23,11 +23,11 @@ export type UiText = {
   /** The language selector: its accessible label, and the name and code of this language. */
   language: { label: string; name: string; code: string };
   /** Decorative code texts, the same in every language. */
-  decorative: { pathRoot: string; heroIndicator: string };
+  decorative: { heroIndicator: string };
   notFound: { title: string; line: string; back: string };
 };
 
-const DECORATIVE = { pathRoot: 'portfolio', heroIndicator: 'render(profile)' };
+const DECORATIVE = { heroIndicator: 'render(profile)' };
 
 /**
  * Anchors of the sections in each language: the correspondence between languages (CA-3.3). Kept

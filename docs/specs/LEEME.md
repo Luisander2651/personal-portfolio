@@ -71,10 +71,10 @@ Cada spec con pantalla nueva pasa por `/design-spec NNN` antes de aprobarse. Ref
 
 | Spec | Nombre | Tamaño | Estado | Depende de | Preguntas | Notas |
 | ---- | ------ | ------ | ------ | ---------- | --------- | ----- |
-| 018 | Sistema de diseño v2 | L | Por redactar | — | — | `design-v2.md` pasa a `design.md`, `tokens.css` y su prueba, fuentes Bricolage Grotesque y JetBrains Mono; componentes base, footer y 404 con el estilo nuevo. No cambia contenido |
+| [018](018-design-system-v2.md) | Sistema de diseño v2 | L | En progreso | — | — | `design-v2.md` pasa a `design.md` con tokens de transición, `tokens.css`, fuentes, estilos base, badge y encabezado de sección. No cambia contenido |
 | 019 | Hero con consola de API | L | Por redactar | 018 | — | Nombre animado, foto (decisión 008), consola con rutas y "Disponible para nuevos proyectos" en el CV y el contenido (decisión 007). Cambia la spec 003 |
 | 020 | Proyectos destacados | L | Por redactar | 018 | — | Arquitectura 3D con Three.js (decisión 006), demo de chat MCP, videos (decisión 008) y lista del resto. Cambia la spec 006 |
 | 021 | Stack, experiencia y formación | L | Por redactar | 018 | — | Tabla de uso, línea de tiempo, banda de formación e idiomas. Cambia las specs 004, 005, 007, 008 y 009 |
-| 022 | Navegación v2 | L | Por redactar | 019, 020, 021 | — | Cuatro anclas, paleta de comandos, barra de estado, copiar correo y contacto. Cambia el flujo principal (M-3) y las specs 010 y 011 |
+| 022 | Navegación, contacto y 404 v2 | L | Por redactar | 019, 020, 021 | — | Cuatro anclas, paleta de comandos, barra de estado, copiar correo, contacto (sustituye al footer) y 404 con estilo de API. Quita los últimos tokens de transición. Cambia el flujo principal (M-3) y las specs 010, 011 y 013. Puede necesitar dividirse al redactarlo |
 | 023 | Casos de estudio | L | Por redactar | 017, 020 | — | `/proyectos/<slug>/` y `/en/projects/<slug>/` con View Transition del título. Riesgo alto: SEO, sitemap y `hreflang` |
 | 024 | CV imprimible | M | Por redactar | 022 | — | `/cv/` y `/en/cv/` desde las colecciones. Cambia `funcionamiento.md` §11 |

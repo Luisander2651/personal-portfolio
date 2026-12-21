@@ -88,3 +88,14 @@ describe('TechStackSection styles', () => {
     });
   });
 });
+
+// docs/specs/018-design-system-v2.md, CA-10: the version 2 h3 (up to 40px) does not fit the narrow
+// category cards, so until spec 021 they use the h4 scale.
+describe('TechStackSection category titles', () => {
+  it('use the h4 scale of the system', () => {
+    const title = parseRules(styles).find(({ selector }) => selector === '.tech h3')?.body ?? '';
+    expect(title).toMatch(/font-size:\s*var\(--text-h4-size\)/);
+    expect(title).toMatch(/line-height:\s*var\(--text-h4-line-height\)/);
+    expect(title).toMatch(/font-weight:\s*var\(--text-h4-weight\)/);
+  });
+});

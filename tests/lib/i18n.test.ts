@@ -91,7 +91,7 @@ describe('UI dictionaries', () => {
 
   it('keep the decorative code texts identical in both languages', () => {
     expect(UI.en.decorative).toEqual(UI.es.decorative);
-    expect(UI.es.decorative).toEqual({ pathRoot: 'portfolio', heroIndicator: 'render(profile)' });
+    expect(UI.es.decorative).toEqual({ heroIndicator: 'render(profile)' });
     expect([UI.es.about.fileName, UI.es.about.fileLanguage]).toEqual(['about.md', 'markdown']);
   });
 

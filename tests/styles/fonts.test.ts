@@ -15,24 +15,25 @@ type FontFamilyConfig = {
 const families = (astroConfig.fonts ?? []) as FontFamilyConfig[];
 const family = (cssVariable: string) => families.find((font) => font.cssVariable === cssVariable);
 
+// docs/specs/018-design-system-v2.md, CA-4: variable fonts, so the weights are a range.
 const expectedFamilies = [
   {
-    cssVariable: '--font-geist',
-    name: 'Geist',
-    weights: [400, 500, 600],
+    cssVariable: '--font-bricolage',
+    name: 'Bricolage Grotesque',
+    weights: ['400 800'],
     fallbacks: ['ui-sans-serif', 'system-ui', 'sans-serif'],
   },
   {
-    cssVariable: '--font-geist-mono',
-    name: 'Geist Mono',
-    weights: [400, 500],
+    cssVariable: '--font-jetbrains-mono',
+    name: 'JetBrains Mono',
+    weights: ['400 600'],
     fallbacks: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
   },
 ];
 
 describe('self-hosted fonts', () => {
   it('registers exactly the two design system font families', () => {
-    expect(families.map(({ cssVariable }) => cssVariable).sort()).toEqual(['--font-geist', '--font-geist-mono']);
+    expect(families.map(({ cssVariable }) => cssVariable).sort()).toEqual(['--font-bricolage', '--font-jetbrains-mono']);
   });
 
   describe.each(expectedFamilies)('$name ($cssVariable)', ({ cssVariable, name, weights, fallbacks }) => {

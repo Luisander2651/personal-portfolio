@@ -16,17 +16,20 @@ const { status, locale = DEFAULT_LOCALE } = Astro.props;
 </span>
 
 <style>
-  /* Status badge (designs/000-design-system/design.md). Tokens only; the text carries the state. */
+  /* Status badge, version 2 (designs/000-design-system/design.md, "Badge de estado" and P-6).
+     Tokens only; the text carries the state, the color only reinforces it. */
   .status-badge {
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
-    height: var(--tag-height);
-    padding-inline: var(--tag-padding-x);
-    border: var(--border-width) solid;
+    height: var(--badge-height);
+    padding-inline: var(--badge-padding-x);
+    border: var(--border-width) solid color-mix(in srgb, var(--status-color) var(--status-border-mix), transparent);
     border-radius: var(--radius-full);
+    background-color: color-mix(in srgb, var(--status-color) var(--status-bg-mix), transparent);
+    color: var(--status-color);
     font-family: var(--font-mono);
-    font-size: var(--tag-font-size);
+    font-size: var(--badge-font-size);
     font-weight: var(--text-mono-label-weight);
     line-height: 1;
     white-space: nowrap;
@@ -42,19 +45,29 @@ const { status, locale = DEFAULT_LOCALE } = Astro.props;
 
   .status-badge--completed,
   .status-badge--in-production {
-    border-color: var(--color-success-border);
-    background-color: var(--color-success-bg);
-    color: var(--color-success);
+    --status-color: var(--color-success);
   }
 
   .status-badge--in-progress,
   .status-badge--degree-pending {
-    border-color: var(--color-warning-border);
-    background-color: var(--color-warning-bg);
-    color: var(--color-warning);
+    --status-color: var(--color-warning);
   }
 
-  .status-badge--in-progress .status-badge-dot {
-    box-shadow: 0 0 var(--space-2) var(--color-warning);
+  /* P-6 · the live dot pulses; with reduced motion it stays still. */
+  @media (prefers-reduced-motion: no-preference) {
+    .status-badge--in-production .status-badge-dot {
+      animation: status-badge-pulse var(--duration-pulse) var(--ease-out) infinite;
+    }
+  }
+
+  @keyframes status-badge-pulse {
+    0% {
+      box-shadow: 0 0 0 0 var(--status-color);
+    }
+
+    70%,
+    100% {
+      box-shadow: 0 0 0 var(--status-dot-size) transparent;
+    }
   }
 </style>

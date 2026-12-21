@@ -1,6 +1,7 @@
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { beforeAll, describe, expect, it } from 'vitest';
 import SectionHeader from '../../src/components/SectionHeader.astro';
+import sectionHeaderSource from '../../src/components/SectionHeader.astro?raw';
 
 const props = { anchor: 'seccion-de-prueba', title: 'Sección de prueba', headingId: 'seccion-de-prueba-title' };
 
@@ -37,7 +38,36 @@ describe('SectionHeader', () => {
     const path = hidden.find((text) => text.includes(props.anchor));
 
     expect(path).toBeDefined();
-    expect(path).toMatch(/portfolio\s*\/\s*seccion-de-prueba/);
-    expect(path).not.toContain('#');
+    expect(path).toBe('GET /seccion-de-prueba');
+  });
+
+  // docs/specs/018-design-system-v2.md, CA-8.
+  describe('styles', () => {
+    const styles = (sectionHeaderSource.match(/<style[^>]*>([\s\S]*?)<\/style>/)?.[1] ?? '').replace(/\/\*[\s\S]*?\*\//g, '');
+    const rule = (selector: string) =>
+      [...styles.matchAll(/([^{}]+)\{([^{}]*)\}/g)].find(([, s]) => s?.trim() === selector)?.[2] ?? '';
+
+    it('colors the method with the success color and the path with the muted text, in mono', () => {
+      expect(html).toMatch(/<span class="section-header-method[^"]*"[^>]*>GET<\/span>/);
+      expect(rule('.section-header-method')).toMatch(/color:\s*var\(--color-success\)/);
+      expect(rule('.section-header-path')).toMatch(/color:\s*var\(--color-text-muted\)/);
+      expect(rule('.section-header-path')).toMatch(/font-family:\s*var\(--font-mono\)/);
+      expect(rule('.section-header-path')).toMatch(/font-size:\s*var\(--text-mono-size\)/);
+    });
+
+    it('closes the header with the border color', () => {
+      expect(rule('.section-header')).toMatch(/border-bottom:\s*var\(--border-width\) solid var\(--color-border\)/);
+    });
+
+    it('puts the path to the right of the title from 768px', () => {
+      const wide = styles.match(/@media\s*\(min-width:\s*768px\)\s*\{([\s\S]*?\})\s*\}/)?.[1] ?? '';
+      expect(wide).toMatch(/\.section-header\s*\{[^}]*flex-direction:\s*row/);
+      expect(wide).toMatch(/justify-content:\s*space-between/);
+    });
+
+    it('uses no literal colors, sizes or spacing', () => {
+      const values = [...styles.matchAll(/:\s*([^;{}]+);/g)].map(([, value]) => value ?? '');
+      expect(values.filter((value) => /#[0-9a-f]{3,8}\b|\b(rgba?|hsla?)\(|\b\d*\.?\d+(px|rem|em|%|ms|s)\b/i.test(value))).toEqual([]);
+    });
   });
 });

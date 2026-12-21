@@ -1,31 +1,30 @@
 /*
- * Global base styles. Only design tokens from tokens.css are used
- * (designs/000-design-system/design.md, "Estilos base" and "Fondo de página").
+ * Global base styles, version 2. Only design tokens from tokens.css are used
+ * (designs/000-design-system/design.md, "Estilos base"; docs/specs/018-design-system-v2.md, CA-5).
+ * The status bar padding and the skip link arrive with spec 022.
  */
 
 :root {
   color-scheme: dark;
 }
 
+html {
+  /* Anchored sections stop below the fixed navigation bar. */
+  scroll-padding-top: calc(var(--nav-height) + var(--space-4));
+}
+
 body {
   margin: 0;
-  /* Page background, top to bottom: halo (painted once, fixed to the viewport), grid lines, base color. */
+  /* Page background: the halo, painted once over the ink, without grid lines. */
   background-color: var(--color-bg);
-  background-image:
-    var(--page-halo),
-    linear-gradient(var(--color-grid-line) var(--border-width), transparent var(--border-width)),
-    linear-gradient(90deg, var(--color-grid-line) var(--border-width), transparent var(--border-width));
-  background-size:
-    auto,
-    var(--grid-size) var(--grid-size),
-    var(--grid-size) var(--grid-size);
-  background-repeat: no-repeat, repeat, repeat;
-  background-attachment: fixed, scroll, scroll;
+  background-image: var(--page-halo);
+  background-repeat: no-repeat;
   color: var(--color-text);
   font-family: var(--font-sans);
   font-size: var(--text-body-size);
   line-height: var(--text-body-line-height);
   font-weight: var(--text-body-weight);
+  overflow-x: clip;
 }
 
 h1 {
@@ -46,6 +45,13 @@ h3 {
   font-size: var(--text-h3-size);
   line-height: var(--text-h3-line-height);
   font-weight: var(--text-h3-weight);
+  letter-spacing: var(--text-h3-tracking);
+}
+
+h4 {
+  font-size: var(--text-h4-size);
+  line-height: var(--text-h4-line-height);
+  font-weight: var(--text-h4-weight);
 }
 
 p {
@@ -59,10 +65,10 @@ small {
   line-height: var(--text-small-line-height);
 }
 
-code {
+code, kbd {
   font-family: var(--font-mono);
-  font-size: var(--text-code-size);
-  line-height: var(--text-code-line-height);
+  font-size: var(--text-mono-size);
+  line-height: var(--text-mono-line-height);
 }
 
 a {
@@ -81,11 +87,6 @@ a:hover {
 ::selection {
   background-color: var(--color-selection-bg);
   color: var(--color-selection-text);
-}
-
-/* Anchored sections stop below the fixed navigation bar (designs/010-navigation/design.md). */
-section[id] {
-  scroll-margin-top: var(--nav-height);
 }
 
 /* M-3: smooth scrolling to anchors; with reduced motion the jump is immediate. */

@@ -26,20 +26,19 @@ describe('base styles', () => {
     expect(rules[':root']).toMatchObject({ 'color-scheme': 'dark' });
   });
 
-  it('paints the page background with the halo, grid lines and bg color', () => {
-    const grid = 'var(--color-grid-line) var(--border-width), transparent var(--border-width)';
+  // docs/specs/018-design-system-v2.md, CA-5: halo over the ink, no grid lines.
+  it('paints the page background with the halo over the bg color, without grid lines', () => {
     expect(rules['body']).toMatchObject({
       'background-color': 'var(--color-bg)',
-      'background-image': `var(--page-halo), linear-gradient(${grid}), linear-gradient(90deg, ${grid})`,
-      'background-size': 'auto, var(--grid-size) var(--grid-size), var(--grid-size) var(--grid-size)',
+      'background-image': 'var(--page-halo)',
+      'background-repeat': 'no-repeat',
     });
+    expect(baseCss).not.toContain('--color-grid-line');
+    expect(baseCss).not.toContain('--grid-size');
   });
 
-  it('paints the halo once, fixed to the viewport, and repeats only the grid', () => {
-    expect(rules['body']).toMatchObject({
-      'background-repeat': 'no-repeat, repeat, repeat',
-      'background-attachment': 'fixed, scroll, scroll',
-    });
+  it('clips horizontal overflow of the page', () => {
+    expect(rules['body']).toMatchObject({ 'overflow-x': 'clip' });
   });
 
   it('removes the default body margin', () => {
@@ -59,10 +58,11 @@ describe('base styles', () => {
   it.each([
     ['h1', { 'font-size': 'var(--text-h1-size)', 'line-height': 'var(--text-h1-line-height)', 'font-weight': 'var(--text-h1-weight)', 'letter-spacing': 'var(--text-h1-tracking)' }],
     ['h2', { 'font-size': 'var(--text-h2-size)', 'line-height': 'var(--text-h2-line-height)', 'font-weight': 'var(--text-h2-weight)', 'letter-spacing': 'var(--text-h2-tracking)' }],
-    ['h3', { 'font-size': 'var(--text-h3-size)', 'line-height': 'var(--text-h3-line-height)', 'font-weight': 'var(--text-h3-weight)' }],
+    ['h3', { 'font-size': 'var(--text-h3-size)', 'line-height': 'var(--text-h3-line-height)', 'font-weight': 'var(--text-h3-weight)', 'letter-spacing': 'var(--text-h3-tracking)' }],
+    ['h4', { 'font-size': 'var(--text-h4-size)', 'line-height': 'var(--text-h4-line-height)', 'font-weight': 'var(--text-h4-weight)' }],
     ['p', { 'font-size': 'var(--text-body-size)', 'line-height': 'var(--text-body-line-height)', 'font-weight': 'var(--text-body-weight)' }],
     ['small', { 'font-size': 'var(--text-small-size)', 'line-height': 'var(--text-small-line-height)' }],
-    ['code', { 'font-family': 'var(--font-mono)', 'font-size': 'var(--text-code-size)', 'line-height': 'var(--text-code-line-height)' }],
+    ['code, kbd', { 'font-family': 'var(--font-mono)', 'font-size': 'var(--text-mono-size)', 'line-height': 'var(--text-mono-line-height)' }],
   ])('styles %s with all the tokens of its level', (selector, declarations) => {
     expect(rules[selector]).toEqual(declarations);
   });
@@ -97,7 +97,8 @@ describe('base styles', () => {
   });
 
   it('keeps anchored sections clear of the fixed navigation bar', () => {
-    expect(rules['section[id]']).toEqual({ 'scroll-margin-top': 'var(--nav-height)' });
+    expect(rules['html']).toMatchObject({ 'scroll-padding-top': 'calc(var(--nav-height) + var(--space-4))' });
+    expect(rules['section[id]']).toBeUndefined();
   });
 
   it('uses no literal colors, sizes or durations', () => {
