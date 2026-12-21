@@ -1,6 +1,6 @@
 # Spec 016 — Actualización del CV
 
-- **Estado:** En progreso
+- **Estado:** Terminado (PR #1, 2026-12-14)
 - **Tamaño:** L
 - **Rama:** `spec/016-cv-update`
 - **Depende de:** ninguno pendiente (parte de las specs 004 a 008 y 015, terminadas)
@@ -234,7 +234,7 @@ Visto bueno de Luisander, 2026-12-14. Cada tarea empieza por su prueba en rojo y
 - **Diseño:** respeta el sistema, con los cambios de la decisión 003.
 - **Seguridad:** S-04, S-05, S-06 y S-07 sin hallazgos en el código del cambio. S-08: los 12 avisos altos, anteriores al cambio, se corrigieron con `bun audit fix` y `bun dedupe` (sin él quedaban dos versiones de Vite y fallaban los tipos). Quedan 5 medios; ver "Pendientes" en `docs/seguridad.md`.
 - **Cambios respecto al plan:** `devops-tools.md` pasa a `cloud-devops.md`. Con el Auth Microservice retirado, ningún contenido usa "En curso"; el estado se conserva.
-- **Sin probar:** la vista previa y la producción de Vercel.
+- **Publicado:** 2026-12-14. Comprobado en producción: `/` y `/en/` con el contenido nuevo, la 404, el sitemap, `robots.txt` y las cabeceras de seguridad.
 
 ### Consumo
 
@@ -243,13 +243,13 @@ Rama `spec/016-cv-update` en este equipo (carril L, plugin odd 0.4.0). Lo actual
 
 | Quién | Modelo | Respuestas | Entrada (sin caché + escritura) | Lectura de caché | Salida | Minutos activos | Costo estimado (USD) |
 | ----- | ------ | ---------- | ------------------------------- | ---------------- | ------ | --------------- | -------------------- |
-| Sesión principal | claude-opus-5-5 | 49 | 559,535 | 11,436,568 | 56,546 | 45 | $7.89 |
+| Sesión principal | claude-opus-5-5 | 54 | 564,087 | 12,099,450 | 59,759 | 54 | $8.13 |
 | odd:implementador: T4 tech stack icons | claude-sonnet-5-5 | 6 | 22,932 | 92,249 | 3,792 | 3 | $0.14 |
-| **Total** | claude-opus-5-5 | 49 | 559,535 | 11,436,568 | 56,546 |  | $7.89 |
+| **Total** | claude-opus-5-5 | 54 | 564,087 | 12,099,450 | 59,759 |  | $8.13 |
 | **Total** | claude-sonnet-5-5 | 6 | 22,932 | 92,249 | 3,792 |  | $0.14 |
 
-**Costo estimado total:** $8.03 (precios del 2026-12-14 de `.claude/odd-precios.json`).
-<!-- odd-datos:{"tipo":"rama","rama":"spec/016-cv-update","carril":"L","version":"0.4.0","desde":"2026-12-14T16:24:50.849Z","respuestas":55,"entrada":126,"escrituraCache":582341,"lecturaCache":11528817,"salida":60338,"minutos":45,"costo":8.0329065,"porModelo":{"claude-opus-5-5":{"respuestas":49,"entrada":114,"escrituraCache":559421,"lecturaCache":11436568,"salida":56546},"claude-sonnet-5-5":{"respuestas":6,"entrada":12,"escrituraCache":22920,"lecturaCache":92249,"salida":3792}}} -->
+**Costo estimado total:** $8.27 (precios del 2026-12-14 de `.claude/odd-precios.json`).
+<!-- odd-datos:{"tipo":"rama","rama":"spec/016-cv-update","carril":"L","version":"0.4.0","desde":"2026-12-14T16:24:50.849Z","respuestas":60,"entrada":140,"escrituraCache":586879,"lecturaCache":12191699,"salida":63551,"minutos":54,"costo":8.2661029,"porModelo":{"claude-opus-5-5":{"respuestas":54,"entrada":128,"escrituraCache":563959,"lecturaCache":12099450,"salida":59759},"claude-sonnet-5-5":{"respuestas":6,"entrada":12,"escrituraCache":22920,"lecturaCache":92249,"salida":3792}}} -->
 <!-- /odd-consumo:rama:spec/016-cv-update -->
 
 - **Tareas en paralelo:** T4 (subagente, 3.5 min) a la vez que T1 a T3.
