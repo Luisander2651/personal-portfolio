@@ -1,0 +1,366 @@
+---
+/*
+ * Arquitectura de DentissaApp en 3D, con un panel accesible que lista los servicios.
+ * Sin WebGL, el panel sigue funcionando y la escena se sustituye por un diagrama plano.
+ */
+import type { ArchEdge, ArchNode } from '../scripts/architecture3d';
+
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+
+const nodes: (ArchNode & { info: string })[] = [
+  { id: 'spa', title: 'Cliente SPA', sub: 'navegador', x: -9, z: 0, info: 'La aplicación web del consultorio. Se autentica contra la API con Laravel Sanctum.' },
+  { id: 'cf', title: 'Cloudflare', sub: 'HTTPS y proxy', x: -4.6, z: 0, info: 'Todo el tráfico entra por Cloudflare, con HTTPS de Let’s Encrypt en el origen.' },
+  { id: 'api', title: 'Laravel 12', sub: 'monolito modular', x: 0, z: 0, hot: true, w: 2.6, d: 1.9, info: 'El corazón: módulos con capas Domain, Application e Infrastructure. Corre en DigitalOcean detrás del firewall UFW.' },
+  { id: 'pg', title: 'PostgreSQL', sub: 'datos', x: 4.8, z: -3, info: 'Base de datos relacional de la plataforma.' },
+  { id: 'r2', title: 'Cloudflare R2', sub: 'archivos', x: 4.8, z: 0, info: 'Almacenamiento de archivos fuera del servidor.' },
+  { id: 'redis', title: 'Redis', sub: 'Laravel Queues', x: 0, z: 3.4, info: 'Cola de trabajos: las notificaciones se envían en segundo plano y la API responde sin esperar.' },
+  { id: 'brevo', title: 'Brevo', sub: 'correos', x: 4.8, z: 3.4, info: 'Envío de correos transaccionales desde los trabajos de la cola.' },
+  { id: 'ci', title: 'GitHub Actions', sub: '200+ archivos de prueba', x: -4.6, z: -3.4, w: 2.6, info: 'Cada cambio pasa por más de 200 archivos de pruebas con PHPUnit y Pest antes de llegar a producción.' },
+];
+
+const edges: ArchEdge[] = [
+  { from: 'spa', to: 'cf' },
+  { from: 'cf', to: 'api' },
+  { from: 'api', to: 'pg', color: 'key' },
+  { from: 'api', to: 'r2', color: 'key' },
+  { from: 'api', to: 'redis' },
+  { from: 'redis', to: 'brevo', color: 'live' },
+  { from: 'ci', to: 'api', color: 'live', dashed: true, speed: 0.2 },
+];
+---
+
+<div class:list={['arch', { compact }]} data-arch data-nodes={JSON.stringify(nodes)} data-edges={JSON.stringify(edges)}>
+  <div class="stage" data-arch-stage>
+    <div class="flat" data-arch-flat>
+      {nodes.map((n) => <div class:list={['flat-node', { hot: n.hot }]}><b>{n.title}</b><span>{n.sub}</span></div>)}
+    </div>
+    <p class="hint" aria-hidden="true">Pasa el cursor por un servicio</p>
+    <div class="loading" data-arch-loading aria-hidden="true"><span class="spinner"></span>Cargando escena 3D</div>
+  </div>
+  <aside class="panel" aria-label="Servicios de la arquitectura">
+    <p class="panel-title">Servicios</p>
+    <ul>
+      {
+        nodes.map((n) => (
+          <li>
+            <button type="button" data-node={n.id} aria-pressed="false">
+              <span class:list={['mark', { hot: n.hot }]} aria-hidden="true" />
+              {n.title}
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="info" aria-live="polite" data-arch-info>Toca un servicio para ver qué hace. Las luces son peticiones viajando entre ellos.</p>
+  </aside>
+</div>
+
+<style>
+  .arch {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: radial-gradient(600px 300px at 45% 40%, rgb(255 181 71 / 0.06), transparent 70%), var(--ink);
+    overflow: hidden;
+  }
+
+  .stage {
+    position: relative;
+    min-height: 500px;
+  }
+
+  .compact .stage {
+    min-height: 400px;
+  }
+
+  .stage :global(canvas) {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+
+  .stage :global(.arch-labels) {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .stage :global(.arch-label) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4px 8px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgb(19 27 44 / 0.9);
+    font-size: 13px;
+    line-height: 1.25;
+    white-space: nowrap;
+    transition: opacity 0.3s var(--ease), border-color 0.2s, transform 0.2s var(--ease);
+  }
+
+  .stage :global(.arch-label b) {
+    color: var(--paper);
+    font-weight: 600;
+  }
+
+  .stage :global(.arch-label span) {
+    color: var(--dim);
+    font-size: 11.5px;
+  }
+
+  .stage :global(.arch-label.hot),
+  .stage :global(.arch-label.on) {
+    border-color: var(--lamp);
+  }
+
+  .stage :global(.arch-label.dim) {
+    opacity: 0.4 !important;
+  }
+
+  .flat {
+    display: none;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 24px;
+  }
+
+  .arch[data-flat] .flat {
+    display: flex;
+  }
+
+  .arch[data-flat] .hint {
+    display: none;
+  }
+
+  .flat-node {
+    display: flex;
+    flex-direction: column;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--panel-2);
+    font-size: 14px;
+  }
+
+  .flat-node.hot {
+    border-color: var(--lamp);
+  }
+
+  .flat-node span {
+    color: var(--dim);
+    font-size: 12px;
+  }
+
+  .loading {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--dim);
+  }
+
+  .arch[data-loading] .loading {
+    display: flex;
+  }
+
+  .spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--line);
+    border-top-color: var(--lamp);
+    border-radius: 999px;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .hint {
+    position: absolute;
+    left: 16px;
+    bottom: 14px;
+    font-size: 13px;
+    color: var(--dim);
+    pointer-events: none;
+  }
+
+  .panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    border-left: 1px solid var(--line);
+    background: rgb(19 27 44 / 0.6);
+  }
+
+  .panel-title {
+    font-size: 14px;
+    color: var(--dim);
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .panel button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 36px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--fog);
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .panel button:hover,
+  .panel button[aria-pressed='true'] {
+    background: var(--panel-2);
+    color: var(--paper);
+  }
+
+  .mark {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--line-2);
+  }
+
+  .mark.hot,
+  .panel button[aria-pressed='true'] .mark {
+    background: var(--lamp);
+  }
+
+  .info {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--fog);
+    min-height: 6.5em;
+  }
+
+  @media (max-width: 860px) {
+    .arch {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .stage {
+      min-height: 540px;
+    }
+
+    .stage :global(.arch-label) {
+      padding: 3px 6px;
+      font-size: 12px;
+    }
+
+    .stage :global(.arch-label span) {
+      display: none;
+    }
+
+    .hint {
+      display: none;
+    }
+
+    .panel {
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    ul {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+
+    .panel button {
+      width: auto;
+    }
+  }
+</style>
+
+<script>
+  import type { ArchEdge, ArchNode } from '../scripts/architecture3d';
+
+  type Node = ArchNode & { info: string };
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-arch]')) {
+    const nodes = JSON.parse(root.dataset.nodes ?? '[]') as Node[];
+    const edges = JSON.parse(root.dataset.edges ?? '[]') as ArchEdge[];
+    const stage = root.querySelector<HTMLElement>('[data-arch-stage]');
+    const info = root.querySelector<HTMLElement>('[data-arch-info]');
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-node]')];
+    const defaultInfo = info?.textContent ?? '';
+    let api: { focus: (id: string | null) => void } | null = null;
+    let locked: string | null = null;
+
+    const show = (id: string | null) => {
+      const node = nodes.find((n) => n.id === id);
+      if (info) info.textContent = node ? `${node.title}. ${node.info}` : defaultInfo;
+      for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.node === id));
+    };
+
+    for (const b of buttons) {
+      b.addEventListener('mouseenter', () => {
+        api?.focus(b.dataset.node ?? null);
+        show(b.dataset.node ?? null);
+      });
+      b.addEventListener('mouseleave', () => {
+        api?.focus(locked);
+        show(locked);
+      });
+      b.addEventListener('click', () => {
+        locked = locked === b.dataset.node ? null : (b.dataset.node ?? null);
+        api?.focus(locked);
+        show(locked);
+      });
+    }
+
+    if (!stage) continue;
+
+    // La escena 3D se carga solo cuando el diagrama se acerca a la pantalla.
+    const loader = new IntersectionObserver(
+      async ([entry]) => {
+        if (!entry.isIntersecting) return;
+        loader.disconnect();
+        root.setAttribute('data-loading', '');
+        const mod = await import('../scripts/architecture3d').finally(() => root.removeAttribute('data-loading'));
+        if (!mod.hasWebGL()) {
+          root.setAttribute('data-flat', '');
+          return;
+        }
+        try {
+          api = mod.mountArchitecture(stage, nodes, edges, (id) => {
+            if (!id && locked) api?.focus(locked);
+            show(id ?? locked);
+          });
+        } catch {
+          root.setAttribute('data-flat', '');
+        }
+      },
+      { rootMargin: '400px 0px' },
+    );
+    loader.observe(stage);
+  }
+</script>

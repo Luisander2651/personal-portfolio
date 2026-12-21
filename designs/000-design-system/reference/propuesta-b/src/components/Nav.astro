@@ -1,0 +1,361 @@
+---
+import { sections } from '../data/profile';
+import Icon from './Icon.astro';
+
+const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '/index.html';
+const href = (id: string) => (isHome ? `#${id}` : `/#${id}`);
+---
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/">Luis Mario<span aria-hidden="true">.</span></a>
+    <nav aria-label="Principal" id="menu-principal" data-menu>
+      <ul>
+        {sections.map((s) => <li><a href={href(s.id)} data-section={s.id}>{s.label}</a></li>)}
+        <li class="menu-cv"><a href="/cv/"><Icon name="download" />Descargar CV</a></li>
+      </ul>
+    </nav>
+    <button class="search" type="button" data-open-palette aria-label="Buscar y navegar (Ctrl K)">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"></circle><path d="M13.5 13.5 17 17"></path></svg>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <a class="cv" href="/cv/"><Icon name="download" />Descargar CV</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-principal" data-menu-toggle>
+      <span class="visually-hidden" data-menu-label>Abrir menú</span>
+      <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background-color: rgb(12 18 32 / 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+    min-height: 72px;
+  }
+
+  .brand {
+    color: var(--paper);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+
+  .brand span {
+    color: var(--lamp);
+  }
+
+  .brand:hover {
+    color: var(--paper);
+  }
+
+  nav {
+    margin-left: auto;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  nav a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 8px;
+    color: var(--fog);
+    font-size: 16px;
+    text-decoration: none;
+    transition: color 0.2s var(--ease);
+  }
+
+  nav a::after {
+    content: '';
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 8px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--lamp);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s var(--ease);
+  }
+
+  nav a:hover,
+  nav a[aria-current='true'] {
+    color: var(--paper);
+  }
+
+  nav a[aria-current='true']::after {
+    transform: scaleX(1);
+  }
+
+  .search {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--dim);
+    cursor: pointer;
+  }
+
+  .search:hover {
+    color: var(--paper);
+    border-color: var(--line-2);
+  }
+
+  .search svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+
+  .search kbd {
+    font-size: 12px;
+  }
+
+  .cv {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid rgb(255 181 71 / 0.45);
+    border-radius: 10px;
+    color: var(--lamp);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .cv:hover {
+    background: rgb(255 181 71 / 0.1);
+  }
+
+  .menu-btn,
+  .menu-cv {
+    display: none;
+  }
+
+  /* Teléfono y tableta: una sola fila y menú desplegable. */
+  @media (max-width: 820px) {
+    .nav-inner {
+      flex-wrap: nowrap;
+      gap: 8px;
+      min-height: 64px;
+    }
+
+    .search {
+      margin-left: auto;
+      width: 44px;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .search kbd,
+    .cv {
+      display: none;
+    }
+
+    .menu-btn {
+      display: inline-grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: transparent;
+      color: var(--paper);
+      cursor: pointer;
+    }
+
+    .menu-btn[aria-expanded='true'] {
+      border-color: var(--lamp);
+    }
+
+    .burger {
+      position: relative;
+      display: block;
+      width: 18px;
+      height: 14px;
+    }
+
+    .burger span {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: transform 0.3s var(--ease), opacity 0.2s;
+    }
+
+    .burger span:nth-child(1) {
+      top: 0;
+    }
+
+    .burger span:nth-child(2) {
+      top: 6px;
+    }
+
+    .burger span:nth-child(3) {
+      top: 12px;
+    }
+
+    .menu-btn[aria-expanded='true'] .burger span:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    .menu-btn[aria-expanded='true'] .burger span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-btn[aria-expanded='true'] .burger span:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    nav {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      margin: 0;
+      padding: 8px var(--gutter) 20px;
+      border-bottom: 1px solid var(--line);
+      background: var(--ink);
+      box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.8);
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: opacity 0.25s var(--ease), transform 0.3s var(--ease), visibility 0s linear 0.3s;
+    }
+
+    nav[data-open] {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.25s var(--ease), transform 0.3s var(--ease);
+    }
+
+    ul {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    nav a {
+      width: 100%;
+      min-height: 52px;
+      padding: 0 4px;
+      border-bottom: 1px solid var(--line);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--paper);
+    }
+
+    nav a::after {
+      display: none;
+    }
+
+    nav a[aria-current='true'] {
+      color: var(--lamp);
+    }
+
+    .menu-cv {
+      display: block;
+      padding-top: 16px;
+    }
+
+    .menu-cv a {
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      border: 1px solid rgb(255 181 71 / 0.45);
+      border-radius: 12px;
+      color: var(--lamp);
+      font-size: 16px;
+    }
+  }
+</style>
+
+<script>
+  // Menú desplegable en pantallas angostas.
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  const menuBtn = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menuLabel = document.querySelector<HTMLElement>('[data-menu-label]');
+  if (menu && menuBtn) {
+    const setOpen = (open: boolean) => {
+      menu.toggleAttribute('data-open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      if (menuLabel) menuLabel.textContent = open ? 'Cerrar menú' : 'Abrir menú';
+    };
+    menuBtn.addEventListener('click', () => setOpen(!menu.hasAttribute('data-open')));
+    menu.addEventListener('click', (event) => {
+      if ((event.target as HTMLElement).closest('a')) setOpen(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.hasAttribute('data-open')) {
+        setOpen(false);
+        menuBtn.focus();
+      }
+    });
+    document.addEventListener('click', (event) => {
+      const t = event.target as Node;
+      if (menu.hasAttribute('data-open') && !menu.contains(t) && !menuBtn.contains(t)) setOpen(false);
+    });
+    window.matchMedia('(min-width: 821px)').addEventListener('change', () => setOpen(false));
+  }
+
+  // Marca la sección visible en la navegación.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.nav a[data-section]')];
+  const targets = links
+    .map((a) => document.getElementById(a.dataset.section ?? ''))
+    .filter((el): el is HTMLElement => el !== null);
+
+  if (targets.length) {
+    const visible = new Map<string, number>();
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) visible.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+        let best: string | null = null;
+        let bestRatio = 0;
+        for (const [id, ratio] of visible) {
+          if (ratio > bestRatio) {
+            best = id;
+            bestRatio = ratio;
+          }
+        }
+        for (const a of links) a.setAttribute('aria-current', String(a.dataset.section === best));
+      },
+      { rootMargin: '-30% 0px -50% 0px', threshold: [0, 0.01, 0.2, 0.5, 1] },
+    );
+    for (const t of targets) navObserver.observe(t);
+  }
+</script>

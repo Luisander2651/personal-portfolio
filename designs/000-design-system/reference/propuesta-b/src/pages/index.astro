@@ -1,0 +1,573 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Architecture from '../components/Architecture.astro';
+import ChatDemo from '../components/ChatDemo.astro';
+import StackTable from '../components/StackTable.astro';
+import Timeline from '../components/Timeline.astro';
+import Icon from '../components/Icon.astro';
+import ProjectVideo from '../components/ProjectVideo.astro';
+import { education, languages, profile, projects, school, type Status } from '../data/profile';
+
+const color = (s: Status) => (s === 'Título en trámite' || s === 'En curso' ? 'var(--lamp)' : 'var(--live)');
+const [dentissa, refacciones, ...more] = projects;
+---
+
+<Base>
+  <main>
+    <Hero />
+
+    <section id="proyectos" class="wrap block lazy-section" aria-labelledby="proyectos-title">
+      <div class="section-head" data-reveal>
+        <div>
+          <h2 id="proyectos-title">Proyectos</h2>
+          <p>Sistemas en producción, con pruebas y decisiones de arquitectura que puedo explicar.</p>
+        </div>
+        <code class="endpoint"><b>GET</b> /proyectos</code>
+      </div>
+
+      <article id="p-dentissaapp" class="feature wide">
+        <div class="feature-text">
+          <span class="pill" data-reveal style={`--c: ${color(dentissa.status)}`}>{dentissa.status}</span>
+          <h3 data-reveal style="view-transition-name: title-dentissaapp; --rd: 80ms">{dentissa.name}</h3>
+          <p class="lead" data-reveal style="--rd: 160ms">{dentissa.lead}</p>
+          <dl class="facts" data-reveal="right" style="--rd: 200ms">
+            {
+              dentissa.facts.map(([k, v]) => (
+                <div>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <a class="more" href="/proyectos/dentissaapp/" data-astro-prefetch="hover" data-reveal style="--rd: 240ms">Leer el caso de estudio <Icon name="arrowRight" /></a>
+        </div>
+        <div class="feature-visual full" data-reveal="zoom">
+          <Architecture />
+        </div>
+        <div class="feature-visual full" data-reveal>
+          <ProjectVideo
+            src="/media/dentissa-recorrido.mp4"
+            poster="/media/dentissa-recorrido-poster.jpg"
+            url="localhost:8000 · Docker"
+            label="Recorrido por DentissaApp: sitio público con tratamientos en 3D, agenda, tratamientos y reportes del panel"
+            caption="DentissaApp corriendo en Docker: sitio público con el recorrido 3D de tratamientos y panel de administración (agenda, tratamientos y reportes)."
+          />
+        </div>
+      </article>
+
+      <article id="p-refacciones" class="feature reverse">
+        <div class="feature-visual" data-reveal="left">
+          <ChatDemo />
+        </div>
+        <div class="feature-text" data-reveal="right" style="--rd: 120ms">
+          <span class="pill" data-live style={`--c: ${color(refacciones.status)}`}>{refacciones.status}</span>
+          <h3 style="view-transition-name: title-refacciones">{refacciones.name}</h3>
+          <p class="lead">{refacciones.lead}</p>
+          <dl class="facts">
+            {
+              refacciones.facts.map(([k, v]) => (
+                <div>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <p class="stack-line">{['Hono', 'React', 'Drizzle ORM', 'zod'].join(' / ')}</p>
+          <a class="more" href="/proyectos/refacciones/" data-astro-prefetch="hover">Leer el caso de estudio <Icon name="arrowRight" /></a>
+        </div>
+      </article>
+
+      <div class="video-row" data-reveal>
+          <ProjectVideo
+            src="/media/refacciones-recorrido.mp4"
+            poster="/media/refacciones-recorrido-poster.jpg"
+            url="refacciones-tortilleras.luisander.workers.dev"
+            label="Recorrido por Refacciones Tortilleras en producción: catálogo, panel, bitácora y conexión MCP"
+            caption="En producción: catálogo público, panel de administración, bitácora con los cambios propuestos por Claude y la conexión MCP activa."
+          />
+      </div>
+
+      <div class="more-list">
+        <h3 data-reveal>Más proyectos</h3>
+        {
+          more.map((p, i) => (
+            <article id={`p-${p.slug}`} class="row" data-reveal style={`--rd: ${i * 100}ms`}>
+              <h4>{p.name}</h4>
+              <p>{p.lead}</p>
+              <div class="row-meta">
+                <span class="pill" data-live={p.status === 'En producción' ? '' : undefined} style={`--c: ${color(p.status)}`}>
+                  {p.status}
+                </span>
+                <span class="stack-line">{p.stack.join(' / ')}</span>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section id="stack" class="wrap block lazy-section" aria-labelledby="stack-title">
+      <div class="section-head" data-reveal>
+        <div>
+          <h2 id="stack-title">Dónde he usado cada tecnología</h2>
+          <p>Pasa por una tecnología para ver en qué proyecto la usé, o por un proyecto para ver su stack.</p>
+        </div>
+        <code class="endpoint"><b>GET</b> /stack</code>
+      </div>
+      <div data-reveal style="--rd: 100ms"><StackTable /></div>
+    </section>
+
+    <section id="experiencia" class="wrap block lazy-section" aria-labelledby="exp-title">
+      <div class="section-head" data-reveal>
+        <h2 id="exp-title">Experiencia</h2>
+        <code class="endpoint"><b>GET</b> /experiencia</code>
+      </div>
+      <div data-reveal style="--rd: 100ms"><Timeline /></div>
+
+      <div class="band" data-reveal="zoom">
+        <div class="band-col wide">
+          <h3>Formación</h3>
+          {
+            education.map((e) => (
+              <div class="band-row">
+                <div class="band-main">
+                  <span class="band-title">{e.degree}</span>
+                  <span class="band-sub">{e.detail ? `${e.detail}. ${school}` : school}</span>
+                </div>
+                <div class="band-side">
+                  <span class="years">{e.years}</span>
+                  <span class="pill" style={`--c: ${color(e.status)}`}>
+                    {e.status}
+                  </span>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+        <div class="band-col">
+          <h3>Idiomas</h3>
+          {
+            languages.map((l) => (
+              <div class="band-row">
+                <span class="band-title">{l.name}</span>
+                <span class="band-sub">{l.level}</span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="contact lazy-section" aria-labelledby="contact-title">
+      <div class="wrap contact-inner">
+        <div class="contact-main" data-reveal="left">
+          <h2 id="contact-title">¿Construimos algo juntos?</h2>
+          <div class="mail">
+            <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            <button type="button" class="btn" data-copy-email={profile.email}><Icon name="copy" /><span data-label>Copiar correo</span></button>
+          </div>
+          <div class="links">
+            <a class="btn" href={profile.github} target="_blank" rel="noopener"><Icon name="github" />GitHub</a>
+            <a class="btn" href={profile.linkedin} target="_blank" rel="noopener"><Icon name="linkedin" />LinkedIn</a>
+            <a class="btn" href="/cv/"><Icon name="file" />Ver CV</a>
+          </div>
+        </div>
+        <figure class="contact-photo" data-reveal-photo>
+          <div class="halo" aria-hidden="true"></div>
+          <img src="/luis.jpg" alt="Luis Mario en su escritorio" width="400" height="400" loading="lazy" decoding="async" />
+          <figcaption>
+            <span class="dot" aria-hidden="true"></span>
+            {profile.location}, <time data-clock data-tz={profile.timeZone}>--:--</time>
+          </figcaption>
+        </figure>
+        <p class="copy">© {new Date().getFullYear()} {profile.name}. Hecho con Astro y Three.js.</p>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .block {
+    display: flex;
+    flex-direction: column;
+    gap: 72px;
+    padding-top: 48px;
+    padding-bottom: 120px;
+  }
+
+  #stack,
+  #experiencia {
+    gap: 48px;
+  }
+
+  .feature {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 40px 56px;
+  }
+
+  .feature.reverse {
+    flex-wrap: wrap-reverse;
+  }
+
+  .feature-text {
+    flex: 5 1 360px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .feature-visual {
+    flex: 7 1 520px;
+    min-width: 0;
+  }
+
+  .feature.wide {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+
+  .feature.wide .feature-text {
+    display: contents;
+  }
+
+  .feature.wide {
+    row-gap: 18px;
+  }
+
+  .feature.wide .feature-text > :not(.facts) {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .feature.wide .facts {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    align-self: center;
+  }
+
+  .feature-visual.full {
+    grid-column: 1 / -1;
+    margin-top: 32px;
+  }
+
+  @media (max-width: 860px) {
+    .feature.wide {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .feature.wide .facts {
+      grid-column: 1;
+      grid-row: auto;
+    }
+  }
+
+  .feature h3 {
+    font-size: clamp(30px, 3.4vw, 40px);
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .lead {
+    color: var(--fog);
+  }
+
+  .feature .facts {
+    width: 100%;
+  }
+
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+  }
+
+  .more :global(.icon) {
+    transition: transform 0.25s var(--ease);
+  }
+
+  .more:hover :global(.icon) {
+    transform: translateX(4px);
+  }
+
+  .video-row {
+    margin-top: -24px;
+  }
+
+  .more-list > h3 {
+    padding-bottom: 16px;
+    font-size: 22px;
+    font-weight: 650;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 32px;
+    padding: 24px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .row h4 {
+    flex: 1 1 300px;
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.3;
+    font-weight: 600;
+  }
+
+  .row p {
+    flex: 2 1 420px;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--fog);
+  }
+
+  .row-meta {
+    flex: 1 1 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+  }
+
+  .band {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px 64px;
+    padding: clamp(24px, 4vw, 40px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+
+  .band-col {
+    flex: 2 1 260px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .band-col.wide {
+    flex: 3 1 420px;
+  }
+
+  .band h3 {
+    font-size: 22px;
+    font-weight: 650;
+  }
+
+  .band-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .band-main {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .band-title {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .band-sub {
+    font-size: 15px;
+    color: var(--fog);
+  }
+
+  .band-side {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .years {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--dim);
+  }
+
+  .contact {
+    border-top: 1px solid var(--line);
+    background: radial-gradient(900px 520px at 78% 45%, rgb(255 181 71 / 0.14), transparent 70%);
+    overflow: hidden;
+  }
+
+  .contact-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 56px 64px;
+    padding-top: clamp(80px, 10vw, 140px);
+    padding-bottom: 48px;
+  }
+
+  .contact-main {
+    flex: 7 1 520px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .contact h2 {
+    max-width: 12ch;
+    font-size: clamp(52px, 8vw, 104px);
+    line-height: 0.95;
+    font-weight: 750;
+    letter-spacing: -0.045em;
+  }
+
+  .contact-photo {
+    position: relative;
+    flex: 4 1 300px;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .halo {
+    position: absolute;
+    inset: -18% -22%;
+    border-radius: 999px;
+    background: radial-gradient(closest-side, rgb(255 181 71 / 0.7), rgb(255 181 71 / 0.25) 55%, transparent);
+    filter: blur(10px);
+    animation: breathe 6s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes breathe {
+    50% {
+      transform: scale(1.06);
+      opacity: 0.8;
+    }
+  }
+
+  .contact-photo img {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 30%;
+    border: 1px solid rgb(255 181 71 / 0.35);
+    border-radius: 28px;
+    box-shadow: 0 40px 90px -30px rgb(0 0 0 / 0.8), 0 0 0 6px rgb(12 18 32 / 0.6);
+  }
+
+  .contact-photo figcaption {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgb(12 18 32 / 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--fog);
+  }
+
+  .contact-photo .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--live);
+  }
+
+  .contact-photo {
+    transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+  }
+
+  .contact-photo[data-hidden] {
+    opacity: 0;
+    transform: translateY(24px) rotate(-2deg);
+  }
+
+  .mail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .mail a {
+    color: var(--paper);
+    font-size: clamp(22px, 3vw, 34px);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-decoration: underline;
+    text-decoration-color: var(--lamp);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+    overflow-wrap: anywhere;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .copy {
+    flex: 1 1 100%;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--dim);
+  }
+</style>
+
+<script>
+  import { copyEmail, prefersReducedMotion } from '../scripts/toast';
+
+  // La foto del cierre aparece al llegar a la sección.
+  const photo = document.querySelector<HTMLElement>('[data-reveal-photo]');
+  if (photo && !prefersReducedMotion()) {
+    photo.setAttribute('data-hidden', '');
+    const photoObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        photoObserver.disconnect();
+        photo.removeAttribute('data-hidden');
+      },
+      { threshold: 0.3 },
+    );
+    photoObserver.observe(photo);
+  }
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy-email]')) {
+    button.addEventListener('click', async () => {
+      const ok = await copyEmail(button.dataset.copyEmail ?? '');
+      const label = button.querySelector('[data-label]');
+      if (ok && label) {
+        label.textContent = 'Correo copiado';
+        setTimeout(() => (label.textContent = 'Copiar correo'), 2400);
+      }
+    });
+  }
+</script>

@@ -1,0 +1,294 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { education, experience, languages, profile, projects, school, skillsFull } from '../data/profile';
+---
+
+<Base title={`CV · ${profile.name}`} description={`Currículum de ${profile.name}`}>
+  <main class="wrap page">
+    <div class="tools">
+      <a class="back" href="/"><Icon name="arrowLeft" />Volver al inicio</a>
+      <button type="button" class="btn btn-primary" data-print><Icon name="download" />Guardar como PDF</button>
+    </div>
+
+    <article class="cv">
+      <header>
+        <h1>{profile.name}</h1>
+        <p class="role">{profile.role}</p>
+        <p class="contact">
+          {profile.location} &nbsp;|&nbsp; <a href={`mailto:${profile.email}`}>{profile.email}</a> &nbsp;|&nbsp;
+          <a href={profile.github}>github.com/Luisander2651</a> &nbsp;|&nbsp; <a href={profile.linkedin}>LinkedIn</a>
+        </p>
+      </header>
+
+      <section>
+        <h2>Resumen</h2>
+        <p>{profile.summary}</p>
+      </section>
+
+      <section>
+        <h2>Experiencia</h2>
+        {
+          experience.map((j) => (
+            <div class="item">
+              <div class="item-head">
+                <h3>{j.company}, {j.role}</h3>
+                <span>{j.period}</span>
+              </div>
+              <ul>
+                {j.items.map((i) => (
+                  <li>{i}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </section>
+
+      <section>
+        <h2>Proyectos</h2>
+        {
+          projects.map((p) => (
+            <div class="item">
+              <div class="item-head">
+                <h3>{p.fullName}</h3>
+                <span>{p.status}</span>
+              </div>
+              <ul>
+                {p.achievements.map((a) => (
+                  <li>{a}</li>
+                ))}
+              </ul>
+              <p class="tech">{p.stack.join(', ')}</p>
+            </div>
+          ))
+        }
+      </section>
+
+      <section>
+        <h2>Habilidades técnicas</h2>
+        <dl class="skills">
+          {
+            skillsFull.map(([k, v]) => (
+              <div>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
+      <section class="two">
+        <div>
+          <h2>Formación</h2>
+          {
+            education.map((e) => (
+              <div class="item">
+                <div class="item-head">
+                  <h3>{e.degree}</h3>
+                  <span>
+                    {e.years}, {e.status.toLowerCase()}
+                  </span>
+                </div>
+                <p class="tech">{e.detail ? `${e.detail}. ${school}` : school}</p>
+              </div>
+            ))
+          }
+        </div>
+        <div>
+          <h2>Idiomas</h2>
+          {
+            languages.map((l) => (
+              <p>
+                <b>{l.name}:</b> {l.level}
+              </p>
+            ))
+          }
+        </div>
+      </section>
+    </article>
+  </main>
+</Base>
+
+<style>
+  .page {
+    padding-top: 32px;
+    padding-bottom: 96px;
+  }
+
+  .tools {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    max-width: 860px;
+    margin: 0 auto 24px;
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .cv {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: clamp(28px, 5vw, 64px);
+    border-radius: 16px;
+    background: #fbfaf7;
+    color: #16181d;
+    font-size: 15px;
+    line-height: 1.55;
+    box-shadow: 0 40px 100px -40px rgb(0 0 0 / 0.8);
+  }
+
+  .cv a {
+    color: #16181d;
+  }
+
+  header {
+    padding-bottom: 20px;
+    border-bottom: 2px solid #16181d;
+  }
+
+  h1 {
+    font-size: 36px;
+    line-height: 1.05;
+    font-weight: 750;
+    letter-spacing: -0.03em;
+  }
+
+  .role {
+    margin-top: 6px;
+    font-size: 18px;
+    color: #3c4250;
+  }
+
+  .contact {
+    margin-top: 10px;
+    font-size: 13.5px;
+    color: #3c4250;
+  }
+
+  section {
+    padding-top: 22px;
+  }
+
+  h2 {
+    margin-bottom: 10px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #9a5b00;
+  }
+
+  .item {
+    margin-bottom: 14px;
+    break-inside: avoid;
+  }
+
+  .item-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+  }
+
+  h3 {
+    font-size: 15.5px;
+    font-weight: 650;
+  }
+
+  .item-head span {
+    font-size: 13.5px;
+    color: #545b6b;
+  }
+
+  ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
+  }
+
+  li {
+    margin-bottom: 3px;
+  }
+
+  .tech {
+    margin-top: 4px;
+    font-size: 13.5px;
+    color: #545b6b;
+  }
+
+  .skills {
+    margin: 0;
+  }
+
+  .skills div {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 12px;
+    padding: 5px 0;
+  }
+
+  .skills dt {
+    font-weight: 600;
+  }
+
+  .skills dd {
+    margin: 0;
+  }
+
+  .two {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  @media (max-width: 640px) {
+    .skills div,
+    .two {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+    }
+  }
+
+  @media print {
+    :global(.nav),
+    :global(.status),
+    :global(.skip),
+    :global(.toast),
+    .tools {
+      display: none !important;
+    }
+
+    :global(body) {
+      padding: 0;
+      background: #fff;
+    }
+
+    .page {
+      padding: 0;
+    }
+
+    .cv {
+      max-width: none;
+      padding: 0;
+      box-shadow: none;
+      background: #fff;
+      font-size: 11pt;
+    }
+  }
+</style>
+
+<script>
+  import { toast } from '../scripts/toast';
+
+  document.querySelector('[data-print]')?.addEventListener('click', () => {
+    try {
+      window.print();
+    } catch {
+      toast('Usa Ctrl P para guardar como PDF');
+    }
+  });
+</script>

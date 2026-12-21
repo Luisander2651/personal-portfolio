@@ -5,7 +5,9 @@ Principios innegociables. Toda spec, plan y tarea debe cumplirlos.
 1. **Simplicidad primero**: Astro con TypeScript en modo `strict`, Bun como
    gestor de paquetes y runtime (prohibido npm, yarn o pnpm). Cada dependencia
    nueva debe estar justificada en la spec activa. Dependencias de desarrollo
-   base: Vitest. Única librería de animación permitida: Motion (`motion`).
+   base: Vitest. Librerías de animación permitidas: Motion (`motion`) y, solo
+   para la escena 3D de la arquitectura de proyectos, Three.js (`three`),
+   cargada de forma diferida y con alternativa sin WebGL (decisión 006).
 2. **La spec manda**: las especificaciones nuevas se crean y viven dentro de
    `docs/specs/`; no se admiten en otra ubicación. Las specs 001–015 se conservan
    en `specs/` como historial. Ningún comportamiento, sección o contenido se
@@ -17,7 +19,8 @@ Principios innegociables. Toda spec, plan y tarea debe cumplirlos.
    `client:*` menos agresiva posible (`client:visible` / `client:idle`).
    Las animaciones siguen este orden de preferencia: CSS → View Transitions de
    Astro → Web Animations API → Motion, este último solo en `<script>` de Astro
-   y cuando el diseño aprobado justifique que lo anterior no basta.
+   y cuando el diseño aprobado justifique que lo anterior no basta. Three.js
+   solo en la isla de arquitectura (decisión 006).
 4. **Contenido separado de presentación**: la información del CV, proyectos,
    experiencia y logros vive en Content Collections (`src/content/`) con
    esquema validado, derivada de `docs/cv.md`. Nada de datos personales
@@ -27,7 +30,8 @@ Principios innegociables. Toda spec, plan y tarea debe cumplirlos.
    `bun run build` en verde. Prohibido avanzar con tests o build en rojo.
    Toda función de `src/lib/` y todo esquema de contenido tiene tests.
 6. **Estilos con CSS nativo**: estilos scoped de Astro y variables CSS
-   globales para la paleta (azules y negro) y la tipografía. Sin frameworks
+   globales para la paleta (azul tinta y negro de base, ámbar como acento,
+   decisión 005) y la tipografía. Sin frameworks
    CSS ni librerías de componentes. Diseño mobile-first y responsivo.
    El diseño visual y de movimiento se genera exclusivamente con la skill
    `/design-spec` (que usa internamente `/design`) y se documenta en `designs/`.

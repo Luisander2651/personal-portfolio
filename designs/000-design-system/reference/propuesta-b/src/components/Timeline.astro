@@ -1,0 +1,173 @@
+---
+import { experience } from '../data/profile';
+---
+
+<ol class="timeline" data-timeline>
+  <span class="rail" aria-hidden="true"><span class="fill" data-fill></span></span>
+  {
+    experience.map((job, i) => (
+      <li class:list={['entry', { current: job.current }]} data-reveal style={`--rd: ${150 + i * 150}ms`}>
+        <span class="dot" aria-hidden="true" />
+        <p class="date">
+          <span aria-hidden="true">{job.date}</span>
+          <span class="visually-hidden">{job.period}</span>
+        </p>
+        <div class="body">
+          <h3>{job.company}</h3>
+          <p class="role">{job.role}</p>
+          <ul>
+            {job.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .timeline {
+    position: relative;
+    margin: 0;
+    padding: 0 0 0 8px;
+    list-style: none;
+  }
+
+  .rail {
+    position: absolute;
+    left: 8px;
+    top: 10px;
+    bottom: 40px;
+    width: 2px;
+    background: var(--line);
+  }
+
+  .fill {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(var(--lamp), rgb(255 181 71 / 0.15));
+    transform-origin: top;
+    transform: scaleY(var(--p, 1));
+  }
+
+  .entry {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 48px;
+    padding: 0 0 56px 40px;
+  }
+
+  .dot {
+    position: absolute;
+    left: -6px;
+    top: 9px;
+    width: 14px;
+    height: 14px;
+    box-sizing: border-box;
+    border: 2px solid var(--dim);
+    border-radius: 999px;
+    background: var(--ink);
+  }
+
+  .current .dot {
+    border: 0;
+    background: var(--lamp);
+    box-shadow: 0 0 0 5px rgb(255 181 71 / 0.18);
+    animation: glow 2.4s ease-out infinite;
+  }
+
+  @keyframes glow {
+    0% {
+      box-shadow: 0 0 0 0 rgb(255 181 71 / 0.55);
+    }
+    70%,
+    100% {
+      box-shadow: 0 0 0 10px transparent;
+    }
+  }
+
+  .date {
+    flex: 0 0 200px;
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--dim);
+  }
+
+  .current .date {
+    color: var(--lamp);
+  }
+
+  .body {
+    flex: 999 1 420px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  h3 {
+    font-size: 28px;
+    line-height: 1.15;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+  }
+
+  .role {
+    font-size: 18px;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding-left: 20px;
+  }
+
+  ul li {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--fog);
+  }
+
+  ul li::marker {
+    color: var(--line-2);
+  }
+</style>
+
+<script>
+  import { prefersReducedMotion } from '../scripts/toast';
+
+  // La línea de tiempo se "carga" conforme avanzas por la sección.
+  const tl = document.querySelector<HTMLElement>('[data-timeline]');
+  if (tl && !prefersReducedMotion()) {
+    tl.style.setProperty('--p', '0');
+    let ticking = false;
+    let near = false;
+    const update = () => {
+      ticking = false;
+      const r = tl.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const p = Math.min(1, Math.max(0, (vh * 0.75 - r.top) / r.height));
+      tl.style.setProperty('--p', p.toFixed(3));
+    };
+    // Solo trabaja mientras la sección está cerca de la pantalla.
+    new IntersectionObserver(([entry]) => {
+      near = entry.isIntersecting;
+      if (near) update();
+    }, { rootMargin: '200px 0px' }).observe(tl);
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (near && !ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true },
+    );
+  }
+</script>

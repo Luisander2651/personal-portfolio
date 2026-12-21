@@ -1,0 +1,206 @@
+---
+/*
+ * Grabación real de un proyecto dentro de un marco de navegador.
+ * No descarga el video hasta acercarse; se reproduce solo mientras está en pantalla.
+ */
+interface Props {
+  src: string;
+  poster: string;
+  url: string;
+  caption: string;
+  label: string;
+}
+
+const { src, poster, url, caption, label } = Astro.props;
+---
+
+<figure class="pv" data-project-video>
+  <div class="frame">
+    <div class="bar" aria-hidden="true">
+      <span></span><span></span><span></span>
+      <span class="url">{url}</span>
+      <span class="live">Grabación real</span>
+    </div>
+    <video muted loop playsinline preload="none" aria-label={label} data-src={src} data-poster={poster}></video>
+    <button type="button" class="toggle" aria-label="Pausar video" data-video-toggle>
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="i-pause"><path d="M8 5v14M16 5v14"></path></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="i-play"><path d="m7 4 13 8-13 8Z"></path></svg>
+    </button>
+  </div>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  .pv {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .frame {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+    box-shadow: 0 40px 100px -50px rgb(0 0 0 / 0.9);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--dim);
+  }
+
+  .bar > span:nth-child(-n + 3) {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--line);
+  }
+
+  .url {
+    margin-left: 8px;
+    padding: 3px 10px;
+    border-radius: 6px;
+    background: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+
+  .live {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--live);
+    white-space: nowrap;
+  }
+
+  .live::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--live);
+  }
+
+  video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1568 / 726;
+    object-fit: cover;
+    object-position: top;
+    background: #fff;
+  }
+
+  .toggle {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    background: rgb(12 18 32 / 0.8);
+    color: var(--paper);
+    cursor: pointer;
+    opacity: 0.85;
+  }
+
+  .toggle:hover {
+    opacity: 1;
+  }
+
+  .toggle svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .i-play {
+    fill: currentColor !important;
+    display: none;
+  }
+
+  .pv[data-paused] .i-pause {
+    display: none;
+  }
+
+  .pv[data-paused] .i-play {
+    display: block;
+  }
+
+  figcaption {
+    font-size: 14px;
+    color: var(--dim);
+  }
+</style>
+
+<script>
+  import { prefersReducedMotion } from '../scripts/toast';
+
+  for (const fig of document.querySelectorAll<HTMLElement>('[data-project-video]')) {
+    const video = fig.querySelector('video');
+    const toggle = fig.querySelector<HTMLButtonElement>('[data-video-toggle]');
+    if (!video || !toggle) continue;
+
+    // Con "reducir movimiento" el video queda en pausa hasta que la persona lo inicie.
+    let userPaused = prefersReducedMotion();
+    let visible = false;
+
+    const load = () => {
+      if (!video.src) video.src = video.dataset.src ?? '';
+    };
+    const sync = () => {
+      const play = visible && !userPaused;
+      fig.toggleAttribute('data-paused', !play);
+      toggle.setAttribute('aria-label', play ? 'Pausar video' : 'Reproducir video');
+      if (play) {
+        load();
+        void video.play().catch(() => fig.setAttribute('data-paused', ''));
+      } else {
+        video.pause();
+      }
+    };
+
+    // El póster también espera a que el video se acerque a la pantalla.
+    new IntersectionObserver(
+      ([entry], obs) => {
+        if (!entry.isIntersecting) return;
+        obs.disconnect();
+        if (!video.poster) video.poster = video.dataset.poster ?? '';
+      },
+      { rootMargin: '800px 0px' },
+    ).observe(video);
+
+    toggle.addEventListener('click', () => {
+      userPaused = !userPaused;
+      sync();
+    });
+
+    new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) load();
+        sync();
+      },
+      { rootMargin: '200px 0px', threshold: 0.25 },
+    ).observe(video);
+    sync();
+  }
+</script>

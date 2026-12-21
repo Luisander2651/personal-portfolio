@@ -1,0 +1,308 @@
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/jetbrains-mono';
+
+/*
+ * Propuesta B. Paleta tomada de la foto: el azul tinta de una pantalla de noche
+ * y el ámbar de la lámpara del escritorio. El verde solo marca "en producción" / "200 OK".
+ */
+:root {
+  color-scheme: dark;
+  --ink: #0c1220;
+  --panel: #131b2c;
+  --panel-2: #18223a;
+  --line: #24304a;
+  --line-2: #33425f;
+  --paper: #eef1f6;
+  --fog: #a3aec4;
+  --dim: #8592ab;
+  --lamp: #ffb547;
+  --lamp-soft: #ffd08a;
+  --live: #3ddc97;
+  --key: #8fb8ff;
+
+  --sans: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --wrap: 1200px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --radius: 20px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --status-h: 44px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--ink);
+  background-image: radial-gradient(1000px 600px at 80% -10%, rgb(143 184 255 / 0.1), transparent 70%);
+  background-repeat: no-repeat;
+  color: var(--paper);
+  font-family: var(--sans);
+  font-size: 18px;
+  line-height: 1.6;
+  overflow-x: clip;
+  padding-bottom: var(--status-h);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--lamp);
+  text-underline-offset: 4px;
+}
+
+a:hover {
+  color: var(--lamp-soft);
+}
+
+:focus-visible {
+  outline: 2px solid var(--lamp);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: rgb(255 181 71 / 0.35);
+}
+
+code,
+kbd {
+  font-family: var(--mono);
+}
+
+img {
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+}
+
+.wrap {
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Carga diferida del render: lo que está lejos de la pantalla no se dibuja hasta acercarse. */
+.lazy-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1000px;
+}
+
+/* Aparición al hacer scroll (solo con JavaScript; sin él todo se ve normal). */
+.js [data-reveal] {
+  transition:
+    opacity 0.8s var(--ease),
+    transform 0.8s var(--ease),
+    filter 0.8s var(--ease);
+  transition-delay: var(--rd, 0ms);
+}
+
+.js [data-reveal]:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(32px);
+}
+
+.js [data-reveal='left']:not(.is-visible) {
+  transform: translateX(-40px);
+}
+
+.js [data-reveal='right']:not(.is-visible) {
+  transform: translateX(40px);
+}
+
+.js [data-reveal='zoom']:not(.is-visible) {
+  transform: scale(0.96) translateY(24px);
+  filter: blur(6px);
+}
+
+/* Botones */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--paper);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.btn:hover {
+  color: var(--paper);
+  border-color: var(--line-2);
+  background-color: var(--panel);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  border-color: var(--lamp);
+  background-color: var(--lamp);
+  color: #1a1203;
+}
+
+.btn-primary:hover {
+  border-color: var(--lamp-soft);
+  background-color: var(--lamp-soft);
+  color: #1a1203;
+}
+
+/* Insignia de estado */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--c) 8%, transparent);
+  color: var(--c);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.pill::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--c);
+}
+
+.pill[data-live]::before {
+  animation: pulse 2.4s ease-out infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--c) 60%, transparent);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+
+/* Encabezado de sección */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-head h2 {
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.section-head p {
+  max-width: 40em;
+  margin-top: 12px;
+  color: var(--fog);
+}
+
+.endpoint {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--dim);
+}
+
+.endpoint b {
+  color: var(--live);
+  font-weight: 500;
+}
+
+.facts {
+  margin: 0;
+}
+
+.facts div {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.facts dt {
+  font-size: 15px;
+  color: var(--dim);
+}
+
+.facts dd {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.stack-line {
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--dim);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Transiciones entre páginas (View Transitions entre documentos) */
+@view-transition {
+  navigation: auto;
+}
