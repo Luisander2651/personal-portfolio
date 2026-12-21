@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import docs from '../../docs/deployment.md?raw';
 import astroConfig from '../../astro.config.mjs?raw';
 
-const PRODUCTION_URL = 'https://personal-portfolio-lemon-three-51.vercel.app';
+const PRODUCTION_URL = 'https://personal-portfolio-sander18.vercel.app';
 
 describe('deployment documentation', () => {
   it('names the hosting, the repository and the production branch', () => {

@@ -16,6 +16,16 @@ Formato:
 **Sigue:** …
 ```
 
+## 2026-12-21 — Spec 017 implementado (rama `spec/017-official-url`)
+
+- **Hecho:** URL oficial `personal-portfolio-sander18.vercel.app` en `site`, redirección 308 desde la anterior en `vercel.json`, `deployment.md`, perfil y decisión 009.
+- **Pruebas:** 1216 pasan; tipos y build en verde.
+- **Seguridad:** sin hallazgos en el cambio; `bun audit` con 6 avisos medios de build (uno nuevo, `semver`, en Pendientes).
+
+**Sin probar:** la redirección en producción (`curl -I` después de fusionar).
+
+**Sigue:** fusionar, comprobar la redirección, `/odd:publicar` (sube la MENOR) y redactar el spec 018.
+
 ## 2026-12-21 — Diseño v2 "Backend en vivo" aprobado (rama `docs/diseno-2026-12-21`)
 
 - **Hecho:** propuesta B importada como referencia (`designs/000-design-system/reference/propuesta-b/`, excluida del build), sistema de diseño v2 en `design-v2.md`, decisiones 005 a 008, constitución §1, §3 y §6, `AGENTS.md`, dirección creativa y clichés actualizados, y specs 018 a 024 en el mapa.

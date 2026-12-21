@@ -110,7 +110,7 @@ Límites para clasificar un cambio (`/odd:cambio`). Se ajustan con el uso.
 - **Qué rompe la compatibilidad** (obliga a subir MAYOR, o MENOR en `0.x`): cambiar la URL del sitio, quitar una ruta o renombrar un ancla (rompe enlaces ya compartidos)
 - **Publicación:** automática al fusionar a `main`: Vercel construye y publica (decisión 002). `/odd:publicar` solo registra la versión: notas y tag. La tag no despliega nada <!-- "manual" (los comandos de docs/deploy.md desde el equipo) o "Action por tag" (subir la tag vX.Y.Z dispara el workflow que publica); "por decidir" hasta el spec de Publicación. En mvp: "Action por tag a staging" -->
 - **Staging:** la vista previa que Vercel genera para cada PR (lleva `noindex`) <!-- dónde vive y qué tag lo dispara; en mvp es el único destino de publicación -->
-- **Producción:** https://personal-portfolio-lemon-three-51.vercel.app <!-- "en pausa" en mvp, hasta que /odd:endurecer active E-02 y E-08 -->
+- **Producción:** https://personal-portfolio-sander18.vercel.app (spec 017); la URL anterior, `personal-portfolio-lemon-three-51.vercel.app`, redirige a ella con 308 <!-- "en pausa" en mvp, hasta que /odd:endurecer active E-02 y E-08 -->
 - **Procedimiento:** `docs/deploy.md`.
 
 ## Consumo
