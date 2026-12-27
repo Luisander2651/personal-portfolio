@@ -23,8 +23,8 @@ Formato:
   - Foto optimizada y sin metadatos.
   - Consola de "API simulada" con cinco rutas por idioma, 404 y 400, que funciona sin JavaScript con la respuesta de `/perfil`.
   - La intro y la disponibilidad se agregaron a los dos CV. Decisión 011: tope de JavaScript de 8 kB por página. Salen 18 tokens de transición.
-- **Pruebas:** 1279 pasan, `astro check` sin errores y el build pasa. Lighthouse 100/100/100/100 en `/` y `/en/` (antes de los ajustes de CSS del 2026-12-27).
-- **2026-12-27, comparación con la referencia a 390, 1024 y 1440 px:** corregidos el botón de LinkedIn que caía a otra fila a 1024 px, los controles 2 px más altos de lo debido y la fuente del badge.
+- **Pruebas:** 1280 pasan, `astro check` sin errores y el build pasa. Lighthouse 100/100/100/100 en `/` y `/en/` (antes de los ajustes de CSS del 2026-12-27).
+- **2026-12-27, comparación con la referencia a 390, 1024 y 1440 px:** corregidos el botón de LinkedIn que caía a otra fila a 1024 px, los controles 2 px más altos de lo debido y la fuente del badge. A pedido de Luisander, el texto del hero va centrado por debajo de 1024 px.
 - **Seguridad:** `/odd:seguridad` completa, sin hallazgos nuevos (S-02, S-04, S-05, S-07 y S-10 cubiertas).
 
 **Sin probar:** nada pendiente.

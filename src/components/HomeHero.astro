@@ -294,9 +294,11 @@ const segments = initial.lines.flatMap((line, index) => (index === 0 ? line : [{
     display: flex;
     flex: 7 1 calc(var(--hero-console-width) + var(--space-8));
     flex-direction: column;
-    align-items: flex-start;
+    /* In one column the text is centered, like the photo and the console below it. */
+    align-items: center;
     gap: var(--space-6);
     min-width: 0;
+    text-align: center;
   }
 
   .hero-availability {
@@ -352,6 +354,7 @@ const segments = initial.lines.flatMap((line, index) => (index === 0 ? line : [{
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: var(--space-3);
   }
 
@@ -656,6 +659,12 @@ const segments = initial.lines.flatMap((line, index) => (index === 0 ? line : [{
     /* The text keeps its width, so the four actions fit in one row; the photo gives way instead. */
     .hero-copy {
       flex-shrink: 0;
+      align-items: flex-start;
+      text-align: start;
+    }
+
+    .hero-actions {
+      justify-content: flex-start;
     }
 
     .hero-visual {

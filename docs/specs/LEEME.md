@@ -71,6 +71,8 @@ Cada spec con pantalla nueva pasa por `/design-spec NNN` antes de aprobarse. Ref
 
 **Pixel perfect contra la propuesta B.** Cada spec de esta fase reproduce su pantalla de la referencia (`C:\Users\luisa\proyectos\portfolio-propuesta-b`: `Architecture`, `ChatDemo`, `ProjectVideo`, `StackTable`, `Timeline`, `Nav`, `CommandPalette`, `StatusBar`, `Toast`, `404.astro`, `proyectos/[slug].astro` y `cv.astro`) con las mismas medidas, tamaños de letra, alturas de controles, colores, separaciones y composición. Al redactarla se leen los componentes de la referencia y se anotan sus valores (los que falten como token se agregan al sistema). Antes del PR se comparan capturas lado a lado con la referencia a 390, 1024 y 1440 px, con las cajas medidas, y cada diferencia que quede se dice en el spec con su motivo (accesibilidad, tokens del sistema o decisión). El contenido sale del CV, no de la referencia.
 
+**Texto centrado en una columna** (Luisander, 2026-12-27). Cuando una composición de texto junto a un visual pasa a una sola columna, el texto y sus acciones se centran, aunque la propuesta B los deje a la izquierda. El contenido de código sigue a la izquierda.
+
 | Spec | Nombre | Tamaño | Estado | Depende de | Preguntas | Notas |
 | ---- | ------ | ------ | ------ | ---------- | --------- | ----- |
 | [018](018-design-system-v2.md) | Sistema de diseño v2 | L | Terminado | — | — | `design-v2.md` pasa a `design.md` con tokens de transición, `tokens.css`, fuentes, estilos base, badge y encabezado de sección. No cambia contenido |

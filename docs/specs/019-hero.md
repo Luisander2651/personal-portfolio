@@ -94,7 +94,7 @@ No aplica: no hay rutas de servidor. Las "rutas" de la consola son solo de prese
 
 Primera pantalla de `/` y `/en/`:
 - **Desde 1024 px:** texto a la izquierda; foto a la derecha, con la consola montada sobre su esquina inferior izquierda, como en la referencia.
-- **En móvil:** texto, foto y consola, uno debajo del otro, en una columna.
+- **Por debajo de 1024 px:** texto, foto y consola, uno debajo del otro, en una columna y con el texto centrado.
 
 Estados de la consola: cargando (caret), 200, 404 y 400.
 
@@ -216,6 +216,7 @@ Ninguna. Decididas al redactar, el 2026-12-21:
   - a 1024 px la columna de texto se encogía a 455 px y LinkedIn caía solo a otra fila. Ahora mide 492 px (490 en la referencia) y cede la foto, que queda en 351 px de ancho contra 367;
   - el badge usaba la fuente mono; ahora usa la de texto, como la referencia, y mide lo mismo (269 × 30).
   - **Quedan distintos:** en móvil las acciones ocupan dos filas, por los botones de GitHub y LinkedIn; el espacio sobre el texto es de 48 px (82 a 1024 y 96 a 1440 en la referencia); desde 1024 px, los márgenes laterales y las separaciones siguen los tokens del sistema; y a 1024 px la intro mide 19,8 px contra 18, por la escala fluida.
+- **Texto centrado por debajo de 1024 px**, a pedido de Luisander (2026-12-27): la referencia lo deja a la izquierda, pero la foto y la consola quedan centradas debajo. El contenido de la consola sigue a la izquierda.
 - **Diferencias con la referencia** (además de las de "Alcance"):
   - el `h1` no usa `aria-label`: las palabras van en máscaras sin `aria-hidden`, así que el texto ya es el nombre completo;
   - el halo es un `div` con `--halo-lamp`, sin `filter: blur`;
@@ -248,10 +249,10 @@ Rama `spec/019-hero` en este equipo (carril L, plugin odd 0.5.0). Lo actualizan 
 | Quién | Modelo | Respuestas | Entrada (sin caché + escritura) | Lectura de caché | Salida | Minutos activos | Costo estimado (USD) |
 | ----- | ------ | ---------- | ------------------------------- | ---------------- | ------ | --------------- | -------------------- |
 | Sesión principal | claude-opus-5-5 | 116 | 739,844 | 30,723,982 | 106,689 | 69 | $14.20 |
-| Sesión principal | claude-opus-5-6 | 3 | 90,654 | 236,321 | 1,584 | 2 | $1.06 |
+| Sesión principal | claude-opus-5-6 | 24 | 147,593 | 3,460,932 | 18,236 | 22 | $3.66 |
 | **Total** | claude-opus-5-5 | 116 | 739,844 | 30,723,982 | 106,689 |  | $14.20 |
-| **Total** | claude-opus-5-6 | 3 | 90,654 | 236,321 | 1,584 |  | $1.06 |
+| **Total** | claude-opus-5-6 | 24 | 147,593 | 3,460,932 | 18,236 |  | $3.66 |
 
-**Costo estimado total:** $15.26 (precios del 2026-12-14 de `.claude/odd-precios.json`).
-<!-- odd-datos:{"tipo":"rama","rama":"spec/019-hero","carril":"L","version":"0.5.0","desde":"2026-12-21T20:14:05.723Z","respuestas":119,"entrada":250,"escrituraCache":830248,"lecturaCache":30960303,"salida":108273,"minutos":71,"costo":15.260622900000001,"porModelo":{"claude-opus-5-5":{"respuestas":116,"entrada":244,"escrituraCache":739600,"lecturaCache":30723982,"salida":106689},"claude-opus-5-6":{"respuestas":3,"entrada":6,"escrituraCache":90648,"lecturaCache":236321,"salida":1584}}} -->
+**Costo estimado total:** $17.86 (precios del 2026-12-14 de `.claude/odd-precios.json`).
+<!-- odd-datos:{"tipo":"rama","rama":"spec/019-hero","carril":"L","version":"0.5.0","desde":"2026-12-21T20:14:05.723Z","respuestas":140,"entrada":304,"escrituraCache":887133,"lecturaCache":34184914,"salida":124925,"minutos":91,"costo":17.8583484,"porModelo":{"claude-opus-5-5":{"respuestas":116,"entrada":244,"escrituraCache":739600,"lecturaCache":30723982,"salida":106689},"claude-opus-5-6":{"respuestas":24,"entrada":60,"escrituraCache":147533,"lecturaCache":3460932,"salida":18236}}} -->
 <!-- /odd-consumo:rama:spec/019-hero -->

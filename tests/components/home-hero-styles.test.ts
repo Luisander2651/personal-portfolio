@@ -90,6 +90,17 @@ describe('HomeHero styles', () => {
     expect(wide.match(/\.hero-copy \{([^}]*)\}/)?.[1]).toMatch(/flex-shrink:\s*0/);
   });
 
+  it('centers the text in one column and aligns it to the start from 1024px', () => {
+    const wide = styles.match(/@media \(min-width: 1024px\) \{([\s\S]*?)\n  \}/)?.[1] ?? '';
+    const wideCopy = wide.match(/\.hero-copy \{([^}]*)\}/)?.[1] ?? '';
+
+    expect(rule('.hero-copy')).toMatch(/text-align:\s*center/);
+    expect(rule('.hero-copy')).toMatch(/align-items:\s*center/);
+    expect(rule('.hero-actions')).toMatch(/justify-content:\s*center/);
+    expect(wideCopy).toMatch(/text-align:\s*start/);
+    expect(wideCopy).toMatch(/align-items:\s*flex-start/);
+  });
+
   it('writes the availability badge in the text font, like the status badge of the system', () => {
     expect(rule('.hero-availability')).not.toContain('--font-mono');
     expect(rule('.hero-availability')).toMatch(/font-weight:\s*var\(--text-mono-label-weight\)/);
