@@ -1,6 +1,6 @@
 # Spec 019 — Hero con consola de API
 
-- **Estado:** En progreso
+- **Estado:** Terminado
 - **Tamaño:** L
 - **Rama:** `spec/019-hero` (sale de `redesign` y se fusiona en `redesign`, decisión 010)
 - **Depende de:** 018
@@ -238,6 +238,7 @@ Ninguna. Decididas al redactar, el 2026-12-21:
   - S-01: sin secretos.
   - `bun audit`: los mismos 6 avisos moderados al implementar. El 2026-12-27 se publicaron 6 más de `domutils` 3.2.2, 2 de ellos altos: dependencia del build, sin parche compatible (ver "Pendientes" en `docs/seguridad.md`). Este spec no cambia dependencias.
   - Sin hallazgos nuevos en el código del spec.
+- **Cierre:** PR #9 fusionado en `redesign` el 2026-12-27, con CI y vista previa de Vercel en verde.
 
 ### Consumo
 
@@ -249,10 +250,10 @@ Rama `spec/019-hero` en este equipo (carril L, plugin odd 0.5.0). Lo actualizan 
 | Quién | Modelo | Respuestas | Entrada (sin caché + escritura) | Lectura de caché | Salida | Minutos activos | Costo estimado (USD) |
 | ----- | ------ | ---------- | ------------------------------- | ---------------- | ------ | --------------- | -------------------- |
 | Sesión principal | claude-opus-5-5 | 116 | 739,844 | 30,723,982 | 106,689 | 69 | $14.20 |
-| Sesión principal | claude-opus-5-6 | 24 | 147,593 | 3,460,932 | 18,236 | 22 | $3.66 |
+| Sesión principal | claude-opus-5-6 | 29 | 157,634 | 4,356,329 | 22,572 | 25 | $4.32 |
 | **Total** | claude-opus-5-5 | 116 | 739,844 | 30,723,982 | 106,689 |  | $14.20 |
-| **Total** | claude-opus-5-6 | 24 | 147,593 | 3,460,932 | 18,236 |  | $3.66 |
+| **Total** | claude-opus-5-6 | 29 | 157,634 | 4,356,329 | 22,572 |  | $4.32 |
 
-**Costo estimado total:** $17.86 (precios del 2026-12-14 de `.claude/odd-precios.json`).
-<!-- odd-datos:{"tipo":"rama","rama":"spec/019-hero","carril":"L","version":"0.5.0","desde":"2026-12-21T20:14:05.723Z","respuestas":140,"entrada":304,"escrituraCache":887133,"lecturaCache":34184914,"salida":124925,"minutos":91,"costo":17.8583484,"porModelo":{"claude-opus-5-5":{"respuestas":116,"entrada":244,"escrituraCache":739600,"lecturaCache":30723982,"salida":106689},"claude-opus-5-6":{"respuestas":24,"entrada":60,"escrituraCache":147533,"lecturaCache":3460932,"salida":18236}}} -->
+**Costo estimado total:** $18.51 (precios del 2026-12-14 de `.claude/odd-precios.json`).
+<!-- odd-datos:{"tipo":"rama","rama":"spec/019-hero","carril":"L","version":"0.5.0","desde":"2026-12-21T20:14:05.723Z","respuestas":145,"entrada":318,"escrituraCache":897160,"lecturaCache":35080311,"salida":129261,"minutos":94,"costo":18.5147869,"porModelo":{"claude-opus-5-5":{"respuestas":116,"entrada":244,"escrituraCache":739600,"lecturaCache":30723982,"salida":106689},"claude-opus-5-6":{"respuestas":29,"entrada":74,"escrituraCache":157560,"lecturaCache":4356329,"salida":22572}}} -->
 <!-- /odd-consumo:rama:spec/019-hero -->
