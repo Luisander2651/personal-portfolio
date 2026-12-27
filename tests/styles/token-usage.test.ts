@@ -30,6 +30,7 @@ const localIn = (source: string) =>
   new Set([
     ...[...source.matchAll(/(?:setProperty|removeProperty)\(\s*['"](--[a-z0-9-]+)['"]/g)].map(([, token]) => token!),
     ...[...source.matchAll(/^\s*(--[a-z0-9-]+)\s*:/gm)].map(([, token]) => token!),
+    ...[...source.matchAll(/style=["{`][^"}`]*?(--[a-z0-9-]+)\s*:/g)].map(([, token]) => token!),
   ]);
 
 const usage = new Map<string, string[]>();

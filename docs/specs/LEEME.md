@@ -69,10 +69,14 @@ Viven en `specs/`, con su plan en `plans/`. No se editan.
 
 Cada spec con pantalla nueva pasa por `/design-spec NNN` antes de aprobarse. Referencia: `designs/000-design-system/design-v2.md` y la propuesta B. **Rama de integración `redesign`** (decisión 010): cada spec sale de ella y se fusiona en ella; al final, un PR de `redesign` a `main`.
 
+**Pixel perfect contra la propuesta B.** Cada spec de esta fase reproduce su pantalla de la referencia (`C:\Users\luisa\proyectos\portfolio-propuesta-b`: `Architecture`, `ChatDemo`, `ProjectVideo`, `StackTable`, `Timeline`, `Nav`, `CommandPalette`, `StatusBar`, `Toast`, `404.astro`, `proyectos/[slug].astro` y `cv.astro`) con las mismas medidas, tamaños de letra, alturas de controles, colores, separaciones y composición. Al redactarla se leen los componentes de la referencia y se anotan sus valores (los que falten como token se agregan al sistema). Antes del PR se comparan capturas lado a lado con la referencia a 390, 1024 y 1440 px, con las cajas medidas, y cada diferencia que quede se dice en el spec con su motivo (accesibilidad, tokens del sistema o decisión). El contenido sale del CV, no de la referencia.
+
+**Texto centrado en una columna** (Luisander, 2026-12-27). Cuando una composición de texto junto a un visual pasa a una sola columna, el texto y sus acciones se centran, aunque la propuesta B los deje a la izquierda. El contenido de código sigue a la izquierda.
+
 | Spec | Nombre | Tamaño | Estado | Depende de | Preguntas | Notas |
 | ---- | ------ | ------ | ------ | ---------- | --------- | ----- |
 | [018](018-design-system-v2.md) | Sistema de diseño v2 | L | Terminado | — | — | `design-v2.md` pasa a `design.md` con tokens de transición, `tokens.css`, fuentes, estilos base, badge y encabezado de sección. No cambia contenido |
-| 019 | Hero con consola de API | L | Por redactar | 018 | — | Nombre animado, foto (decisión 008), consola con rutas y "Disponible para nuevos proyectos" en el CV y el contenido (decisión 007). Cambia la spec 003 |
+| [019](019-hero.md) | Hero con consola de API | L | En progreso | 018 | — | Nombre animado, foto (decisión 008), consola con rutas y "Disponible para nuevos proyectos" en el CV y el contenido (decisión 007). Cambia la spec 003 |
 | 020 | Proyectos destacados | L | Por redactar | 018 | — | Arquitectura 3D con Three.js (decisión 006), demo de chat MCP, videos (decisión 008) y lista del resto. Cambia la spec 006 |
 | 021 | Stack, experiencia y formación | L | Por redactar | 018 | — | Tabla de uso, línea de tiempo, banda de formación e idiomas. Cambia las specs 004, 005, 007, 008 y 009 |
 | 022 | Navegación, contacto y 404 v2 | L | Por redactar | 019, 020, 021 | — | Cuatro anclas, paleta de comandos, barra de estado, copiar correo, contacto (sustituye al footer) y 404 con estilo de API. Quita los últimos tokens de transición. Cambia el flujo principal (M-3) y las specs 010, 011 y 013. Puede necesitar dividirse al redactarlo |

@@ -1,6 +1,14 @@
 ---
-import { buildProfileCodeLines } from '../lib/hero-code';
-import { UI } from '../lib/i18n';
+/*
+ * Hero of version 2 (docs/specs/019-hero.md; designs/000-design-system/design.md, P-2, P-3 and
+ * P-5; reference: designs/000-design-system/reference/propuesta-b/src/components/Hero.astro).
+ * Without JavaScript everything is already in the HTML: the name, the intro, the four actions,
+ * the location, the photo and the answer of `GET /perfil` with the featured stack.
+ */
+import { Image } from 'astro:assets';
+import photo from '../assets/luis.jpg';
+import { type ConsoleData, respond, routesOf } from '../lib/api-console';
+import { SECTION_ANCHORS, UI } from '../lib/i18n';
 import { DEFAULT_LOCALE, type Locale } from '../lib/locale';
 import ContactIcon from './ContactIcon.astro';
 
@@ -8,418 +16,741 @@ interface Props {
   name: string;
   role: string;
   location: string;
-  featuredStack: readonly string[];
+  availability: string;
+  intro: string;
   github: string;
   linkedin: string;
   email: string;
+  consoleData: ConsoleData;
   locale?: Locale;
 }
 
-const { name, role, location, featuredStack, github, linkedin, email, locale = DEFAULT_LOCALE } = Astro.props;
+const { name, location, availability, intro, github, linkedin, email, consoleData, locale = DEFAULT_LOCALE } =
+  Astro.props;
 
-const codeLines = buildProfileCodeLines({ name, role, featuredStack });
 const text = UI[locale];
-
-const links = [
-  { label: text.contact.github, href: github, icon: 'github' },
-  { label: text.contact.linkedin, href: linkedin, icon: 'linkedin' },
-  { label: text.contact.email, href: `mailto:${email}`, icon: 'mail' },
-] as const;
+const words = name.split(' ');
+const routes = routesOf(locale);
+const first = routes[0]!;
+const initial = respond(first.path, consoleData, locale);
+/** The initial answer as one run of tokens, with the line breaks as plain text. */
+const segments = initial.lines.flatMap((line, index) => (index === 0 ? line : [{ text: '\n', kind: 'punct' as const }, ...line]));
 ---
 
 <section class="hero" aria-labelledby="hero-name">
-  <script is:inline>
-    // M-1 pre-paint mark: hides the card before it is painted, only when the animation will run.
-    (() => {
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const root = document.documentElement;
-      const styles = getComputedStyle(root);
-      const total = ['--duration-hero-type', '--duration-hero-compile', '--duration-reveal', '--duration-scramble']
-        .map((token) => styles.getPropertyValue(token).trim())
-        .reduce((sum, value) => sum + parseFloat(value) * (value.endsWith('ms') ? 1 : 1000), 0);
-      root.dataset.heroMotion = 'pending';
-      // Fallback: if the animation has not started in time, show the static card.
-      setTimeout(() => {
-        if (root.dataset.heroMotion === 'pending') delete root.dataset.heroMotion;
-      }, total);
-    })();
-  </script>
-  <div class="hero-slot">
-    <pre class="hero-code" aria-hidden="true" hidden><code><span class="hero-caret"></span>{codeLines.map((line) => <span class="code-line">{line.map(({ text, kind }) => <span class={`code-${kind}`}>{text}</span>)}</span>)}</code></pre>
-
-    <article class="hero-card">
-      <div class="hero-meta">
-        <span class="hero-location">{location}</span>
-        <span class="hero-indicator" aria-hidden="true">{text.decorative.heroIndicator}</span>
-      </div>
-      <div class="hero-identity">
-        <h1 id="hero-name">{name}</h1>
-        <p class="hero-role">{role}</p>
-      </div>
-      <ul class="hero-stack">
-        {featuredStack.map((technology) => <li>{technology}</li>)}
-      </ul>
-      <div class="hero-links">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="hero-availability hero-reveal" data-live style="--i: 0">
+        <span class="hero-dot" aria-hidden="true"></span>{availability}
+      </span>
+      <h1 id="hero-name" class="hero-name">
         {
-          links.map(({ label, href, icon }) => (
-            <a class="hero-link" href={href} aria-label={label}>
-              <ContactIcon name={icon} />
-            </a>
+          words.map((word, index) => (
+            <>
+              <span class="hero-word">
+                <span style={`--i: ${index + 1}`}>{word}</span>
+              </span>{' '}
+            </>
           ))
         }
+      </h1>
+      <p class="hero-intro hero-reveal" style="--i: 5">{intro}</p>
+      <div class="hero-actions hero-reveal" style="--i: 6">
+        <a class="hero-button hero-button--primary" href={`mailto:${email}`}>
+          <ContactIcon name="mail" />{text.hero.emailMe}
+        </a>
+        <a class="hero-button" href={`#${SECTION_ANCHORS[locale].projects}`}>
+          <svg class="hero-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m12 3 9 5-9 5-9-5 9-5Z"></path><path d="m3 13 9 5 9-5"></path>
+          </svg>{text.hero.viewProjects}
+        </a>
+        <a class="hero-icon-button" href={github} aria-label={text.contact.github}><ContactIcon name="github" /></a>
+        <a class="hero-icon-button" href={linkedin} aria-label={text.contact.linkedin}><ContactIcon name="linkedin" /></a>
       </div>
-    </article>
+      <p class="hero-local hero-reveal" style="--i: 7">
+        {location}<span data-hero-clock hidden>. {text.hero.localTime} <time></time></span>
+      </p>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-photo" data-hero-tilt>
+        <div class="hero-halo" aria-hidden="true"></div>
+        <Image src={photo} alt={text.hero.photoAlt} width={400} height={400} fetchpriority="high" loading="eager" />
+      </div>
+
+      <div class="hero-console" data-hero-console data-locale={locale} data-console={JSON.stringify(consoleData)}>
+        <div class="hero-console-bar">
+          <span class="hero-console-dot" aria-hidden="true"></span>
+          <span class="hero-console-dot" aria-hidden="true"></span>
+          <span class="hero-console-dot" aria-hidden="true"></span>
+          <span class="hero-console-label">{text.hero.consoleLabel}</span>
+        </div>
+        <div class="hero-tabs" role="group" aria-label={text.hero.tryApi}>
+          {
+            routes.map((route, index) => (
+              <button
+                type="button"
+                class="hero-tab"
+                data-endpoint={route.path}
+                data-console-control
+                aria-pressed={index === 0 ? 'true' : 'false'}
+                disabled
+              >
+                <b class="hero-method">GET</b> {route.path}
+              </button>
+            ))
+          }
+        </div>
+        <form class="hero-prompt" data-console-form>
+          <label for={`hero-console-path-${locale}`} class="hero-hidden">{text.hero.route}</label>
+          <b class="hero-method" aria-hidden="true">GET</b>
+          <input
+            id={`hero-console-path-${locale}`}
+            name="path"
+            value={first.path}
+            maxlength="40"
+            autocomplete="off"
+            spellcheck="false"
+            data-console-input
+            data-console-control
+            disabled
+          />
+          <button type="submit" class="hero-send" data-console-control disabled>
+            <svg class="hero-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m22 2-7 20-4-9-9-4 20-7Z"></path><path d="M22 2 11 13"></path>
+            </svg>{text.hero.send}
+          </button>
+        </form>
+        <div class="hero-meta">
+          <span class="hero-status-ok" data-console-status>{initial.statusText}</span><span data-console-ms></span>
+        </div>
+        <pre class="hero-output" aria-live="polite" data-console-out>{segments.map(({ text: part, kind }) => (kind === 'punct' ? part : <span class={`hero-json-${kind}`}>{part}</span>))}</pre>
+        <a class="hero-goto" href={`#${initial.section}`} data-console-goto>
+          {text.hero.goToSection}
+          <svg class="hero-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
   </div>
 </section>
 
+<script>
+  /* P-3 · the console answers tabs and typed routes; P-2 · photo tilt; local time. */
+  import { type ConsoleData, type ConsoleResponse, respond } from '../lib/api-console';
+  import type { Locale } from '../lib/locale';
+
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.querySelector<HTMLElement>('[data-hero-console]');
+
+  if (root) {
+    const data = JSON.parse(root.dataset.console ?? '{}') as ConsoleData;
+    const locale = (root.dataset.locale ?? 'es') as Locale;
+    const out = root.querySelector<HTMLPreElement>('[data-console-out]');
+    const status = root.querySelector<HTMLElement>('[data-console-status]');
+    const ms = root.querySelector<HTMLElement>('[data-console-ms]');
+    const input = root.querySelector<HTMLInputElement>('[data-console-input]');
+    const form = root.querySelector<HTMLFormElement>('[data-console-form]');
+    const goto = root.querySelector<HTMLAnchorElement>('[data-console-goto]');
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-endpoint]')];
+    let run = 0;
+
+    const sleep = (time: number) => new Promise((resolve) => setTimeout(resolve, time));
+
+    /** Paints the first `limit` characters of the answer, as text nodes and colored spans only. */
+    const paint = (response: ConsoleResponse, limit: number, caret: boolean) => {
+      if (!out) return;
+      const fragment = document.createDocumentFragment();
+      let left = limit;
+      response.lines.forEach((line, index) => {
+        if (index > 0 && left > 0) {
+          fragment.append(document.createTextNode('\n'));
+          left -= 1;
+        }
+        for (const { text, kind } of line) {
+          if (left <= 0) break;
+          const part = text.slice(0, left);
+          left -= part.length;
+          if (kind === 'punct') {
+            fragment.append(document.createTextNode(part));
+          } else {
+            const span = document.createElement('span');
+            span.className = `hero-json-${kind}`;
+            span.textContent = part;
+            fragment.append(span);
+          }
+        }
+      });
+      if (caret) {
+        const cursor = document.createElement('span');
+        cursor.className = 'hero-caret';
+        fragment.append(cursor);
+      }
+      out.replaceChildren(fragment);
+    };
+
+    const request = async (raw: string) => {
+      if (!out || !status || !ms || !goto) return;
+      const id = ++run;
+      const response = respond(raw, data, locale);
+      if (input && response.path) input.value = response.path;
+      for (const tab of tabs) tab.setAttribute('aria-pressed', String(tab.dataset.endpoint === response.path));
+
+      const latency = 18 + Math.round(Math.random() * 40);
+      status.textContent = '…';
+      status.className = '';
+      ms.textContent = '';
+      goto.hidden = true;
+
+      const total = response.lines.reduce((sum, line) => sum + line.reduce((count, { text }) => count + text.length, 0) + 1, 0) - 1;
+      if (!reducedMotion) {
+        paint(response, 0, true);
+        await sleep(latency * 6);
+        for (let shown = 0; shown < total; shown += 6) {
+          if (id !== run) return;
+          paint(response, shown, true);
+          await sleep(16);
+        }
+        if (id !== run) return;
+      }
+      paint(response, total, false);
+      status.textContent = response.statusText;
+      status.className = response.status === 200 ? 'hero-status-ok' : 'hero-status-error';
+      ms.textContent = `${latency} ms`;
+      if (response.section) {
+        goto.href = `#${response.section}`;
+        goto.hidden = false;
+      }
+    };
+
+    for (const control of root.querySelectorAll<HTMLButtonElement | HTMLInputElement>('[data-console-control]')) {
+      control.disabled = false;
+    }
+    for (const tab of tabs) tab.addEventListener('click', () => void request(tab.dataset.endpoint ?? '/'));
+    form?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      void request(input?.value ?? '');
+    });
+  }
+
+  /* Local time in the profile time zone; the line shows only the location until it is filled. */
+  const clock = document.querySelector<HTMLElement>('[data-hero-clock]');
+  const time = clock?.querySelector('time');
+  if (clock && time) {
+    const format = new Intl.DateTimeFormat(document.documentElement.lang || 'es', {
+      hour: '2-digit',
+      minute: '2-digit',
+      timeZone: 'America/Mexico_City',
+    });
+    const tick = () => {
+      time.textContent = format.format(new Date());
+    };
+    tick();
+    clock.hidden = false;
+    setInterval(tick, 30_000);
+  }
+
+  /* P-2 · subtle 3D tilt of the photo, only with a fine pointer and without reduced motion. */
+  const tilt = document.querySelector<HTMLElement>('[data-hero-tilt]');
+  if (tilt && !reducedMotion && matchMedia('(pointer: fine)').matches) {
+    const max = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tilt-max')) || 0;
+    tilt.addEventListener('pointermove', (event) => {
+      const box = tilt.getBoundingClientRect();
+      const x = (event.clientX - box.left) / box.width - 0.5;
+      const y = (event.clientY - box.top) / box.height - 0.5;
+      tilt.style.transform = `perspective(900px) rotateY(${x * 2 * max}deg) rotateX(${-y * 2 * max}deg)`;
+    });
+    tilt.addEventListener('pointerleave', () => {
+      tilt.style.transform = '';
+    });
+  }
+</script>
+
 <style>
-  /* Composition A · "Escenario" (designs/003-home-hero/design.md). Tokens only. */
-  .hero {
+  /* Hero of version 2 (designs/000-design-system/design.md, P-2, P-3 and P-5). Tokens only, mobile first. */
+  /* Borders count inside the control and console sizes, like in the reference. */
+  .hero,
+  .hero * {
     box-sizing: border-box;
-    min-height: var(--hero-min-height);
-    display: grid;
-    place-items: center;
-    padding-block: var(--space-gutter);
+  }
+
+  /* The navigation bar is fixed: the hero starts below it. */
+  .hero {
+    padding-block: calc(var(--nav-height) + var(--space-7)) var(--space-section);
     padding-inline: var(--space-gutter);
   }
 
-  /* The card defines the slot size; the decorative code overlays the same slot. */
-  .hero-slot {
+  .hero-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-8) var(--space-gutter);
+    max-width: var(--wrap);
+    margin-inline: auto;
+  }
+
+  .hero-copy {
+    display: flex;
+    flex: 7 1 calc(var(--hero-console-width) + var(--space-8));
+    flex-direction: column;
+    /* In one column the text is centered, like the photo and the console below it. */
+    align-items: center;
+    gap: var(--space-6);
+    min-width: 0;
+    text-align: center;
+  }
+
+  .hero-availability {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    height: var(--badge-height);
+    padding-inline: var(--badge-padding-x);
+    border: var(--border-width) solid color-mix(in srgb, var(--color-success) var(--status-border-mix), transparent);
+    border-radius: var(--radius-full);
+    background-color: color-mix(in srgb, var(--color-success) var(--status-bg-mix), transparent);
+    color: var(--color-success);
+    font-size: var(--badge-font-size);
+    font-weight: var(--text-mono-label-weight);
+  }
+
+  .hero-dot {
+    width: var(--status-dot-size);
+    height: var(--status-dot-size);
+    border-radius: var(--radius-full);
+    background-color: currentColor;
+  }
+
+  .hero-name {
+    max-width: var(--hero-name-max-width);
+    margin: 0;
+    font-size: var(--text-display-size);
+    line-height: var(--text-display-line-height);
+    font-weight: var(--text-display-weight);
+    letter-spacing: var(--text-display-tracking);
+  }
+
+  .hero-word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: var(--space-1);
+    margin-bottom: calc(-1 * var(--space-1));
+  }
+
+  .hero-word > span {
+    display: inline-block;
+  }
+
+  .hero-intro {
+    max-width: var(--hero-intro-max-width);
+    margin: 0;
+    font-size: var(--text-lead-size);
+    line-height: var(--text-lead-line-height);
+    color: var(--color-text-secondary);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+  }
+
+  .hero-button,
+  .hero-icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: transparent;
+    color: var(--color-text);
+    font-size: var(--control-font-size);
+    font-weight: var(--control-font-weight);
+    text-decoration: none;
+  }
+
+  .hero-button {
+    min-height: var(--control-height);
+    padding-inline: var(--control-padding-x);
+  }
+
+  .hero-icon-button {
+    width: var(--control-height);
+    height: var(--control-height);
+  }
+
+  .hero-button:hover,
+  .hero-icon-button:hover {
+    border-color: var(--color-border-strong);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  .hero-button--primary {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .hero-button--primary:hover {
+    border-color: var(--color-accent-hover);
+    background-color: var(--color-accent-hover);
+    color: var(--color-on-accent);
+  }
+
+  .hero-button:focus-visible,
+  .hero-icon-button:focus-visible,
+  .hero-tab:focus-visible,
+  .hero-send:focus-visible,
+  .hero-goto:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .hero-icon,
+  .hero-actions :global(.contact-icon) {
+    flex: none;
+    width: var(--icon-size);
+    height: var(--icon-size);
+    stroke-width: var(--icon-stroke);
+  }
+
+  .hero-local {
+    margin: 0;
+    font-size: var(--text-small-size);
+    line-height: var(--text-small-line-height);
+    color: var(--color-text-muted);
+  }
+
+  .hero-visual {
+    display: flex;
+    flex: 5 1 var(--hero-console-width);
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    min-width: 0;
+  }
+
+  .hero-photo {
     position: relative;
     width: 100%;
-    max-width: var(--hero-card-max-width);
+    max-width: var(--hero-photo-max-width);
   }
 
-  .hero-code {
+  .hero-halo {
     position: absolute;
-    inset: 0;
-    box-sizing: border-box;
-    margin: 0;
+    inset: calc(-1 * var(--space-6)) calc(-1 * var(--space-4)) auto auto;
+    width: 60%;
+    aspect-ratio: 1;
+    border-radius: var(--radius-full);
+    background: var(--halo-lamp);
+    pointer-events: none;
+  }
+
+  .hero-photo img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: var(--hero-photo-height);
+    object-fit: cover;
+    object-position: 50% 30%;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-photo);
+  }
+
+  .hero-console {
+    width: 100%;
+    max-width: var(--hero-photo-max-width);
     overflow: hidden;
-    padding: var(--code-padding);
     border: var(--border-width) solid var(--color-border);
     border-radius: var(--radius-lg);
-    background-color: var(--color-surface-sunken);
-    color: var(--color-text-secondary);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-float);
     font-family: var(--font-mono);
-    font-size: var(--text-code-size);
-    line-height: var(--text-code-line-height);
-    white-space: pre-wrap;
+    font-size: var(--text-mono-size);
+    line-height: var(--text-mono-line-height);
   }
 
-  .hero-code[hidden] {
-    display: none;
-  }
-
-  .hero-code code {
-    font: inherit;
-  }
-
-  .code-line {
-    display: block;
-  }
-
-  .hero-caret {
-    display: inline-block;
-    width: var(--hero-caret-width);
-    height: var(--hero-caret-height);
-    margin-inline-start: var(--space-1);
-    vertical-align: middle;
-    background-color: var(--color-glow);
-  }
-
-  .code-keyword {
-    color: var(--color-code-keyword);
-  }
-
-  .code-string {
-    color: var(--color-code-string);
-  }
-
-  .code-function {
-    color: var(--color-code-function);
-  }
-
-  .hero-card {
-    box-sizing: border-box;
+  .hero-console-bar {
     display: flex;
-    flex-direction: column;
-    gap: var(--hero-card-gap);
-    padding: var(--hero-card-padding);
-    border: var(--border-width) solid transparent;
-    border-radius: var(--radius-lg);
-    background:
-      linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
-      var(--border-glow) border-box;
-    box-shadow: var(--shadow-glow-hero);
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+
+  .hero-console-dot {
+    width: var(--console-dot-size);
+    height: var(--console-dot-size);
+    border-radius: var(--radius-full);
+    background-color: var(--color-border);
+  }
+
+  .hero-console-label {
+    margin-left: auto;
+    color: var(--color-text-muted);
+    font-size: var(--text-mono-label-size);
+  }
+
+  .hero-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4) 0;
+  }
+
+  .hero-tab {
+    min-height: var(--console-tab-height);
+    padding-inline: var(--space-2);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: transparent;
+    color: var(--color-text-secondary);
+    font: inherit;
+    font-size: var(--text-mono-label-size);
+    cursor: pointer;
+  }
+
+  .hero-tab[aria-pressed='true'] {
+    border-color: var(--color-accent);
+    background-color: color-mix(in srgb, var(--color-accent) var(--status-bg-mix), transparent);
+    color: var(--color-accent);
+  }
+
+  .hero-tab:disabled,
+  .hero-send:disabled {
+    cursor: default;
+  }
+
+  .hero-method {
+    color: var(--color-success);
+    font-weight: var(--text-body-weight);
+  }
+
+  .hero-prompt {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: var(--space-3) var(--space-4) 0;
+    padding-inline: var(--space-3) var(--space-1);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-bg);
+  }
+
+  .hero-prompt:focus-within {
+    border-color: var(--color-accent);
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .hero-prompt input {
+    flex: 1;
+    min-width: 0;
+    min-height: var(--console-input-height);
+    border: 0;
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+    font-size: var(--control-font-size);
+    outline: none;
+  }
+
+  .hero-send {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--console-send-height);
+    padding-inline: var(--space-2);
+    border: 0;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-raised);
+    color: var(--color-text-secondary);
+    font: inherit;
+    font-size: var(--text-mono-label-size);
+    cursor: pointer;
   }
 
   .hero-meta {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    gap: var(--space-4);
-  }
-
-  .hero-location {
-    font-family: var(--font-mono);
-    font-size: var(--text-mono-label-size);
-    line-height: var(--text-mono-label-line-height);
-    font-weight: var(--text-mono-label-weight);
-    letter-spacing: var(--text-mono-label-tracking);
-    text-transform: var(--text-mono-label-transform);
+    padding: var(--space-3) var(--space-4) var(--space-1);
     color: var(--color-text-muted);
+    font-size: var(--text-mono-label-size);
   }
 
-  .hero-indicator {
-    display: none;
-    font-family: var(--font-mono);
-    font-size: var(--tag-font-size);
-    color: var(--color-code-function);
+  .hero-status-ok {
+    color: var(--color-success);
   }
 
-  .hero-identity {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
+  .hero-status-error {
+    color: var(--color-error);
   }
 
-  .hero-identity h1 {
+  .hero-output {
+    min-height: var(--console-output-min-height);
     margin: 0;
-    text-wrap: balance;
-  }
-
-  .hero-role {
-    margin: 0;
-    font-size: var(--text-h3-size);
-    line-height: var(--text-h3-line-height);
-    font-weight: var(--text-body-weight);
+    padding: var(--space-2) var(--space-4) var(--space-4);
     color: var(--color-text-secondary);
+    font: inherit;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
 
-  .hero-stack {
-    display: flex;
-    flex-wrap: wrap;
+  .hero-output :global(.hero-json-key) {
+    color: var(--color-json-key);
+  }
+
+  .hero-output :global(.hero-json-string) {
+    color: var(--color-json-string);
+  }
+
+  .hero-output :global(.hero-json-literal) {
+    color: var(--color-json-literal);
+  }
+
+  .hero-output :global(.hero-caret) {
+    display: inline-block;
+    width: var(--space-2);
+    height: var(--text-mono-size);
+    margin-left: var(--space-1);
+    vertical-align: middle;
+    background-color: var(--color-accent);
+  }
+
+  .hero-goto:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
     gap: var(--space-2);
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    padding: 0 var(--space-4) var(--space-4);
+    font-size: var(--text-mono-label-size);
   }
 
-  .hero-stack li {
-    display: inline-flex;
-    align-items: center;
-    height: var(--tag-height);
-    padding-inline: var(--tag-padding-x);
-    border: var(--border-width) solid var(--color-border);
-    border-radius: var(--radius-sm);
-    background-color: var(--color-tag-bg);
-    color: var(--color-tag-text);
-    font-family: var(--font-mono);
-    font-size: var(--tag-font-size);
-    font-weight: var(--text-mono-label-weight);
-    line-height: 1;
-  }
-
-  .hero-links {
-    display: flex;
-    gap: var(--space-3);
-    padding-top: var(--hero-card-gap);
-    border-top: var(--border-width) solid var(--color-border);
-  }
-
-  /* M-3: the luminous border is a gradient layer that fades in (gradients cannot transition);
-     an inner fill (::after) keeps it visible only as a ring. */
-  .hero-link {
-    position: relative;
-    isolation: isolate;
-    box-sizing: border-box;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: var(--icon-frame-size);
-    height: var(--icon-frame-size);
-    border: var(--border-width) solid var(--color-border);
-    border-radius: var(--radius-md);
-    background-color: var(--color-surface);
-    background-clip: padding-box;
-    color: var(--color-text-secondary);
-    transition:
-      color var(--duration-base) var(--ease-out),
-      border-color var(--duration-base) var(--ease-out),
-      box-shadow var(--duration-base) var(--ease-out);
-  }
-
-  .hero-link::before {
-    content: '';
+  .hero-hidden {
     position: absolute;
-    inset: calc(-1 * var(--border-width));
-    z-index: -1;
-    border-radius: inherit;
-    background: var(--border-glow);
-    opacity: 0;
-    transition: opacity var(--duration-base) var(--ease-out);
+    width: var(--border-width);
+    height: var(--border-width);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
-  /* Inner fill above the glow layer, so the gradient only shows as a border ring. */
-  .hero-link::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: calc(var(--radius-md) - var(--border-width));
-    background-color: var(--color-surface);
-  }
-
-  /* The icon lives in ContactIcon, outside this component's scope. */
-  .hero-link :global(.contact-icon) {
-    width: var(--icon-size-md);
-    height: var(--icon-size-md);
-    stroke-width: var(--icon-stroke);
-  }
-
-  .hero-link:focus-visible {
-    color: var(--color-text);
-    border-color: transparent;
-    box-shadow: var(--shadow-glow-soft);
-  }
-
-  .hero-link:focus-visible::before {
-    opacity: 1;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .hero-link:hover {
-      color: var(--color-text);
-      border-color: transparent;
-      box-shadow: var(--shadow-glow-soft);
+  /*
+   * From 1024px the two columns sit side by side. The console leaves the flow: it starts at the
+   * middle of the photo and sticks out to the left, so it adds no height and the photo stays
+   * centered with the text. The bottom padding leaves room for the part that hangs below.
+   */
+  @media (min-width: 1024px) {
+    .hero {
+      padding-block-end: calc(var(--space-section) + 2 * var(--space-8));
     }
 
-    .hero-link:hover::before {
-      opacity: 1;
-    }
-  }
-
-  @media (hover: none) {
-    .hero-link:active {
-      color: var(--color-text);
-      border-color: transparent;
-      box-shadow: var(--shadow-glow-soft);
+    /* The gap is wider than what the console sticks out, so it never covers the text. */
+    .hero-inner {
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      column-gap: calc(var(--space-8) + var(--space-4));
     }
 
-    .hero-link:active::before {
-      opacity: 1;
+    /* The text keeps its width, so the four actions fit in one row; the photo gives way instead. */
+    .hero-copy {
+      flex-shrink: 0;
+      align-items: flex-start;
+      text-align: start;
+    }
+
+    .hero-actions {
+      justify-content: flex-start;
+    }
+
+    .hero-visual {
+      position: relative;
+      flex: 5 1 var(--hero-console-width);
+      max-width: var(--hero-photo-max-width);
+    }
+
+    .hero-console {
+      position: absolute;
+      top: 50%;
+      left: calc(-1 * var(--space-8));
+      width: var(--hero-console-width);
+      max-width: calc(100% + var(--space-8));
     }
   }
 
-  @media (min-width: 768px) {
-    .hero-indicator {
-      display: inline;
+  /* P-5 · entrance, P-3 · caret and P-2 · tilt transition: only without reduced motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-reveal {
+      animation: hero-fade var(--duration-reveal) var(--ease-out) both;
+      animation-delay: calc(var(--stagger) * var(--i));
+    }
+
+    .hero-word > span {
+      animation: hero-rise var(--duration-hero-word) var(--ease-out) both;
+      animation-delay: calc(var(--stagger) * var(--i));
+    }
+
+    .hero-photo {
+      animation: hero-unveil var(--duration-photo) var(--ease-out) both;
+      animation-delay: calc(var(--stagger) * 2);
+      transition: transform var(--duration-reveal) var(--ease-out);
+    }
+
+    .hero-console {
+      animation: hero-fade var(--duration-reveal) var(--ease-out) both;
+      animation-delay: calc(var(--stagger) * 9);
+    }
+
+    .hero-output :global(.hero-caret) {
+      animation: hero-blink calc(var(--duration-reveal) + var(--duration-fast)) steps(2) infinite;
+    }
+
+    [data-live] .hero-dot {
+      animation: hero-pulse var(--duration-pulse) var(--ease-out) infinite;
     }
   }
 
-  /* M-1 initial state, only while the inline script marks the document. Without JavaScript or
-     with reduced motion the mark never exists and the card is shown directly. */
-  :global(html[data-hero-motion]) .hero-code[hidden] {
-    display: block;
+  @keyframes hero-fade {
+    from {
+      opacity: 0;
+      transform: translateY(var(--space-3));
+    }
   }
 
-  :global(html[data-hero-motion]) .code-line {
-    opacity: 0;
+  @keyframes hero-rise {
+    from {
+      transform: translateY(105%);
+    }
   }
 
-  :global(html[data-hero-motion]) .hero-card {
-    opacity: 0;
-    transform: translateY(var(--hero-card-distance));
+  @keyframes hero-unveil {
+    from {
+      clip-path: inset(100% 0 0 0 round var(--radius-photo));
+    }
+
+    to {
+      clip-path: inset(0 0 0 0 round var(--radius-photo));
+    }
+  }
+
+  @keyframes hero-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes hero-pulse {
+    0% {
+      box-shadow: 0 0 0 0 var(--color-success);
+    }
+
+    70%,
+    100% {
+      box-shadow: 0 0 0 var(--status-dot-size) transparent;
+    }
   }
 </style>
-
-<script>
-  import { parseCssDuration, scrambleText } from '../lib/hero-motion';
-
-  const SCRAMBLE_GLYPHS = '<>/{}[]=+*_#$01';
-
-  const root = document.documentElement;
-  const hero = document.querySelector<HTMLElement>('.hero');
-  const heading = hero?.querySelector<HTMLElement>('h1');
-
-  if (hero && heading && root.dataset.heroMotion === 'pending') {
-    root.dataset.heroMotion = 'running';
-    const name = heading.textContent ?? '';
-
-    playHeroMotion(hero, heading, name)
-      // Any failure falls back to the static card below.
-      .catch(() => {})
-      .finally(() => {
-        delete root.dataset.heroMotion;
-        heading.textContent = name;
-        heading.removeAttribute('aria-label');
-        heading.style.removeProperty('height');
-        for (const animation of hero.getAnimations({ subtree: true })) animation.cancel();
-      });
-  }
-
-  async function playHeroMotion(hero: HTMLElement, heading: HTMLElement, name: string): Promise<void> {
-    const code = hero.querySelector<HTMLElement>('.hero-code');
-    const card = hero.querySelector<HTMLElement>('.hero-card');
-    const caret = hero.querySelector<HTMLElement>('.hero-caret');
-    if (!code || !card || !caret) throw new Error('Hero motion elements not found');
-
-    const styles = getComputedStyle(root);
-    const token = (property: string) => styles.getPropertyValue(property).trim();
-    const duration = (property: string) => parseCssDuration(token(property));
-
-    // F1 · typing: each line gets an equal share of the typing time and fades in over the stagger.
-    const lines = [...code.querySelectorAll<HTMLElement>('.code-line')];
-    const lineTime = duration('--duration-hero-type') / lines.length;
-    const fadeOffset = Math.min(duration('--stagger') / lineTime, 1);
-    for (const line of lines) {
-      line.append(caret);
-      await line.animate([{ opacity: 0 }, { opacity: 1, offset: fadeOffset }, { opacity: 1 }], {
-        duration: lineTime,
-        fill: 'forwards',
-      }).finished;
-    }
-
-    // F2 · compiling.
-    await code.animate(
-      [
-        {
-          filter: `blur(${token('--hero-compile-blur')}) brightness(${token('--hero-compile-brightness')})`,
-          borderColor: token('--color-glow'),
-          boxShadow: token('--shadow-glow-hero'),
-        },
-      ],
-      { duration: duration('--duration-hero-compile'), easing: token('--ease-in-out'), fill: 'forwards' },
-    ).finished;
-
-    // F3 · the card replaces the code.
-    const reveal: KeyframeAnimationOptions = {
-      duration: duration('--duration-reveal'),
-      easing: token('--ease-out'),
-      fill: 'forwards',
-    };
-    code.animate([{ opacity: 0 }], reveal);
-    await card.animate(
-      [{ opacity: 0, transform: `translateY(${token('--hero-card-distance')})` }, { opacity: 1, transform: 'none' }],
-      reveal,
-    ).finished;
-
-    // M-2 · name decode; assistive technology keeps reading the real name. The heading keeps its
-    // measured height so glyphs wider or narrower than the name never shift the layout.
-    heading.setAttribute('aria-label', name);
-    heading.style.height = `${heading.getBoundingClientRect().height}px`;
-    const scrambleTime = duration('--duration-scramble');
-    const randomGlyph = () => SCRAMBLE_GLYPHS[Math.floor(Math.random() * SCRAMBLE_GLYPHS.length)] ?? '';
-    await new Promise<void>((resolve) => {
-      const start = performance.now();
-      const frame = (now: number) => {
-        const progress = scrambleTime > 0 ? (now - start) / scrambleTime : 1;
-        heading.textContent = scrambleText(name, progress, randomGlyph);
-        if (progress < 1) requestAnimationFrame(frame);
-        else resolve();
-      };
-      requestAnimationFrame(frame);
-    });
-  }
-</script>

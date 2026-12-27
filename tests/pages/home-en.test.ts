@@ -54,7 +54,7 @@ describe('English home (dist/en/index.html)', () => {
   it('has the hero, the six sections, the navigation and the footer in the same order as the Spanish home', () => {
     const shape = (page: string) => outline(page).map((item) => (item.startsWith('section#') ? 'section' : item));
     expect(shape(html)).toEqual(shape(es));
-    expect(html).toMatch(/<h1[^>]*\sid="hero-name"[^>]*>Luis Mario Gutiérrez Valdovinos<\/h1>/);
+    expect(textOf(html.match(/<h1[^>]*\sid="hero-name"[^>]*>[\s\S]*?<\/h1>/)?.[0] ?? '')).toBe('Luis Mario Gutiérrez Valdovinos');
     expect(html.match(/<footer\b/g)).toHaveLength(1);
   });
 
@@ -101,8 +101,10 @@ describe('English home (dist/en/index.html)', () => {
       expect(text).toContain(label);
     }
     expect(html).toContain(`aria-label="${en.contact.label}"`);
-    expect(html).toContain(`aria-label="${en.contact.email}"`);
     expect(html).toContain(`aria-label="${en.contact.email}: `);
+    for (const label of [en.hero.emailMe, en.hero.viewProjects, en.hero.consoleLabel, field(enProfileSource, 'availability')]) {
+      expect(text).toContain(label);
+    }
   });
 
   it('shows none of the Spanish interface texts', () => {
@@ -111,6 +113,7 @@ describe('English home (dist/en/index.html)', () => {
 
     expect(spanish.filter((label) => text.includes(label))).toEqual([]);
     expect(html).not.toMatch(/aria-label="(Principal|Contacto|Correo)/);
+    expect([UI.es.hero.emailMe, UI.es.hero.consoleLabel].filter((label) => text.includes(label))).toEqual([]);
   });
 
   it('takes the professional data from the English entries', () => {
@@ -136,13 +139,38 @@ describe.each([
   const blockById = (id: string) => page().match(new RegExp(`<section id="${id}"[\\s\\S]*?</section>`))?.[0] ?? '';
   const namesIn = (block: string) => [...block.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/g)].map(([, name]) => textOf(name ?? ''));
 
-  it('says who the author is in the hero and describes the page with the summary', () => {
+  it('says who the author is in the hero', () => {
     const main = textOf(page().match(/<main[\s\S]*?<\/main>/)?.[0] ?? '');
-    const description = decode(page().match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '');
 
     expect(textOf(page().match(/<h1[\s\S]*?<\/h1>/)?.[0] ?? '')).toContain(field(source, 'name'));
     expect(main).toContain(field(source, 'role'));
     expect(main).toContain(field(source, 'location'));
+  });
+
+  // Main flow, step 1 (docs/specs/019-hero.md, CA-12): name, role, location and featured stack in the hero, without JavaScript.
+  it('shows the role, the location and the featured stack in the hero', () => {
+    const hero = page().match(/<section class="hero"[\s\S]*?<\/section>/)?.[0] ?? '';
+    const block = source.match(/^featuredStack:\r?\n((?:[ \t]+- .*\r?\n)+)/m)?.[1] ?? '';
+    const stack = [...block.matchAll(/- "([^"]+)"/g)].map(([, item]) => item!);
+    const heroText = textOf(hero);
+
+    expect(stack).toHaveLength(4);
+    expect(heroText).toContain(field(source, 'role'));
+    expect(heroText).toContain(field(source, 'location'));
+    for (const item of stack) expect(heroText).toContain(`"${item}"`);
+  });
+
+  // Main flow, step 3: the email, GitHub and LinkedIn are in the hero too.
+  it('offers the three contacts in the hero', () => {
+    const hero = page().match(/<section class="hero"[\s\S]*?<\/section>/)?.[0] ?? '';
+
+    expect(hero).toContain(`href="mailto:${field(source, 'email')}"`);
+    expect(hero).toContain(`href="${field(source, 'github')}"`);
+    expect(hero).toContain(`href="${field(source, 'linkedin')}"`);
+  });
+
+  it('describes the page with the summary', () => {
+    const description = decode(page().match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '');
     expect(textOf(blockById(ui.sections.about.anchor))).toContain(field(source, 'summary'));
     expect(description).toBe(field(source, 'summary'));
   });

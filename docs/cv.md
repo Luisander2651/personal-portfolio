@@ -2,6 +2,7 @@
 
 **Rol:** Ingeniero de Software Backend / Full Stack
 **Ubicación:** Estado de México, México
+**Disponibilidad:** Disponible para nuevos proyectos
 **Correo:** luisander.dev@gmail.com
 **GitHub:** https://github.com/Luisander2651
 **LinkedIn:** https://www.linkedin.com/in/luis-mario-gutierrez-valdovinos-6998a6357
@@ -9,6 +10,8 @@
 ---
 
 ## Resumen profesional
+
+Ingeniero de software backend y full stack. Diseño APIs, sistemas en tiempo real y arquitecturas que se pueden mantener. Hoy construyo un sistema POS de punta a punta en Digie.
 
 Ingeniero de Software en Digie e Ingeniero en Desarrollo y Gestión de Software (título en trámite), con experiencia práctica en el diseño de APIs REST modulares, arquitecturas en tiempo real orientadas a eventos y sistemas de bases de datos relacionales. Dominio de TypeScript, Node.js, PHP (Laravel 12) y Java / Spring Boot, con un fuerte enfoque en Clean Architecture, microservicios, desarrollo asistido por IA guiado por specs y trabajo en equipo ágil.
 

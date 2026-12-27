@@ -2,6 +2,8 @@
 name: "Luis Mario Gutiérrez Valdovinos"
 role: "Ingeniero de Software Backend / Full Stack"
 location: "Estado de México, México"
+availability: "Disponible para nuevos proyectos"
+intro: "Ingeniero de software backend y full stack. Diseño APIs, sistemas en tiempo real y arquitecturas que se pueden mantener. Hoy construyo un sistema POS de punta a punta en Digie."
 email: "luisander.dev@gmail.com"
 github: "https://github.com/Luisander2651"
 linkedin: "https://www.linkedin.com/in/luis-mario-gutierrez-valdovinos-6998a6357"

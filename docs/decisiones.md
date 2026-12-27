@@ -117,3 +117,13 @@ Decidió: Luisander.
 - **Alternativas descartadas:** fusionar cada spec a `main` y aceptar un sitio a medias durante el rediseño.
 - **Qué cambia:** para estas specs, la rama principal de trabajo es `redesign` (las ramas `spec/NNN-…` salen de ella y su PR va hacia ella); su vista previa de Vercel hace de staging. Un fix urgente del sitio publicado sale de `main` y se lleva después a `redesign`. La versión pendiente de registrar (0.1.0) se publica al terminar el rediseño.
 - **Para quien no programa:** el sitio publicado no cambia hasta que el rediseño completo esté listo.
+
+## 011 — Presupuesto de JavaScript de 8 kB por página (2026-12-21)
+
+Decidió: Luisander.
+
+- **Qué se decidió:** el JavaScript del cliente de cada home pasa de un máximo de 3 kB a 8 kB con gzip (specs 010 y 015, CA-6.1). La isla 3D de Three.js del spec 020 (decisión 006) no cuenta: se carga aparte, solo cuando el visitante llega a esa sección, y su spec fija su propio límite.
+- **Por qué:** la consola del hero (spec 019) dejó la home en 3,66 kB. El demo de chat (020) y la paleta de comandos (022) también suman, y cumplir 3 kB obligaba a quitar la escritura animada y los mensajes de error de la consola.
+- **Alternativas descartadas:** subir solo a 4 kB (el 020 y el 022 tendrían que volver a pedir más), o recortar el hero para mantener 3 kB.
+- **Qué cambia:** `tests/components/site-nav-script.test.ts` mide contra 8 kB. Lighthouse ≥ 90 sigue siendo obligatorio, así que el tope no autoriza código que lo baje.
+- **Para quien no programa:** la página puede cargar algo más de código interactivo, sin dejar de ser rápida.

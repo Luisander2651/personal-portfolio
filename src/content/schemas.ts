@@ -13,6 +13,10 @@ export const profileSchema = z.object({
   name: text,
   role: text,
   location: text,
+  /** Availability badge of the hero (docs/specs/019-hero.md). */
+  availability: text,
+  /** Short introduction below the name in the hero. */
+  intro: text,
   email: z.email(),
   github: z.url(),
   linkedin: z.url(),

@@ -91,9 +91,10 @@ describe('SiteNav scripts', () => {
  * and bundled scripts with the chunks they import, joined and compressed with gzip; the JSON-LD
  * is data, not JavaScript. The site is built with the Astro CLI into a temporary folder.
  */
-describe('client JavaScript budget of each home (CA-6.1)', () => {
+describe('client JavaScript budget of each home (CA-6.1, decision 011)', () => {
   const OUT_DIR = 'node_modules/.cache/site-nav-js-dist';
-  const BUDGET = 3 * 1024;
+  /** 8 kB with gzip since decision 011 (spec 019); the 3D island of spec 020 loads apart and does not count. */
+  const BUDGET = 8 * 1024;
 
   type NodeModules = {
     execFileSync(file: string, args: string[], options: object): unknown;
