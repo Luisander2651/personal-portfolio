@@ -29,7 +29,9 @@ Formato:
 
 **Sin probar:** nada pendiente.
 
-**Sigue:** PR hacia `redesign`; después, el spec 020 (Proyectos destacados).
+**Publicado en `redesign`:** PR #9, el 2026-12-27.
+
+**Sigue:** redactar el spec 020 (Proyectos destacados).
 
 ## 2026-12-21 — Spec 018 implementado (rama `spec/018-design-system-v2`, hacia `redesign`)
 
