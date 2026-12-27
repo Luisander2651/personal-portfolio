@@ -227,10 +227,23 @@ Licencia OFL en las dos.
 | `--color-status-bg` | fijo | `rgba(12, 18, 32, 0.9)` | — | Fondo de la barra de estado, con `backdrop-filter: blur(12px)` |
 | `--facts-key-width` | fijo | `120px` | — | Columna de la clave en la lista de hechos |
 | `--not-found-code-size` | fluido | `120px` | `220px` | "404" |
+| `--hero-name-max-width` | fijo | `11ch` | — | Ancho máximo del nombre del hero (spec 019) |
+| `--hero-intro-max-width` | fijo | `34em` | — | Ancho máximo de la intro del hero |
+| `--hero-photo-max-width` | fijo | `440px` | — | Ancho máximo de la foto del hero |
+| `--hero-photo-height` | fijo | `400px` | — | Alto de la foto del hero (la referencia la recorta a 400 px) |
+| `--hero-console-width` | fijo | `420px` | — | Ancho de la consola del hero desde 1024px |
+| `--console-output-min-height` | fijo | `186px` | — | Alto mínimo de la respuesta de la consola, para que no salte al escribir |
+| `--console-tab-height` | fijo | `32px` | — | Alto de las pestañas de la consola (WCAG 2.5.8 pide 24 px) |
+| `--console-input-height` | fijo | `36px` | — | Alto del campo de la ruta en la consola |
+| `--console-send-height` | fijo | `28px` | — | Alto del botón Enviar, dentro del campo |
+| `--console-dot-size` | fijo | `10px` | — | Puntos de la barra de la consola |
+| `--color-json-key` | fijo | `var(--color-info)` | — | Claves del JSON de la consola |
+| `--color-json-string` | fijo | `var(--color-accent-hover)` | — | Textos del JSON de la consola (ámbar suave) |
+| `--color-json-literal` | fijo | `var(--color-success)` | — | `true`, `false` y números del JSON de la consola |
 
 ## Tokens de transición
 
-Tokens de la versión 1 que el código todavía usa (57). Se conservan **solo mientras las specs 019 a 022
+Tokens de la versión 1 que el código todavía usa (39). Se conservan **solo mientras las specs 019 a 022
 rehacen las secciones**: los colores y la luz pasan a la paleta v2 y las medidas se quedan como en la v1.
 Una prueba (`tests/styles/token-usage.test.ts`) exige que cada uno lo use al menos un archivo de `src/`: el spec que deja
 de usarlo lo quita de esta tabla y de `tokens.css`. El spec 022 termina con la tabla vacía.
@@ -245,9 +258,6 @@ Se retiraron sin transición, porque nada los usa: `--color-text-disabled`, `--c
 | `--color-secondary-bg` | fijo | `transparent` | — | Fondo de botón secundario |
 | `--color-tag-bg` | fijo | `var(--color-surface)` | — | Fondo de etiqueta de tecnología |
 | `--color-tag-text` | fijo | `var(--color-text-secondary)` | — | Texto de etiqueta · 11.3:1 sobre bg |
-| `--color-code-keyword` | fijo | `var(--color-info)` | — | Palabras clave · 9.1:1 |
-| `--color-code-string` | fijo | `var(--color-text)` | — | Cadenas |
-| `--color-code-function` | fijo | `var(--color-accent)` | — | Funciones |
 | `--text-mono-label-line-height` | fijo | `1.4` | — |  |
 | `--text-mono-label-weight` | fijo | `500` | — |  |
 | `--text-mono-label-tracking` | fijo | `0.08em` | — |  |
@@ -257,7 +267,6 @@ Se retiraron sin transición, porque nada los usa: `--color-text-disabled`, `--c
 | `--border-glow` | fijo | `linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-hover) 40%, var(--color-border) 75%)` | — | Borde luminoso (card en hover, tarjeta del hero) |
 | `--shadow-glow-secondary` | fijo | `0 0 24px -6px rgba(255, 181, 71, 0.35)` | — | Botón secundario en hover |
 | `--shadow-glow-soft` | fijo | `0 0 48px -12px rgba(255, 181, 71, 0.25)` | — | Card en hover |
-| `--shadow-glow-hero` | fijo | `0 0 70px -18px rgba(255, 181, 71, 0.3)` | — | Tarjeta del hero |
 | `--shadow-glow-text` | fijo | `var(--text-glow)` | — | Halo del texto protagonista (el "404") |
 | `--grid-size` | 768 | `32px` | `48px` | Separación de las líneas del grid de fondo |
 | `--tag-height` | fijo | `26px` | — | Alto de etiquetas y badges |
@@ -265,16 +274,8 @@ Se retiraron sin transición, porque nada los usa: `--color-text-disabled`, `--c
 | `--tag-font-size` | fijo | `12px` | — | Tamaño de texto de etiquetas y badges |
 | `--card-padding` | 768 | `20px` | `28px` | Padding de cards |
 | `--card-gap` | 768 | `14px` | `18px` | Separación interna de cards |
-| `--code-padding` | 768 | `14px 16px` | `18px 22px` | Padding del cuerpo del bloque de código |
 | `--icon-size-sm` | fijo | `18px` | — | Iconos en botones y tarjeta del hero |
-| `--icon-size-md` | fijo | `22px` | — | Iconos enmarcados |
-| `--icon-frame-size` | 768 | `48px` | `52px` | Marco de icono (objetivo táctil ≥ 44px) |
 | `--hero-min-height` | fijo | `100svh` | — | Alto mínimo del hero (pantalla completa) |
-| `--hero-card-max-width` | fijo | `560px` | — | Ancho máximo de la tarjeta del hero y del hueco del código |
-| `--hero-card-padding` | 768 | `24px` | `40px` | Padding de la tarjeta del hero |
-| `--hero-card-gap` | 768 | `18px` | `24px` | Separación entre bloques de la tarjeta del hero |
-| `--hero-caret-width` | fijo | `8px` | — | Ancho del caret de escritura |
-| `--hero-caret-height` | fijo | `16px` | — | Alto del caret de escritura |
 | `--section-max-width` | fijo | `1120px` | — | Ancho máximo del contenido de las secciones |
 | `--section-header-gap` | 768 | `24px` | `32px` | Separación entre el encabezado de sección y su contenido |
 | `--about-panel-padding` | 768 | `24px 20px 28px` | `40px 48px 48px` | Padding del cuerpo del panel `about.md` |
@@ -287,14 +288,8 @@ Se retiraron sin transición, porque nada los usa: `--color-text-disabled`, `--c
 | `--nav-row-height` | fijo | `56px` | — | Filas del menú de navegación por debajo de 1120px |
 | `--nav-marker-size` | fijo | `6px` | — | Punto de luz del enlace activo y de la marca |
 | `--shadow-nav-marker` | fijo | `0 0 10px rgba(255, 181, 71, 0.8)` | — | Halo del punto de luz de la navegación |
-| `--duration-hero-type` | fijo | `1200ms` | — | Escritura completa del código del hero |
-| `--duration-hero-compile` | fijo | `400ms` | — | Fase de compilación del hero |
 | `--duration-scramble` | fijo | `600ms` | — | Scramble/decode del nombre |
-| `--ease-in-out` | fijo | `cubic-bezier(0.65, 0, 0.35, 1)` | — | Transformaciones y compilación |
 | `--reveal-start-distance` | 768 | `80px` | `120px` | Distancia que el borde superior de un bloque ha entrado en pantalla cuando empieza el revelado P-1 |
-| `--hero-card-distance` | fijo | `12px` | — | Desplazamiento vertical inicial de la tarjeta del hero |
-| `--hero-compile-blur` | fijo | `3px` | — | Desenfoque del código al compilar |
-| `--hero-compile-brightness` | fijo | `1.25` | — | Brillo del código al compilar |
 | `--spotlight-size` | fijo | `360px` | — | Radio de la luz del spotlight |
 
 ## Componentes base

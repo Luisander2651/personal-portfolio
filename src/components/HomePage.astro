@@ -8,7 +8,10 @@ import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { entriesForLocale, entryId, type Locale } from '../lib/locale';
 import { getPageMeta } from '../lib/page-meta';
-import { groupProjectsForSection } from '../lib/projects';
+import type { ConsoleData } from '../lib/api-console';
+import { sortExperience } from '../lib/experience';
+import { groupProjectsForSection, sortProjects } from '../lib/projects';
+import { statusLabel } from '../lib/status';
 import { groupSkillsForSection } from '../lib/skills';
 import AboutSection from './AboutSection.astro';
 import CardSpotlight from './CardSpotlight.astro';
@@ -41,6 +44,8 @@ const {
   name,
   role,
   location,
+  availability,
+  intro,
   featuredStack,
   github,
   linkedin,
@@ -50,9 +55,20 @@ const {
   focusAreas,
   languages,
 } = profile.data;
-const skillGroups = groupSkillsForSection(entriesForLocale(await getCollection('skills'), locale));
-const projectGroups = groupProjectsForSection(entriesForLocale(await getCollection('projects'), locale));
+const skills = entriesForLocale(await getCollection('skills'), locale);
+const projects = entriesForLocale(await getCollection('projects'), locale);
+const skillGroups = groupSkillsForSection(skills);
+const projectGroups = groupProjectsForSection(projects);
 const experiences = entriesForLocale(await getCollection('experience'), locale);
+/** What the mock API of the hero answers: only content of this language (docs/specs/019-hero.md, CA-5). */
+const consoleData: ConsoleData = {
+  profile: { name, role, location, stack: [...featuredStack], email, github, linkedin },
+  skills: [...skills]
+    .sort((a, b) => a.data.order - b.data.order)
+    .map(({ data }) => ({ category: data.category, count: data.items.length })),
+  projects: sortProjects(projects).map(({ data }) => ({ name: data.name, status: statusLabel(data.status, locale) })),
+  experience: sortExperience(experiences).map(({ data }) => ({ company: data.company, period: data.period })),
+};
 const education = entriesForLocale(await getCollection('education'), locale);
 /** Year of the build, for the footer copyright (specs/011-footer, CA-1.3). */
 const buildYear = new Date().getFullYear();
@@ -70,10 +86,12 @@ const buildYear = new Date().getFullYear();
       name={name}
       role={role}
       location={location}
-      featuredStack={featuredStack}
+      availability={availability}
+      intro={intro}
       github={github}
       linkedin={linkedin}
       email={email}
+      consoleData={consoleData}
       locale={locale}
     />
     <AboutSection summary={summary} practicalExperience={practicalExperience} focusAreas={focusAreas} locale={locale} />

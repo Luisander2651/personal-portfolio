@@ -1,147 +1,83 @@
-import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { beforeAll, describe, expect, it } from 'vitest';
-import HomeHero from '../../src/components/HomeHero.astro';
+import { describe, expect, it } from 'vitest';
 import heroSource from '../../src/components/HomeHero.astro?raw';
 
-const props = {
-  name: 'Persona de Prueba',
-  role: 'Rol de Prueba',
-  location: 'Ciudad de Prueba',
-  featuredStack: ['Tech A', 'Tech B'],
-  github: 'https://github.com/prueba',
-  linkedin: 'https://www.linkedin.com/in/prueba',
-  email: 'prueba@example.com',
-};
+/* Script and motion of the hero (docs/specs/019-hero.md, CA-6, CA-7 and CA-9). */
 
-const MOTION_ATTRIBUTE = 'data-hero-motion';
-const LITERAL = /#[0-9a-f]{3,8}\b|\b(rgba?|hsla?)\(|\b\d*\.?\d+(px|rem|em|vh|svh|dvh|vw|%|ms|s)\b/i;
-const HIDING = /\b(opacity|visibility|transform)\s*:|display\s*:\s*none/;
+const withoutComments = (text: string) => text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+const script = withoutComments(heroSource.match(/<script(?![^>]*is:inline)[^>]*>([\s\S]*?)<\/script>/)?.[1] ?? '');
+const styles = withoutComments(heroSource.match(/<style[^>]*>([\s\S]*?)<\/style>/)?.[1] ?? '');
 
-const styles = (heroSource.match(/<style[^>]*>([\s\S]*?)<\/style>/)?.[1] ?? '').replace(/\/\*[\s\S]*?\*\//g, '');
-/** Innermost style rules (selectors nested in at-rules are returned on their own). */
-const rules = [...styles.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, selector = '', body = '']) => ({
-  selector: selector.trim(),
-  body,
-}));
-const underAttribute = rules.filter(({ selector }) => selector.includes(MOTION_ATTRIBUTE));
-const componentScript = heroSource.match(/<script(?![^>]*is:inline)[^>]*>([\s\S]*?)<\/script>/)?.[1] ?? '';
+/** Body of the first block whose prelude matches, including nested blocks. */
+function blockBody(css: string, prelude: RegExp): string {
+  const match = prelude.exec(css);
+  if (!match) return '';
+  const start = css.indexOf('{', match.index) + 1;
+  let depth = 1;
+  let index = start;
+  while (index < css.length && depth > 0) {
+    if (css[index] === '{') depth++;
+    if (css[index] === '}') depth--;
+    index++;
+  }
+  return css.slice(start, index - 1);
+}
 
-describe('HomeHero motion', () => {
-  let html = '';
-  let inlineScript = '';
+const motion = blockBody(styles, /@media\s*\(\s*prefers-reduced-motion:\s*no-preference\s*\)/);
 
-  beforeAll(async () => {
-    const container = await AstroContainer.create();
-    html = await container.renderToString(HomeHero, { props });
-    inlineScript = html.match(/<script>([\s\S]*?)<\/script>/)?.[1] ?? '';
+describe('HomeHero script', () => {
+  it('answers with the pure console logic, never writing HTML (CA-6)', () => {
+    expect(script).toMatch(/import \{[^}]*\brespond\b[^}]*\} from '\.\.\/lib\/api-console'/);
+    expect(script).not.toMatch(/innerHTML|outerHTML|insertAdjacentHTML|document\.write/);
+    expect(script).toMatch(/textContent/);
+    expect(script).toMatch(/createElement\('span'\)/);
   });
 
-  describe('inline pre-paint script', () => {
-    it('is rendered before the hero slot', () => {
-      expect(inlineScript).not.toBe('');
-      expect(html.indexOf('<script>')).toBeLessThan(html.indexOf('class="hero-slot'));
-    });
-
-    it('marks the document as pending only without prefers-reduced-motion: reduce', () => {
-      expect(inlineScript).toMatch(/matchMedia\(\s*['"]\(prefers-reduced-motion: reduce\)['"]\s*\)\.matches/);
-      expect(inlineScript).toMatch(/heroMotion/);
-    });
-
-    it('removes the mark if the animation has not started within the total token time', () => {
-      expect(inlineScript).toMatch(/setTimeout/);
-      for (const token of ['--duration-hero-type', '--duration-hero-compile', '--duration-reveal', '--duration-scramble']) {
-        expect(inlineScript).toContain(token);
-      }
-    });
+  it('makes no network request (CA-5)', () => {
+    expect(script).not.toMatch(/\bfetch\(|XMLHttpRequest|WebSocket|sendBeacon/);
   });
 
-  describe('styles', () => {
-    it('puts the card in its initial F3 state only under the animation attribute', () => {
-      const card = underAttribute.find(({ selector }) => /\.hero-card\b/.test(selector));
-
-      expect(card?.body).toMatch(/opacity:\s*0\b/);
-      expect(card?.body).toMatch(/transform:\s*translateY\(var\(--hero-card-distance\)\)/);
-    });
-
-    it('shows the code block with hidden lines only under the animation attribute', () => {
-      expect(underAttribute.find(({ selector }) => /\.hero-code\b/.test(selector))?.body).toMatch(/display:\s*block/);
-      expect(underAttribute.find(({ selector }) => /\.code-line\b/.test(selector))?.body).toMatch(/opacity:\s*0\b/);
-    });
-
-    it('uses only tokens under the animation attribute', () => {
-      expect(underAttribute.length).toBeGreaterThan(0);
-      expect(underAttribute.filter(({ body }) => LITERAL.test(body))).toEqual([]);
-    });
-
-    it('has no styles hiding the card without the animation attribute', () => {
-      const hidingCard = rules.filter(
-        ({ selector, body }) =>
-          /\.hero-card\b/.test(selector) && !selector.includes(MOTION_ATTRIBUTE) && HIDING.test(body),
-      );
-
-      expect(hidingCard).toEqual([]);
-    });
-
-    it('only displays the code block under the animation attribute', () => {
-      const showingCode = rules.filter(
-        ({ selector, body }) =>
-          /\.hero-code\b/.test(selector) && !selector.includes(MOTION_ATTRIBUTE) && /display\s*:(?!\s*none)/.test(body),
-      );
-
-      expect(showingCode).toEqual([]);
-    });
+  it('enables the controls, marks the pressed tab and shows the link to the section (CA-7)', () => {
+    expect(script).toMatch(/\.disabled = false/);
+    expect(script).toMatch(/setAttribute\('aria-pressed'/);
+    expect(script).toMatch(/goto\.hidden = /);
   });
 
-  describe('rendered HTML without JavaScript', () => {
-    it('keeps the code block hidden and aria-hidden', () => {
-      const pre = html.match(/<pre[^>]*>/)?.[0] ?? '';
-
-      expect(pre).toMatch(/\shidden\b/);
-      expect(pre).toMatch(/aria-hidden="true"/);
-    });
-
-    it('keeps the real name in the h1', () => {
-      expect(html).toMatch(new RegExp(`<h1[^>]*>\\s*${props.name}\\s*</h1>`));
-    });
-
-    it('does not render the animation attribute on any element', () => {
-      expect(html.replace(/<script>[\s\S]*?<\/script>/g, '')).not.toContain(MOTION_ATTRIBUTE);
-    });
+  it('writes the whole answer at once with reduced motion (CA-9)', () => {
+    expect(script).toMatch(/matchMedia\('\(prefers-reduced-motion: reduce\)'\)/);
   });
 
-  describe('component script', () => {
-    it('imports only the motion helpers from src/lib', () => {
-      const imports = [...componentScript.matchAll(/from\s+['"]([^'"]+)['"]/g)].map(([, path]) => path);
+  it('tilts the photo only with a fine pointer and without reduced motion, up to --tilt-max (CA-9)', () => {
+    expect(script).toMatch(/matchMedia\('\(pointer: fine\)'\)/);
+    expect(script).toMatch(/--tilt-max/);
+  });
 
-      expect(imports).toEqual(['../lib/hero-motion']);
-      expect(componentScript).toMatch(/parseCssDuration/);
-      expect(componentScript).toMatch(/scrambleText/);
-    });
+  it('shows the local time of the profile time zone with Intl', () => {
+    expect(script).toMatch(/Intl\.DateTimeFormat/);
+    expect(script).toMatch(/America\/Mexico_City/);
+  });
+});
 
-    it('animates with the Web Animations API', () => {
-      expect(componentScript).toMatch(/\.animate\(/);
-    });
+describe('HomeHero entrance (CA-9)', () => {
+  it('animates only inside prefers-reduced-motion: no-preference', () => {
+    const outside = styles.replace(motion, '');
+    expect(motion).not.toBe('');
+    expect(outside).not.toMatch(/animation\s*:/);
+    expect(outside).not.toMatch(/transition\s*:[^;]*transform/);
+  });
 
-    it.each([
-      '--duration-hero-type',
-      '--stagger',
-      '--duration-hero-compile',
-      '--ease-in-out',
-      '--hero-compile-blur',
-      '--hero-compile-brightness',
-      '--color-glow',
-      '--shadow-glow-hero',
-      '--duration-reveal',
-      '--ease-out',
-      '--hero-card-distance',
-      '--duration-scramble',
-    ])('reads the %s token', (token) => {
-      expect(componentScript).toContain(`'${token}'`);
-    });
+  it('raises each word of the name with --duration-hero-word, staggered by --stagger', () => {
+    const word = blockBody(motion, /\.hero-word > span\s*\{/);
+    expect(word).toMatch(/animation:\s*hero-rise var\(--duration-hero-word\) var\(--ease-out\) both/);
+    expect(word).toMatch(/animation-delay:\s*calc\(var\(--stagger\) \* var\(--i\)\)/);
+    expect(blockBody(styles, /@keyframes hero-rise/)).toMatch(/transform:\s*translateY\(105%\)/);
+  });
 
-    it('runs only when the document is pending and removes the mark when it ends', () => {
-      expect(componentScript).toMatch(/heroMotion\s*===\s*'pending'/);
-      expect(componentScript).toMatch(/delete\s+[\w.]*dataset\.heroMotion/);
-    });
+  it('unveils the photo with clip-path and --duration-photo', () => {
+    expect(blockBody(motion, /\.hero-photo\s*\{/)).toMatch(/animation:\s*hero-unveil var\(--duration-photo\)/);
+    expect(blockBody(styles, /@keyframes hero-unveil/)).toMatch(/clip-path:\s*inset\(100% 0 0 0 round var\(--radius-photo\)\)/);
+  });
+
+  it('blinks the caret with steps(2)', () => {
+    expect(motion).toMatch(/animation:\s*hero-blink [^;]*steps\(2\) infinite/);
   });
 });

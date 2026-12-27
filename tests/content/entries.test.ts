@@ -69,7 +69,7 @@ type Locale = 'es' | 'en';
 const CV = {
   es: {
     source: cvEsSource,
-    labels: { role: 'Rol', location: 'Ubicación', email: 'Correo', period: 'Periodo', duration: 'Duración' },
+    labels: { role: 'Rol', location: 'Ubicación', availability: 'Disponibilidad', email: 'Correo', period: 'Periodo', duration: 'Duración' },
     sections: {
       summary: 'Resumen profesional',
       skills: 'Habilidades técnicas',
@@ -83,7 +83,7 @@ const CV = {
   },
   en: {
     source: cvEnSource,
-    labels: { role: 'Role', location: 'Location', email: 'Email', period: 'Period', duration: 'Duration' },
+    labels: { role: 'Role', location: 'Location', availability: 'Availability', email: 'Email', period: 'Period', duration: 'Duration' },
     sections: {
       summary: 'Professional summary',
       skills: 'Technical skills',
@@ -192,6 +192,14 @@ describe('content entries', () => {
       expect(cv).toContain(`**GitHub:** ${profile.github}\n`);
       expect(cv).toContain(`**LinkedIn:** ${profile.linkedin}\n`);
       expect(cvSection(locale, 'summary')).toContain(`\n${profile.summary}\n`);
+    });
+
+    // docs/specs/019-hero.md, CA-1: the hero intro and the availability come from the CV.
+    it('matches the availability and the intro', () => {
+      expect(profile.availability).toBeTruthy();
+      expect(profile.intro).toBeTruthy();
+      expect(cv).toContain(`**${labels.availability}:** ${profile.availability}\n`);
+      expect(cvSection(locale, 'summary')).toContain(`\n${profile.intro}\n`);
     });
 
     it('matches every language with its level and tag', () => {

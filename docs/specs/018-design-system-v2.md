@@ -164,9 +164,9 @@ Rama `spec/018-design-system-v2` en este equipo (carril L, plugin odd 0.5.0). Lo
 
 | Quién | Modelo | Respuestas | Entrada (sin caché + escritura) | Lectura de caché | Salida | Minutos activos | Costo estimado (USD) |
 | ----- | ------ | ---------- | ------------------------------- | ---------------- | ------ | --------------- | -------------------- |
-| Sesión principal | claude-opus-5-5 | 70 | 241,096 | 17,240,672 | 55,936 | 43 | $6.50 |
-| **Total** | claude-opus-5-5 | 70 | 241,096 | 17,240,672 | 55,936 |  | $6.50 |
+| Sesión principal | claude-opus-5-5 | 71 | 241,506 | 17,470,358 | 56,118 | 45 | $6.55 |
+| **Total** | claude-opus-5-5 | 71 | 241,506 | 17,470,358 | 56,118 |  | $6.55 |
 
-**Costo estimado total:** $6.50 (precios del 2026-12-14 de `.claude/odd-precios.json`).
-<!-- odd-datos:{"tipo":"rama","rama":"spec/018-design-system-v2","carril":"L","version":"0.5.0","desde":"2026-12-21T19:23:17.456Z","respuestas":70,"entrada":152,"escrituraCache":240944,"lecturaCache":17240672,"salida":55936,"minutos":43,"costo":6.4950144,"porModelo":{"claude-opus-5-5":{"respuestas":70,"entrada":152,"escrituraCache":240944,"lecturaCache":17240672,"salida":55936}}} -->
+**Costo estimado total:** $6.55 (precios del 2026-12-14 de `.claude/odd-precios.json`).
+<!-- odd-datos:{"tipo":"rama","rama":"spec/018-design-system-v2","carril":"L","version":"0.5.0","desde":"2026-12-21T19:23:17.456Z","respuestas":71,"entrada":156,"escrituraCache":241350,"lecturaCache":17470358,"salida":56118,"minutos":45,"costo":6.5478556,"porModelo":{"claude-opus-5-5":{"respuestas":71,"entrada":156,"escrituraCache":241350,"lecturaCache":17470358,"salida":56118}}} -->
 <!-- /odd-consumo:rama:spec/018-design-system-v2 -->

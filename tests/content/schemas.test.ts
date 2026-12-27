@@ -34,6 +34,8 @@ const validProfile = {
   summary: 'Test summary.',
   languages: [{ language: 'Español', level: 'Nativo' }],
   featuredStack: ['Tech'],
+  availability: 'Disponible',
+  intro: 'Intro',
   practicalExperience: ['Practice'],
   focusAreas: ['Focus'],
 };
@@ -70,7 +72,7 @@ const cases = [
 ];
 
 const requiredFields: Record<string, string[]> = {
-  profile: ['name', 'role', 'location', 'email', 'github', 'linkedin', 'summary', 'languages', 'featuredStack', 'practicalExperience', 'focusAreas'],
+  profile: ['name', 'role', 'location', 'availability', 'intro', 'email', 'github', 'linkedin', 'summary', 'languages', 'featuredStack', 'practicalExperience', 'focusAreas'],
   skills: ['category', 'order', 'presentation', 'items'],
   projects: ['name', 'order', 'status', 'featured', 'stack'],
   experience: ['company', 'position', 'order', 'period'],

@@ -16,6 +16,21 @@ Formato:
 **Sigue:** …
 ```
 
+## 2026-12-22 — Spec 019 implementado (rama `spec/019-hero`, hacia `redesign`)
+
+- **Hecho:** hero de la v2.
+  - Badge "Disponible para nuevos proyectos", nombre por palabra, intro, "Escríbeme" y "Ver proyectos", GitHub y LinkedIn, y hora local.
+  - Foto optimizada y sin metadatos.
+  - Consola de "API simulada" con cinco rutas por idioma, 404 y 400, que funciona sin JavaScript con la respuesta de `/perfil`.
+  - La intro y la disponibilidad se agregaron a los dos CV. Decisión 011: tope de JavaScript de 8 kB por página. Salen 18 tokens de transición.
+- **Pruebas:** 1279 pasan, `astro check` sin errores y el build pasa. Lighthouse 100/100/100/100 en `/` y `/en/` (antes de los ajustes de CSS del 2026-12-27).
+- **2026-12-27, comparación con la referencia a 390, 1024 y 1440 px:** corregidos el botón de LinkedIn que caía a otra fila a 1024 px, los controles 2 px más altos de lo debido y la fuente del badge.
+- **Seguridad:** `/odd:seguridad` completa, sin hallazgos nuevos (S-02, S-04, S-05, S-07 y S-10 cubiertas).
+
+**Sin probar:** nada pendiente.
+
+**Sigue:** PR hacia `redesign`; después, el spec 020 (Proyectos destacados).
+
 ## 2026-12-21 — Spec 018 implementado (rama `spec/018-design-system-v2`, hacia `redesign`)
 
 - **Hecho:** el sistema de diseño v2 queda vigente en `design.md`, con la escala de espacios estable y 57 tokens de transición, y `design-v2.md` desaparece. `tokens.css` se generó desde el documento. Fuentes Bricolage Grotesque y JetBrains Mono alojadas en el sitio; estilos base sin grid; badge con `color-mix` y latido; encabezado de sección con `GET /<ancla>`. Se agregaron dos pruebas: `design-system.test.ts` y `token-usage.test.ts`.

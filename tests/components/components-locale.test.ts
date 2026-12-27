@@ -113,22 +113,39 @@ describe('components in English', () => {
     expect(links.map(([, , inner = '']) => textOf(inner).replace(/^\d+\s*/, ''))).toEqual(SECTION_KEYS.map((key) => en.sections[key].navLabel));
   });
 
-  it('HomeHero: contact links named in English', async () => {
+  // docs/specs/019-hero.md, CA-8.
+  it('HomeHero: actions, console and routes in English', async () => {
+    const profile = {
+      name: 'Ana',
+      role: 'Engineer',
+      location: 'City',
+      stack: ['A'],
+      email: 'ana@example.com',
+      github: 'https://github.com/ana',
+      linkedin: 'https://www.linkedin.com/in/ana',
+    };
     const html = await container.renderToString(HomeHero, {
       props: {
-        name: 'Ana',
-        role: 'Engineer',
-        location: 'City',
-        featuredStack: ['A'],
-        github: 'https://github.com/ana',
-        linkedin: 'https://www.linkedin.com/in/ana',
-        email: 'ana@example.com',
+        ...profile,
+        availability: 'Available for new projects',
+        intro: 'An intro.',
+        consoleData: { profile, skills: [], projects: [], experience: [] },
         locale: 'en',
       },
     });
     const labels = [...html.matchAll(/<a\b[^>]*aria-label="([^"]*)"/g)].map(([, label]) => label);
-    expect(labels).toEqual([en.contact.github, en.contact.linkedin, en.contact.email]);
-    expect(html).toContain(`>${en.decorative.heroIndicator}</span>`);
+    const tabs = [...html.matchAll(/data-endpoint="([^"]+)"/g)].map(([, path]) => path);
+    const output = textOf(html.match(/<pre[^>]*>([\s\S]*?)<\/pre>/)?.[1] ?? '');
+
+    expect(labels).toEqual([en.contact.github, en.contact.linkedin]);
+    for (const label of [en.hero.emailMe, en.hero.viewProjects, en.hero.consoleLabel, en.hero.send, en.hero.goToSection]) {
+      expect(textOf(html)).toContain(label);
+    }
+    expect(html).toContain(`aria-label="${en.hero.tryApi}"`);
+    expect(html).toContain('href="#projects"');
+    expect(html).toContain('href="#about"');
+    expect(tabs).toEqual(['/profile', '/stack', '/projects', '/experience', '/contact']);
+    expect(output.replace(/&quot;/g, '"')).toContain('"available": true');
   });
 
   it('SiteFooter: contact navigation and services in English', async () => {

@@ -22,12 +22,20 @@ export type UiText = {
   contact: { label: string; email: string; github: string; linkedin: string };
   /** The language selector: its accessible label, and the name and code of this language. */
   language: { label: string; name: string; code: string };
-  /** Decorative code texts, the same in every language. */
-  decorative: { heroIndicator: string };
+  /** The hero (docs/specs/019-hero.md): its actions, the local time, the photo and the console. */
+  hero: {
+    emailMe: string;
+    viewProjects: string;
+    localTime: string;
+    photoAlt: string;
+    consoleLabel: string;
+    tryApi: string;
+    route: string;
+    send: string;
+    goToSection: string;
+  };
   notFound: { title: string; line: string; back: string };
 };
-
-const DECORATIVE = { heroIndicator: 'render(profile)' };
 
 /**
  * Anchors of the sections in each language: the correspondence between languages (CA-3.3). Kept
@@ -78,7 +86,17 @@ export const UI: Record<Locale, UiText> = {
     nav: { label: 'Principal', menu: 'Menú' },
     contact: { label: 'Contacto', email: 'Correo', github: 'GitHub', linkedin: 'LinkedIn' },
     language: { label: 'Idioma', name: 'Español', code: 'ES' },
-    decorative: DECORATIVE,
+    hero: {
+      emailMe: 'Escríbeme',
+      viewProjects: 'Ver proyectos',
+      localTime: 'Hora local',
+      photoAlt: 'Luis Mario en su escritorio, con código en el monitor',
+      consoleLabel: 'API simulada',
+      tryApi: 'Probar la API',
+      route: 'Ruta de la API',
+      send: 'Enviar',
+      goToSection: 'Ir a la sección',
+    },
     notFound: {
       title: 'Página no encontrada',
       line: 'La ruta que buscas no existe o se ha movido.',
@@ -104,7 +122,17 @@ export const UI: Record<Locale, UiText> = {
     nav: { label: 'Main', menu: 'Menu' },
     contact: { label: 'Contact', email: 'Email', github: 'GitHub', linkedin: 'LinkedIn' },
     language: { label: 'Language', name: 'English', code: 'EN' },
-    decorative: DECORATIVE,
+    hero: {
+      emailMe: 'Email me',
+      viewProjects: 'View projects',
+      localTime: 'Local time',
+      photoAlt: 'Luis Mario at his desk, with code on the monitor',
+      consoleLabel: 'Mock API',
+      tryApi: 'Try the API',
+      route: 'API route',
+      send: 'Send',
+      goToSection: 'Go to the section',
+    },
     notFound: {
       title: 'Page not found',
       line: "The page you're looking for doesn't exist or has been moved.",

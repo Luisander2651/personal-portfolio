@@ -39,9 +39,12 @@ describe('ContactIcon', () => {
 });
 
 describe('HomeHero', () => {
-  it('uses ContactIcon instead of inline icon paths', () => {
+  // docs/specs/019-hero.md: the contact icons come from ContactIcon; the hero only draws its own.
+  it('uses ContactIcon for the mail, GitHub and LinkedIn icons', () => {
     expect(homeHeroSource).toMatch(/import ContactIcon from '\.\/ContactIcon\.astro'/);
-    expect(homeHeroSource).toMatch(/<ContactIcon\s+name=\{\s*icon\s*\}/);
-    expect(homeHeroSource).not.toMatch(/<path\b/);
+    for (const name of ['mail', 'github', 'linkedin']) {
+      expect(homeHeroSource).toContain(`<ContactIcon name="${name}" />`);
+    }
+    expect(homeHeroSource).not.toContain('M9 18c-4.51 2-5-2-7-2');
   });
 });

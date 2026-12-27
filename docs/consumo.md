@@ -23,13 +23,13 @@ Sesión `a630e2c3`, de 2026-12-14T14:36:38.254Z a 2026-12-14T15:53:23.643Z (UTC)
 ## diseno importar — 2026-12-21
 
 <!-- odd-consumo:diseno-importar:2026-12-21T17:41:48.719Z -->
-Sesión `7a288c53`, desde 2026-12-21T17:41:48.719Z (UTC), en curso. Plugin odd 0.5.0.
+Sesión `7a288c53`, de 2026-12-21T17:41:48.719Z a 2026-12-22T19:28:55.803Z (UTC). Plugin odd 0.5.0.
 
 | Quién | Modelo | Respuestas | Entrada (sin caché + escritura) | Lectura de caché | Salida | Minutos activos | Costo estimado (USD) |
 | ----- | ------ | ---------- | ------------------------------- | ---------------- | ------ | --------------- | -------------------- |
-| Sesión principal | claude-opus-5-5 | 161 | 457,001 | 39,401,595 | 136,914 | 106 | $14.27 |
-| **Total** | claude-opus-5-5 | 161 | 457,001 | 39,401,595 | 136,914 |  | $14.27 |
+| Sesión principal | claude-opus-5-5 | 282 | 1,199,163 | 71,279,016 | 245,442 | 183 | $28.76 |
+| **Total** | claude-opus-5-5 | 282 | 1,199,163 | 71,279,016 | 245,442 |  | $28.76 |
 
-**Costo estimado total:** $14.27 (precios del 2026-12-14 de `.claude/odd-precios.json`).
-<!-- odd-datos:{"tipo":"comando","comando":"diseno importar","version":"0.5.0","desde":"2026-12-21T17:41:48.719Z","hasta":null,"respuestas":161,"entrada":362,"escrituraCache":456639,"lecturaCache":39401595,"salida":136914,"minutos":106,"costo":14.273159,"porModelo":{"claude-opus-5-5":{"respuestas":161,"entrada":362,"escrituraCache":456639,"lecturaCache":39401595,"salida":136914}}} -->
+**Costo estimado total:** $28.76 (precios del 2026-12-14 de `.claude/odd-precios.json`).
+<!-- odd-datos:{"tipo":"comando","comando":"diseno importar","version":"0.5.0","desde":"2026-12-21T17:41:48.719Z","hasta":"2026-12-22T19:28:55.803Z","respuestas":282,"entrada":618,"escrituraCache":1198545,"lecturaCache":71279016,"salida":245442,"minutos":183,"costo":28.7554752,"porModelo":{"claude-opus-5-5":{"respuestas":282,"entrada":618,"escrituraCache":1198545,"lecturaCache":71279016,"salida":245442}}} -->
 <!-- /odd-consumo:diseno-importar:2026-12-21T17:41:48.719Z -->

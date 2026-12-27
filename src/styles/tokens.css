@@ -113,6 +113,19 @@
   --status-height: 44px;
   --color-status-bg: rgba(12, 18, 32, 0.9);
   --facts-key-width: 120px;
+  --hero-name-max-width: 11ch;
+  --hero-intro-max-width: 34em;
+  --hero-photo-max-width: 440px;
+  --hero-photo-height: 400px;
+  --hero-console-width: 420px;
+  --console-output-min-height: 186px;
+  --console-tab-height: 32px;
+  --console-input-height: 36px;
+  --console-send-height: 28px;
+  --console-dot-size: 10px;
+  --color-json-key: var(--color-info);
+  --color-json-string: var(--color-accent-hover);
+  --color-json-literal: var(--color-success);
 
   /* Tokens de transición */
   --color-surface-sunken: var(--color-bg);
@@ -121,9 +134,6 @@
   --color-secondary-bg: transparent;
   --color-tag-bg: var(--color-surface);
   --color-tag-text: var(--color-text-secondary);
-  --color-code-keyword: var(--color-info);
-  --color-code-string: var(--color-text);
-  --color-code-function: var(--color-accent);
   --text-mono-label-line-height: 1.4;
   --text-mono-label-weight: 500;
   --text-mono-label-tracking: 0.08em;
@@ -132,17 +142,12 @@
   --border-glow: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-hover) 40%, var(--color-border) 75%);
   --shadow-glow-secondary: 0 0 24px -6px rgba(255, 181, 71, 0.35);
   --shadow-glow-soft: 0 0 48px -12px rgba(255, 181, 71, 0.25);
-  --shadow-glow-hero: 0 0 70px -18px rgba(255, 181, 71, 0.3);
   --shadow-glow-text: var(--text-glow);
   --tag-height: 26px;
   --tag-padding-x: 10px;
   --tag-font-size: 12px;
   --icon-size-sm: 18px;
-  --icon-size-md: 22px;
   --hero-min-height: 100svh;
-  --hero-card-max-width: 560px;
-  --hero-caret-width: 8px;
-  --hero-caret-height: 16px;
   --section-max-width: 1120px;
   --about-text-max-width: 72ch;
   --tech-card-min-width: 240px;
@@ -151,13 +156,7 @@
   --nav-row-height: 56px;
   --nav-marker-size: 6px;
   --shadow-nav-marker: 0 0 10px rgba(255, 181, 71, 0.8);
-  --duration-hero-type: 1200ms;
-  --duration-hero-compile: 400ms;
   --duration-scramble: 600ms;
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --hero-card-distance: 12px;
-  --hero-compile-blur: 3px;
-  --hero-compile-brightness: 1.25;
   --spotlight-size: 360px;
 
   /* Tokens de movimiento */
@@ -190,10 +189,6 @@
   --grid-size: 32px;
   --card-padding: 20px;
   --card-gap: 14px;
-  --code-padding: 14px 16px;
-  --icon-frame-size: 48px;
-  --hero-card-padding: 24px;
-  --hero-card-gap: 18px;
   --section-header-gap: 24px;
   --about-panel-padding: 24px 20px 28px;
   --about-panel-gap: 32px;
@@ -206,10 +201,6 @@
     --grid-size: 48px;
     --card-padding: 28px;
     --card-gap: 18px;
-    --code-padding: 18px 22px;
-    --icon-frame-size: 52px;
-    --hero-card-padding: 40px;
-    --hero-card-gap: 24px;
     --section-header-gap: 32px;
     --about-panel-padding: 40px 48px 48px;
     --about-panel-gap: 40px;
@@ -220,8 +211,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --duration-hero-type: 0ms;
-    --duration-hero-compile: 0ms;
     --duration-scramble: 0ms;
     --duration-fast: 0ms;
     --duration-base: 0ms;

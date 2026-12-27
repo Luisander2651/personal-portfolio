@@ -13,13 +13,15 @@ const HOMES = { es: `${SITE}/`, en: `${SITE}/en/` } as const;
 
 type NodeModules = {
   execFileSync(file: string, args: string[], options: object): unknown;
-  readFileSync(path: string, encoding: 'utf8'): string;
+  readFileSync(path: string, encoding: 'utf8' | 'latin1'): string;
   readdirSync(path: string, options: { recursive: true }): string[];
   rmSync(path: string, options: object): void;
   execPath: string;
 };
 
 const files: Record<string, string> = {};
+/** Raw bytes (as latin1 text) of the images of the hero, by served path. */
+const images: Record<string, string> = {};
 const attribute = (tag: string, name: string) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
 const tagsOf = (html: string, pattern: RegExp) => [...html.matchAll(pattern)].map(([tag]) => tag);
 
@@ -32,6 +34,7 @@ beforeAll(async () => {
   for (const entry of fs.readdirSync(OUT_DIR, { recursive: true })) {
     const path = String(entry).replace(/\\/g, '/');
     if (/\.(html|xml|txt|json|webmanifest)$/.test(path)) files[path] = fs.readFileSync(`${OUT_DIR}/${path}`, 'utf8');
+    if (/^_astro\/.*\.(webp|avif|jpe?g|png)$/.test(path)) images[`/${path}`] = fs.readFileSync(`${OUT_DIR}/${path}`, 'latin1');
   }
 }, 120_000);
 
@@ -90,5 +93,23 @@ describe('self-hosted fonts in the generated pages (docs/specs/018-design-system
       (tag) => /rel="(stylesheet|preload|preconnect)"/.test(tag) && /href="https?:\/\//.test(tag),
     );
     expect(external).toEqual([]);
+  });
+});
+
+describe('photo of the hero (docs/specs/019-hero.md, CA-3)', () => {
+  it.each(Object.values(PAGES))('serves the photo of %s optimized from the site, described and loaded first', (page) => {
+    const image = tagsOf(files[page]!, /<img\b[^>]*>/g)[0] ?? '';
+    expect(attribute(image, 'src')).toMatch(/^\/_astro\/.+\.webp$/);
+    expect(attribute(image, 'alt')).toBeTruthy();
+    expect(attribute(image, 'fetchpriority')).toBe('high');
+    expect(Number(attribute(image, 'width'))).toBeGreaterThan(0);
+    expect(Number(attribute(image, 'height'))).toBeGreaterThan(0);
+  });
+
+  it('publishes the photo without EXIF, GPS or XMP metadata', () => {
+    const src = attribute(tagsOf(files[PAGES.es]!, /<img\b[^>]*>/g)[0] ?? '', 'src') ?? '';
+    const bytes = images[src];
+    expect(bytes, src).toBeDefined();
+    for (const marker of ['Exif', 'EXIF', 'GPS', 'XMP ', 'http://ns.adobe.com/xap']) expect(bytes).not.toContain(marker);
   });
 });

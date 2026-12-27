@@ -90,14 +90,20 @@ describe('UI dictionaries', () => {
   });
 
   it('keep the decorative code texts identical in both languages', () => {
-    expect(UI.en.decorative).toEqual(UI.es.decorative);
-    expect(UI.es.decorative).toEqual({ heroIndicator: 'render(profile)' });
     expect([UI.es.about.fileName, UI.es.about.fileLanguage]).toEqual(['about.md', 'markdown']);
+    expect([UI.en.about.fileName, UI.en.about.fileLanguage]).toEqual(['about.md', 'markdown']);
+  });
+
+  // docs/specs/019-hero.md, S-10: the console says it is simulated, in both languages.
+  it('label the hero console as a mock API', () => {
+    expect(UI.es.hero.consoleLabel).toBe('API simulada');
+    expect(UI.en.hero.consoleLabel).toBe('Mock API');
   });
 
   it('is the only module of src/lib that holds interface texts', () => {
     const texts = [...leafValues(UI.es), ...leafValues(UI.en)].filter(
-      (text) => text.length > 3 && !['GitHub', 'LinkedIn'].includes(text),
+      // Section keys like `about` are identifiers that some anchors share, not interface texts.
+      (text) => text.length > 3 && !['GitHub', 'LinkedIn'].includes(text) && !(SECTION_KEYS as readonly string[]).includes(text),
     );
     for (const [path, source] of Object.entries(libSources)) {
       if (path.endsWith('/i18n.ts')) continue;

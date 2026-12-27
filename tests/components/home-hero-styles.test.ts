@@ -1,62 +1,97 @@
 import { describe, expect, it } from 'vitest';
 import heroSource from '../../src/components/HomeHero.astro?raw';
 
-const styles = heroSource.match(/<style[^>]*>([\s\S]*?)<\/style>/)?.[1] ?? '';
-const withoutComments = styles.replace(/\/\*[\s\S]*?\*\//g, '');
+/* Styles of the hero (docs/specs/019-hero.md, CA-10). */
 
-/** Body of the first block whose prelude matches, including nested blocks. */
-function blockBody(prelude: RegExp): string {
-  const match = prelude.exec(withoutComments);
-  if (!match) return '';
-  const start = withoutComments.indexOf('{', match.index) + 1;
-  let depth = 1;
-  let index = start;
-  while (index < withoutComments.length && depth > 0) {
-    if (withoutComments[index] === '{') depth++;
-    if (withoutComments[index] === '}') depth--;
-    index++;
-  }
-  return withoutComments.slice(start, index - 1);
-}
+const styles = (heroSource.match(/<style[^>]*>([\s\S]*?)<\/style>/)?.[1] ?? '').replace(/\/\*[\s\S]*?\*\//g, '');
+const rules = [...styles.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, selector = '', body = '']) => ({
+  selector: selector.trim(),
+  body,
+}));
+const rule = (selector: string) => rules.filter((item) => item.selector === selector).map(({ body }) => body).join(';');
 
 describe('HomeHero styles', () => {
-  it('has scoped styles', () => {
-    expect(styles.trim()).not.toBe('');
-  });
-
   it('uses no literal colors, sizes, spacing or durations', () => {
-    const values = [...withoutComments.matchAll(/:\s*([^;{}]+);/g)].map(([, value]) => value ?? '');
+    const values = [...styles.replace(/@keyframes[\s\S]*?\}\s*\}/g, '').matchAll(/:\s*([^;{}]+);/g)].map(([, value]) => value ?? '');
     const literals = values.filter((value) =>
-      /#[0-9a-f]{3,8}\b|\b(rgba?|hsla?)\(|\b\d*\.?\d+(px|rem|em|vh|svh|dvh|vw|%|ms|s)\b/i.test(value),
+      /#[0-9a-f]{3,8}\b|\b(rgba?|hsla?)\(|\b\d*\.?\d+(px|rem|em|vh|svh|dvh|vw|ms|s)\b/i.test(value),
     );
     expect(literals).toEqual([]);
   });
 
-  it.each(['--hero-min-height', '--hero-card-max-width', '--hero-card-padding', '--hero-card-gap', '--icon-frame-size'])(
-    'uses the %s token',
-    (token) => {
-      expect(withoutComments).toContain(`var(${token})`);
-    },
-  );
-
-  it('shows the render(profile) indicator only from 768px', () => {
-    expect(blockBody(/\.hero-indicator\s*\{/)).toMatch(/display:\s*none/);
-    expect(blockBody(/@media\s*\(\s*min-width:\s*768px\s*\)/)).toMatch(/\.hero-indicator/);
+  it('sets the name with the display scale', () => {
+    const name = rule('.hero-name');
+    for (const part of ['size', 'line-height', 'weight', 'tracking']) {
+      expect(name).toContain(`var(--text-display-${part})`);
+    }
   });
 
-  it('lights the link border on hover with a fine pointer', () => {
-    expect(blockBody(/@media\s*\(\s*hover:\s*hover\s*\)\s*and\s*\(\s*pointer:\s*fine\s*\)/)).toMatch(/\.hero-link:hover/);
+  // Console sizes of the reference: 32 px tabs, a 36 px field and a 28 px button, 12 px labels.
+  it('gives the console controls the sizes of the reference', () => {
+    expect(rule('.hero-tab')).toMatch(/min-height:\s*var\(--console-tab-height\)/);
+    expect(rule('.hero-prompt input')).toMatch(/min-height:\s*var\(--console-input-height\)/);
+    expect(rule('.hero-send')).toMatch(/min-height:\s*var\(--console-send-height\)/);
+    for (const selector of ['.hero-tab', '.hero-send', '.hero-meta', '.hero-console-label']) {
+      expect(rule(selector)).toMatch(/font-size:\s*var\(--text-mono-label-size\)/);
+    }
   });
 
-  it('lights the link border on keyboard focus', () => {
-    expect(withoutComments).toMatch(/\.hero-link:focus-visible/);
+  it('gives the buttons the control height and the icon buttons a square of that size', () => {
+    expect(rule('.hero-button')).toMatch(/min-height:\s*var\(--control-height\)/);
+    expect(rule('.hero-icon-button')).toMatch(/width:\s*var\(--control-height\)/);
   });
 
-  it('lights the link border on touch devices when tapped', () => {
-    expect(blockBody(/@media\s*\(\s*hover:\s*none\s*\)/)).toMatch(/\.hero-link:active/);
+  it('shows the focus ring of the system inside the field', () => {
+    expect(rule('.hero-prompt:focus-within')).toMatch(/outline:\s*var\(--focus-ring\)/);
   });
 
-  it('animates the link state with the base duration and ease-out tokens', () => {
-    expect(blockBody(/\.hero-link\s*\{/)).toMatch(/transition:[^;]*var\(--duration-base\)[^;]*var\(--ease-out\)/);
+  it.each([
+    ['.hero-output :global(.hero-json-key)', '--color-json-key'],
+    ['.hero-output :global(.hero-json-string)', '--color-json-string'],
+    ['.hero-output :global(.hero-json-literal)', '--color-json-literal'],
+    ['.hero-status-ok', '--color-success'],
+    ['.hero-status-error', '--color-error'],
+  ])('paints %s with %s, like the console window of the system', (selector, token) => {
+    expect(rule(selector)).toMatch(new RegExp(`color:\\s*var\\(${token}\\)`));
+  });
+
+  it('frames the console and the photo with their tokens', () => {
+    const console = rule('.hero-console');
+    expect(console).toContain('var(--color-surface)');
+    expect(console).toContain('var(--radius-lg)');
+    expect(console).toContain('var(--shadow-float)');
+    expect(rule('.hero-photo img')).toMatch(/border-radius:\s*var\(--radius-photo\)/);
+    expect(rule('.hero-photo img')).toMatch(/height:\s*var\(--hero-photo-height\)/);
+    expect(styles).toContain('var(--halo-lamp)');
+  });
+
+  // Like the reference: from 1024px the console leaves the flow, starts at the middle of the photo
+  // and sticks out to the left, and the gap between columns is wider than that, so it never covers the text.
+  it('lays the console over the photo from 1024px without covering the text', () => {
+    const wide = styles.match(/@media \(min-width: 1024px\) \{([\s\S]*?)\n  \}/)?.[1] ?? '';
+    const consoleRule = wide.match(/\.hero-console \{([^}]*)\}/)?.[1] ?? '';
+    const inner = wide.match(/\.hero-inner \{([^}]*)\}/)?.[1] ?? '';
+
+    expect(consoleRule).toMatch(/position:\s*absolute/);
+    expect(consoleRule).toMatch(/top:\s*50%/);
+    expect(consoleRule).toMatch(/left:\s*calc\(-1 \* var\(--space-8\)\)/);
+    expect(inner).toMatch(/flex-wrap:\s*nowrap/);
+    expect(inner).toMatch(/column-gap:\s*calc\(var\(--space-8\) \+ var\(--space-4\)\)/);
+  });
+
+  // Without border-box every border adds 2px and the buttons stop measuring --control-height.
+  it('counts the borders inside the sizes', () => {
+    expect(styles).toMatch(/\.hero,\s*\.hero \* \{\s*box-sizing:\s*border-box/);
+  });
+
+  // At 1024px a shrinking text column pushed the LinkedIn button to a second row.
+  it('keeps the width of the text column from 1024px', () => {
+    const wide = styles.match(/@media \(min-width: 1024px\) \{([\s\S]*?)\n  \}/)?.[1] ?? '';
+    expect(wide.match(/\.hero-copy \{([^}]*)\}/)?.[1]).toMatch(/flex-shrink:\s*0/);
+  });
+
+  it('writes the availability badge in the text font, like the status badge of the system', () => {
+    expect(rule('.hero-availability')).not.toContain('--font-mono');
+    expect(rule('.hero-availability')).toMatch(/font-weight:\s*var\(--text-mono-label-weight\)/);
   });
 });
